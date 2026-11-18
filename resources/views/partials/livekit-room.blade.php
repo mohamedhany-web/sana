@@ -495,6 +495,206 @@
         border: 0; cursor: pointer; border-radius: 10px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;
         background: #3a3a3a; color: #f2f2f2; display: inline-flex; gap: 6px; align-items: center;
     }
+    /* ═══ math2go Live Light — الغرفة (CSS فقط، نفس العناصر ونفس السلوك) ═══ */
+    #{{ $lkContainerId }} {
+        background: var(--lv-bg, #F4F7FD);
+        color: var(--lv-ink, #0F1B3D);
+        font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    }
+    #{{ $lkContainerId }} .lk-shell { background: var(--lv-bg, #F4F7FD); }
+    #{{ $lkContainerId }} .lk-stage { background: var(--lv-bg, #F4F7FD); gap: 14px; padding: 14px 14px 10px; }
+
+    /* شارات الحالة */
+    #{{ $lkContainerId }} .lk-meta { top: 18px; inset-inline-start: 18px; gap: 8px; }
+    #{{ $lkContainerId }} .lk-meta-pill {
+        background: rgba(255, 255, 255, 0.92); border: 1px solid var(--lv-line, #E1E8F4);
+        backdrop-filter: blur(10px); border-radius: 999px; padding: 6px 12px;
+        font-size: 12.5px; font-weight: 600; color: var(--lv-ink, #0F1B3D);
+        box-shadow: 0 6px 16px rgba(15, 27, 61, 0.08);
+    }
+    #{{ $lkContainerId }} .lk-meta-pill.is-good { color: #0B8A55; }
+    #{{ $lkContainerId }} .lk-meta-pill.is-ok { color: #A15C00; }
+    #{{ $lkContainerId }} .lk-meta-pill.is-bad { color: #D8264A; }
+
+    /* بلاطات المشاركين — ألوان زاهية متدرجة لكل مشارك */
+    #{{ $lkContainerId }} .lk-tile {
+        background: #0F1B3D; border-radius: 20px; overflow: hidden;
+        border: 3px solid transparent;
+        box-shadow: 0 10px 26px rgba(15, 27, 61, 0.10);
+        transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    #{{ $lkContainerId }} .lk-tile.is-speaking { border-color: var(--lv-ok, #12B76A); box-shadow: 0 0 0 5px rgba(18, 183, 106, 0.18), 0 10px 26px rgba(15,27,61,.10); }
+    #{{ $lkContainerId }} .lk-tile.is-hand { border-color: var(--lv-amber, #FFB020); box-shadow: 0 0 0 5px rgba(255, 176, 32, 0.22), 0 10px 26px rgba(15,27,61,.10); }
+    #{{ $lkContainerId }} .lk-tile.is-screen { background: #fff; border: 1px solid var(--lv-line, #E1E8F4); }
+    #{{ $lkContainerId }} .lk-tile.is-cam-off:not(.is-screen) { background: linear-gradient(145deg, #EAF0FF 0%, #F3ECFF 100%); }
+    #{{ $lkContainerId }} .lk-tile.is-cam-off:not(.is-screen):nth-child(4n+2) { background: linear-gradient(145deg, #E3FAF7 0%, #EAF0FF 100%); }
+    #{{ $lkContainerId }} .lk-tile.is-cam-off:not(.is-screen):nth-child(4n+3) { background: linear-gradient(145deg, #FFF1E6 0%, #FFEAF0 100%); }
+    #{{ $lkContainerId }} .lk-tile.is-cam-off:not(.is-screen):nth-child(4n+4) { background: linear-gradient(145deg, #EEF9E8 0%, #E3F6FF 100%); }
+    #{{ $lkContainerId }} .lk-avatar { background: transparent; }
+    #{{ $lkContainerId }} .lk-avatar-circle {
+        background: var(--lv-grad, linear-gradient(135deg,#3D5AFE,#7C4DFF)); color: #fff; font-weight: 800;
+        box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.75), 0 14px 30px rgba(61, 90, 254, 0.28);
+    }
+    #{{ $lkContainerId }} .lk-tile:nth-child(4n+2) .lk-avatar-circle { background: linear-gradient(135deg, #00B8A9, #3D5AFE); }
+    #{{ $lkContainerId }} .lk-tile:nth-child(4n+3) .lk-avatar-circle { background: linear-gradient(135deg, #FF7A45, #FF4D6D); }
+    #{{ $lkContainerId }} .lk-tile:nth-child(4n+4) .lk-avatar-circle { background: linear-gradient(135deg, #12B76A, #00A3FF); }
+    #{{ $lkContainerId }} .lk-avatar-name { color: var(--lv-ink-2, #56647F); font-weight: 600; }
+    #{{ $lkContainerId }} .lk-tile-label {
+        background: rgba(255, 255, 255, 0.92); color: var(--lv-ink, #0F1B3D);
+        backdrop-filter: blur(8px); border-radius: 10px; font-size: 12px; font-weight: 700;
+        box-shadow: 0 4px 12px rgba(15, 27, 61, 0.12);
+    }
+    #{{ $lkContainerId }}.lk-pip-1on1:not(.lk-focus-mode) .lk-tile:not(.is-local) { border-radius: 22px; }
+    #{{ $lkContainerId }}.lk-pip-1on1:not(.lk-focus-mode) .lk-tile.is-local {
+        border-radius: 18px; border: 3px solid #fff; box-shadow: 0 18px 40px rgba(15, 27, 61, 0.22);
+    }
+    #{{ $lkContainerId }}.lk-focus-mode .lk-tile.is-focus { border-radius: 22px; }
+    #{{ $lkContainerId }}.lk-focus-mode .lk-focus-others .lk-tile { border-radius: 14px; }
+
+    /* شريط التحكم — كبسولة بيضا عايمة */
+    #{{ $lkContainerId }} .lk-toolbar {
+        background: var(--lv-surface, #fff);
+        border: 1px solid var(--lv-line, #E1E8F4);
+        border-radius: 24px;
+        margin: 0 14px calc(12px + env(safe-area-inset-bottom, 0px));
+        padding: 10px 14px;
+        box-shadow: 0 16px 40px rgba(15, 27, 61, 0.10);
+        gap: 12px;
+    }
+    #{{ $lkContainerId }} .lk-toolbar-cluster { gap: 8px; }
+    #{{ $lkContainerId }} .lk-toolbar button { color: var(--lv-ink, #0F1B3D); background: transparent; border-radius: 16px; }
+    #{{ $lkContainerId }} .lk-toolbar .lk-tb-icon {
+        width: 48px; height: 48px; border-radius: 16px;
+        background: var(--lv-soft, #EEF3FC); color: var(--lv-ink, #0F1B3D);
+        transition: background .15s, color .15s, transform .15s, box-shadow .15s;
+    }
+    #{{ $lkContainerId }} .lk-toolbar .lk-tb-label { color: var(--lv-ink-2, #56647F); font-size: 11.5px; font-weight: 600; }
+    #{{ $lkContainerId }} .lk-toolbar button:hover .lk-tb-icon { background: var(--lv-soft-2, #E3EAF8); transform: translateY(-1px); }
+    #{{ $lkContainerId }} .lk-toolbar button.is-off .lk-tb-icon { background: #FFE8ED; color: var(--lv-coral, #FF4D6D); }
+    #{{ $lkContainerId }} .lk-toolbar button.is-active .lk-tb-icon {
+        background: var(--lv-grad, linear-gradient(135deg,#3D5AFE,#7C4DFF)); color: #fff;
+        box-shadow: 0 8px 18px rgba(61, 90, 254, 0.30);
+    }
+    #{{ $lkContainerId }} .lk-toolbar button[data-lk-leave] {
+        background: var(--lv-coral, #FF4D6D); border-radius: 16px; padding: 0 18px 0 12px;
+        flex-direction: row; gap: 6px; min-height: 48px;
+        box-shadow: 0 10px 22px rgba(255, 77, 109, 0.30);
+    }
+    #{{ $lkContainerId }} .lk-toolbar button[data-lk-leave] .lk-tb-icon { background: transparent; width: 30px; height: 48px; color: #fff; box-shadow: none; }
+    #{{ $lkContainerId }} .lk-toolbar button[data-lk-leave] .lk-tb-label { color: #fff; font-size: 14px; font-weight: 700; }
+    #{{ $lkContainerId }} .lk-toolbar button[data-lk-leave]:hover { background: #F03A5C; }
+    #{{ $lkContainerId }} .lk-toolbar button[data-lk-leave]:hover .lk-tb-icon { background: transparent; transform: none; }
+
+    /* اللوحات: مشاركون / دردشة / إعدادات — كارت أبيض عايم */
+    #{{ $lkContainerId }} .lk-drawer {
+        width: 344px; margin-block: 14px 4px; margin-inline: 0 14px; height: auto;
+        background: var(--lv-surface, #fff);
+        border: 1px solid var(--lv-line, #E1E8F4); border-radius: 22px;
+        box-shadow: 0 16px 40px rgba(15, 27, 61, 0.10);
+    }
+    #{{ $lkContainerId }} .lk-drawer-head {
+        background: var(--lv-surface, #fff); color: var(--lv-ink, #0F1B3D);
+        border-bottom: 1px solid var(--lv-line, #E1E8F4); padding: 16px 18px; font-size: 15.5px; font-weight: 800;
+    }
+    #{{ $lkContainerId }} .lk-drawer-head button {
+        width: 34px; height: 34px; border-radius: 12px; background: var(--lv-soft, #EEF3FC); color: var(--lv-ink, #0F1B3D);
+        display: grid; place-items: center; font-size: 18px; line-height: 1;
+    }
+    #{{ $lkContainerId }} .lk-drawer-head button:hover { background: var(--lv-soft-2, #E3EAF8); }
+    #{{ $lkContainerId }} .lk-person {
+        background: transparent; color: var(--lv-ink, #0F1B3D);
+        border-radius: 14px; padding: 9px 10px; margin-bottom: 2px; font-size: 13.5px;
+    }
+    #{{ $lkContainerId }} .lk-person:hover { background: var(--lv-soft, #EEF3FC); }
+    #{{ $lkContainerId }} .lk-person-av { background: var(--lv-grad, linear-gradient(135deg,#3D5AFE,#7C4DFF)); width: 38px; height: 38px; font-weight: 800; }
+    #{{ $lkContainerId }} .lk-person:nth-child(4n+2) .lk-person-av { background: linear-gradient(135deg, #00B8A9, #3D5AFE); }
+    #{{ $lkContainerId }} .lk-person:nth-child(4n+3) .lk-person-av { background: linear-gradient(135deg, #FF7A45, #FF4D6D); }
+    #{{ $lkContainerId }} .lk-person:nth-child(4n+4) .lk-person-av { background: linear-gradient(135deg, #12B76A, #00A3FF); }
+    #{{ $lkContainerId }} .lk-person-meta small { color: var(--lv-ink-3, #8C99B3); }
+    #{{ $lkContainerId }} .lk-person-flags { color: #B7C1D6; }
+    #{{ $lkContainerId }} .lk-person-flags .on { color: var(--lv-ok, #12B76A); }
+    #{{ $lkContainerId }} .lk-person-flags .warn { color: var(--lv-amber, #FFB020); }
+    #{{ $lkContainerId }} .lk-mod-btn { background: var(--lv-soft, #EEF3FC); color: var(--lv-ink-2, #56647F); border-radius: 10px; }
+    #{{ $lkContainerId }} .lk-mod-btn:hover { background: #FFE8ED; color: var(--lv-coral, #FF4D6D); }
+    #{{ $lkContainerId }} .lk-host-bar button { background: var(--lv-tint, #EBEFFF); color: var(--lv-primary, #3D5AFE); border-radius: 12px; }
+    #{{ $lkContainerId }} .lk-host-bar button:hover { background: #DDE4FF; }
+    #{{ $lkContainerId }} .lk-field label { color: var(--lv-ink-2, #56647F); font-size: 12.5px; font-weight: 700; }
+    #{{ $lkContainerId }} .lk-field select,
+    #{{ $lkContainerId }} .lk-field input {
+        background: var(--lv-surface, #fff); border: 1.5px solid var(--lv-line, #E1E8F4);
+        color: var(--lv-ink, #0F1B3D); border-radius: 12px; min-height: 44px; padding: 8px 12px;
+    }
+    #{{ $lkContainerId }} .lk-field select:focus,
+    #{{ $lkContainerId }} .lk-field input:focus { border-color: var(--lv-primary, #3D5AFE); box-shadow: 0 0 0 4px rgba(61, 90, 254, 0.12); outline: none; }
+    #{{ $lkContainerId }} .lk-drawer .lk-meta-pill { background: var(--lv-tint, #EBEFFF); color: var(--lv-primary, #3D5AFE); border: 0; box-shadow: none; }
+    #{{ $lkContainerId }} .lk-chat-log:empty::before { content: 'لسه مفيش رسائل. ابدأ بسؤالك 👋'; color: var(--lv-ink-3, #8C99B3); }
+    #{{ $lkContainerId }} .lk-chat-msg {
+        background: var(--lv-soft, #EEF3FC); color: var(--lv-ink, #0F1B3D);
+        border-radius: 6px 16px 16px 16px; padding: 10px 12px; font-size: 13.5px; line-height: 1.65;
+        align-self: flex-start; max-width: 92%;
+    }
+    #{{ $lkContainerId }} .lk-chat-msg b { color: var(--lv-primary, #3D5AFE); font-weight: 700; }
+    #{{ $lkContainerId }} .lk-chat-form { background: var(--lv-surface, #fff); border-top: 1px solid var(--lv-line, #E1E8F4); }
+    #{{ $lkContainerId }} .lk-chat-form input {
+        background: var(--lv-soft, #EEF3FC); border: 1.5px solid transparent; color: var(--lv-ink, #0F1B3D);
+        height: 46px; border-radius: 14px; font-size: 14px;
+    }
+    #{{ $lkContainerId }} .lk-chat-form input::placeholder { color: var(--lv-ink-3, #8C99B3); }
+    #{{ $lkContainerId }} .lk-chat-form input:focus { background: #fff; border-color: var(--lv-primary, #3D5AFE); box-shadow: 0 0 0 4px rgba(61, 90, 254, 0.12); }
+    #{{ $lkContainerId }} .lk-chat-form button {
+        background: var(--lv-grad, linear-gradient(135deg,#3D5AFE,#7C4DFF)); color: #fff; height: 46px; border-radius: 14px;
+        box-shadow: 0 8px 18px rgba(61, 90, 254, 0.26);
+    }
+
+    /* حالة الاتصال والتنبيهات */
+    #{{ $lkContainerId }} .lk-status { background: var(--lv-bg, #F4F7FD); color: var(--lv-ink-2, #56647F); font-weight: 600; }
+    #{{ $lkContainerId }} .lk-status .fa-spinner { color: var(--lv-primary, #3D5AFE) !important; }
+    #{{ $lkContainerId }} .lk-toast {
+        background: var(--lv-ink, #0F1B3D); color: #fff; border: 0;
+        font-size: 13px; font-weight: 600; padding: 9px 18px; box-shadow: 0 14px 30px rgba(15, 27, 61, 0.25);
+    }
+
+    /* تابلت: اللوحة درج عايم فوق المسرح */
+    @media (max-width: 960px) {
+        #{{ $lkContainerId }} .lk-drawer {
+            position: absolute; top: 12px; bottom: 12px; inset-inline-end: 12px; margin: 0;
+            width: min(360px, calc(100% - 24px)); height: auto;
+            box-shadow: 0 24px 60px rgba(31, 45, 110, 0.22);
+        }
+        #{{ $lkContainerId }} .lk-toolbar { justify-content: center; }
+        #{{ $lkContainerId }} .lk-toolbar-cluster--end { margin-inline-start: 0; }
+    }
+    /* موبايل: أزرار دايرية، الشريط بيتسحب، واللوحات Bottom sheet */
+    @media (max-width: 560px) {
+        #{{ $lkContainerId }} .lk-stage { gap: 8px; padding: 8px 8px 6px; }
+        #{{ $lkContainerId }} .lk-meta { top: 12px; inset-inline-start: 12px; }
+        #{{ $lkContainerId }} .lk-meta-pill { padding: 4px 10px; font-size: 11px; }
+        #{{ $lkContainerId }} .lk-tile { border-radius: 16px; }
+        #{{ $lkContainerId }} .lk-toolbar {
+            justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 6px;
+            scrollbar-width: none; -webkit-overflow-scrolling: touch;
+            margin: 0 8px calc(8px + env(safe-area-inset-bottom, 0px)); padding: 8px 10px; border-radius: 22px;
+        }
+        #{{ $lkContainerId }} .lk-toolbar::-webkit-scrollbar { display: none; }
+        #{{ $lkContainerId }} .lk-toolbar-cluster { flex: none; gap: 6px; }
+        #{{ $lkContainerId }} .lk-toolbar .lk-tb-label { display: none; }
+        #{{ $lkContainerId }} .lk-toolbar button { min-width: 44px; padding: 0; }
+        #{{ $lkContainerId }} .lk-toolbar .lk-tb-icon { width: 44px; height: 44px; border-radius: 50%; }
+        #{{ $lkContainerId }} .lk-toolbar button[data-lk-leave] { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; justify-content: center; }
+        #{{ $lkContainerId }} .lk-toolbar button[data-lk-leave] .lk-tb-icon { width: 44px; height: 44px; }
+        #{{ $lkContainerId }} .lk-toolbar-cluster--end { position: sticky; inset-inline-end: 0; background: var(--lv-surface, #fff); padding-inline-start: 6px; }
+        #{{ $lkContainerId }} .lk-drawer {
+            top: auto; bottom: 0; inset-inline: 0; width: 100%; height: 74%; margin: 0;
+            border-radius: 26px 26px 0 0; border: 0;
+            box-shadow: 0 -24px 60px rgba(31, 45, 110, 0.22);
+        }
+        #{{ $lkContainerId }} .lk-drawer-head { padding-top: 22px; position: relative; }
+        #{{ $lkContainerId }} .lk-drawer-head::before {
+            content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+            width: 44px; height: 5px; border-radius: 9px; background: var(--lv-soft-2, #E3EAF8);
+        }
+        #{{ $lkContainerId }}.lk-pip-1on1:not(.lk-focus-mode) .lk-tile.is-local { width: 34vw; height: 46vw; min-height: 120px; border-radius: 16px; }
+    }
 </style>
 
 <script type="module">

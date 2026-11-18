@@ -459,5 +459,244 @@
         margin: 0;
     }
     .mx-meeting-ended-overlay p { color: #94a3b8; font-size: 0.875rem; margin: 0; }
+    /* ═════════════════════════════════════════════════════════════
+       math2go Live — Light (فاتح وزاهي) · طبقة تصميم فقط
+       نفس العناصر والـ IDs والسلوك؛ الطبقة دي بتغيّر الشكل بس.
+       ═════════════════════════════════════════════════════════════ */
+    :root {
+        --lv-bg: #F4F7FD;          /* أرضية الصفحة */
+        --lv-surface: #FFFFFF;     /* كروت ولوحات */
+        --lv-soft: #EEF3FC;        /* أزرار وحقول */
+        --lv-soft-2: #E3EAF8;      /* hover */
+        --lv-line: #E1E8F4;
+        --lv-ink: #0F1B3D;
+        --lv-ink-2: #56647F;
+        --lv-ink-3: #8C99B3;
+        --lv-primary: #3D5AFE;     /* أزرق زاهي */
+        --lv-violet: #7C4DFF;
+        --lv-grad: linear-gradient(135deg, #3D5AFE 0%, #7C4DFF 100%);
+        --lv-teal: #00B8A9;
+        --lv-ok: #12B76A;
+        --lv-amber: #FFB020;
+        --lv-coral: #FF4D6D;
+        --lv-tint: #EBEFFF;
+        --lv-shadow: 0 1px 2px rgba(15, 27, 61, 0.05), 0 12px 32px rgba(15, 27, 61, 0.08);
+        --lv-shadow-lg: 0 24px 60px rgba(31, 45, 110, 0.16);
+    }
+
+    /* ── صفحة الدخول بالكود (فاتحة دايمًا) ── */
+    .mx-join-page,
+    .mx-join-page--room {
+        background: var(--lv-bg);
+        color: var(--lv-ink);
+    }
+    .mx-join-page::before,
+    .mx-join-page--room::before {
+        display: block;
+        background:
+            radial-gradient(38rem 22rem at 92% -6%, rgba(124, 77, 255, 0.16), transparent 70%),
+            radial-gradient(34rem 22rem at -6% 104%, rgba(0, 184, 169, 0.14), transparent 70%),
+            radial-gradient(26rem 16rem at 50% 0%, rgba(61, 90, 254, 0.10), transparent 70%);
+    }
+    .mx-join-page--room .mx-join-nav { background: transparent; border: 0; }
+    .mx-join-brand,
+    .mx-join-page--room .mx-join-brand { color: var(--lv-ink); font-weight: 700; }
+    .mx-join-brand span em,
+    .mx-join-page--room .mx-join-brand span em {
+        background: var(--lv-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .mx-join-badge,
+    .mx-join-page--room .mx-join-badge {
+        background: #E7F8F0; color: #0B8A55; border: 1px solid #BFEBD6; border-radius: 999px;
+        padding: 0.3rem 0.8rem; font-weight: 600;
+    }
+    .mx-join-card,
+    .mx-join-card--dark {
+        background: var(--lv-surface);
+        border: 1px solid var(--lv-line);
+        border-radius: 24px;
+        box-shadow: var(--lv-shadow-lg);
+        padding: clamp(1.25rem, 4vw, 2rem);
+        width: min(100%, 29rem);
+        color: var(--lv-ink);
+    }
+    .mx-join-card__icon,
+    .mx-join-page--room .mx-join-card__icon {
+        background: var(--lv-grad); color: #fff; border-radius: 18px;
+        box-shadow: 0 12px 26px rgba(61, 90, 254, 0.32);
+    }
+    .mx-join-card__icon--muted,
+    .mx-join-page--room .mx-join-card__icon--muted { background: var(--lv-soft); color: var(--lv-ink-2); box-shadow: none; }
+    .mx-join-title,
+    .mx-join-page--room .mx-join-title { color: var(--lv-ink); font-weight: 700; letter-spacing: -0.01em; }
+    .mx-join-lead,
+    .mx-join-meta,
+    .mx-join-page--room .mx-join-lead,
+    .mx-join-page--room .mx-join-meta { color: var(--lv-ink-2); }
+    .mx-join-page--room .mx-join-meta strong,
+    .mx-join-page--room .mx-join-meta .text-slate-700 { color: var(--lv-ink) !important; }
+    .mx-join-code,
+    .mx-join-page--room .mx-join-code {
+        color: var(--lv-primary); font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.14em;
+        background: var(--lv-tint); border-radius: 10px; padding: 0.15rem 0.6rem; display: inline-block;
+    }
+    .mx-join-user-chip { background: var(--lv-soft); border: 1px solid var(--lv-line); border-radius: 16px; }
+    .mx-join-user-chip__avatar { background: var(--lv-grad); border-radius: 12px; }
+    .mx-join-field label,
+    .mx-join-page--room .mx-join-field label { color: var(--lv-ink); font-weight: 600; }
+    .mx-join-field input,
+    .mx-join-page--room .mx-join-field input {
+        background: var(--lv-surface); border: 1.5px solid var(--lv-line); color: var(--lv-ink);
+        border-radius: 14px; min-height: 50px; font-size: 1rem;
+    }
+    .mx-join-field input::placeholder { color: var(--lv-ink-3); }
+    .mx-join-field input:focus,
+    .mx-join-page--room .mx-join-field input:focus {
+        border-color: var(--lv-primary); box-shadow: 0 0 0 4px rgba(61, 90, 254, 0.14); outline: none;
+    }
+    .mx-btn-join,
+    .mx-join-page--room .mx-btn-join {
+        background: var(--lv-grad); color: #fff; border: 0; border-radius: 14px; min-height: 52px;
+        font-weight: 700; font-size: 1rem; box-shadow: 0 14px 30px rgba(61, 90, 254, 0.30);
+        transition: transform .15s, box-shadow .15s, filter .15s;
+    }
+    .mx-btn-join:hover:not(:disabled),
+    .mx-join-page--room .mx-btn-join:hover:not(:disabled) {
+        background: var(--lv-grad); filter: brightness(1.06); transform: translateY(-1px);
+        box-shadow: 0 18px 36px rgba(61, 90, 254, 0.36);
+    }
+    .mx-join-hint,
+    .mx-join-page--room .mx-join-hint { color: var(--lv-ink-3); }
+    .mx-join-page .text-slate-100, .mx-join-page .text-slate-200 { color: var(--lv-ink) !important; }
+    .mx-join-page .text-slate-300, .mx-join-page .text-slate-400 { color: var(--lv-ink-2) !important; }
+    .mx-join-page .text-amber-100 { color: #A15C00 !important; }
+    .mx-join-page .bg-amber-500\/20 { background: #FFF4DB !important; }
+    .mx-join-page .border-amber-500\/30 { border-color: #FFD88A !important; }
+    .mx-join-page .text-emerald-400 { color: #0B8A55 !important; }
+    .mx-join-page .bg-emerald-500\/10 { background: #E7F8F0 !important; }
+    .mx-join-page .border-emerald-500\/25 { border-color: #BFEBD6 !important; }
+    .mx-join-page .bg-white\/15 { background: var(--lv-soft) !important; }
+
+    /* ── الغرفة: الهيدر والأرضية ── */
+    .mx-meeting-body { background: var(--lv-bg); color: var(--lv-ink); }
+    .mx-meeting-room-header {
+        background: var(--lv-surface);
+        border-bottom: 1px solid var(--lv-line);
+        box-shadow: 0 1px 0 rgba(15, 27, 61, 0.02), 0 6px 18px rgba(15, 27, 61, 0.04);
+        min-height: 3.75rem;
+        padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+        color: var(--lv-ink);
+    }
+    .mx-meeting-brand-link { color: var(--lv-ink); }
+    .mx-meeting-brand-link:hover { color: var(--lv-primary); }
+    .mx-meeting-brand-icon {
+        background: var(--lv-grad); border: 0; border-radius: 12px; color: #fff;
+        box-shadow: 0 8px 18px rgba(61, 90, 254, 0.28);
+    }
+    .mx-meeting-brand-name { color: var(--lv-ink); font-weight: 700; }
+    .mx-meeting-live-dot { background: var(--lv-coral); box-shadow: 0 0 0 4px rgba(255, 77, 109, 0.18); }
+    .mx-meeting-live-dot--green { background: var(--lv-ok); box-shadow: 0 0 0 4px rgba(18, 183, 106, 0.18); }
+    .mx-meeting-title { color: var(--lv-ink); font-weight: 700; font-size: 0.95rem; }
+    .mx-meeting-code-chip {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        background: var(--lv-tint); border: 0; color: var(--lv-primary);
+        border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.72rem; font-weight: 600;
+    }
+    .mx-jitsi-root { background: var(--lv-bg); }
+    .mx-btn-meeting { border-radius: 12px; min-height: 40px; padding: 0.5rem 0.95rem; font-weight: 600; }
+    .mx-btn-meeting--ghost { background: var(--lv-soft); border: 1px solid var(--lv-line); color: var(--lv-ink); }
+    .mx-btn-meeting--ghost:hover { background: var(--lv-soft-2); }
+    .mx-btn-meeting--accent { background: var(--lv-grad); border: 0; color: #fff; box-shadow: 0 8px 18px rgba(61, 90, 254, 0.26); }
+    .mx-btn-meeting--accent:hover { background: var(--lv-grad); filter: brightness(1.06); }
+    .mx-btn-meeting--danger { background: var(--lv-coral); border: 0; color: #fff; box-shadow: 0 8px 18px rgba(255, 77, 109, 0.28); }
+    .mx-btn-meeting--danger:hover { background: #F03A5C; }
+    .mx-meeting-ended-overlay { background: rgba(244, 247, 253, 0.96); backdrop-filter: blur(12px); }
+    .mx-meeting-ended-overlay h2 { color: var(--lv-ink); font-weight: 700; }
+    .mx-meeting-ended-overlay p { color: var(--lv-ink-2); }
+
+    /* أدوات الهيدر والقوائم كانت مكتوبة بألوان Tailwind داكنة — نحوّلها لفاتح داخل الغرفة بس */
+    .mx-meeting-body .bg-slate-700\/80,
+    .mx-meeting-body .bg-slate-700,
+    .mx-meeting-body .bg-slate-600\/50,
+    .mx-meeting-body .bg-white\/10,
+    .mx-meeting-body .bg-white\/15 { background-color: var(--lv-soft) !important; }
+    .mx-meeting-body .hover\:bg-slate-600\/90:hover,
+    .mx-meeting-body .hover\:bg-slate-600:hover,
+    .mx-meeting-body .hover\:bg-slate-700\/80:hover,
+    .mx-meeting-body .hover\:bg-slate-700\/70:hover,
+    .mx-meeting-body .hover\:bg-slate-700:hover,
+    .mx-meeting-body .hover\:bg-white\/15:hover { background-color: var(--lv-soft-2) !important; }
+    .mx-meeting-body .bg-slate-900\/98,
+    .mx-meeting-body .bg-slate-900,
+    .mx-meeting-body .bg-slate-800\/95,
+    .mx-meeting-body .bg-slate-800 {
+        background-color: var(--lv-surface) !important;
+        box-shadow: var(--lv-shadow-lg);
+    }
+    .mx-meeting-body .bg-slate-800\/70 { background-color: var(--lv-soft) !important; }
+    .mx-meeting-body .bg-slate-950\/75,
+    .mx-meeting-body .bg-slate-950\/65 { background-color: rgba(15, 27, 61, 0.38) !important; }
+    .mx-meeting-body .border-slate-600,
+    .mx-meeting-body .border-slate-600\/80,
+    .mx-meeting-body .border-slate-700\/90,
+    .mx-meeting-body .border-slate-700\/80,
+    .mx-meeting-body .border-slate-700\/50,
+    .mx-meeting-body .border-white\/15,
+    .mx-meeting-body .hover\:border-slate-600\/80:hover { border-color: var(--lv-line) !important; }
+    .mx-meeting-body .ring-white\/5 { --tw-ring-color: var(--lv-line) !important; }
+    .mx-meeting-body .bg-white\/15.w-px,
+    .mx-meeting-body .bg-slate-600\/50.w-px { background-color: var(--lv-line) !important; box-shadow: none; }
+    .mx-meeting-body .text-slate-100,
+    .mx-meeting-body .text-slate-200,
+    .mx-meeting-body .group:hover .group-hover\:text-white,
+    .mx-meeting-room-header .text-white:not([class*="bg-rose"]):not([class*="bg-emerald-6"]):not([class*="bg-amber-6"]):not(.bg-cyan-500) { color: var(--lv-ink) !important; }
+    .mx-meeting-body .text-slate-300,
+    .mx-meeting-body .text-slate-400 { color: var(--lv-ink-2) !important; }
+    .mx-meeting-body .text-slate-500,
+    .mx-meeting-body .text-white\/50 { color: var(--lv-ink-3) !important; }
+    .mx-meeting-body .text-amber-200,
+    .mx-meeting-body .text-amber-100 { color: #A15C00 !important; }
+    .mx-meeting-body .bg-amber-500\/20,
+    .mx-meeting-body .bg-amber-500\/15 { background-color: #FFF4DB !important; }
+    .mx-meeting-body .border-amber-500\/30,
+    .mx-meeting-body .border-amber-500\/40 { border-color: #FFD88A !important; }
+    .mx-meeting-body .text-emerald-200,
+    .mx-meeting-body .text-emerald-50,
+    .mx-meeting-body .text-emerald-400 { color: #0B8A55 !important; }
+    .mx-meeting-body .bg-emerald-500\/15,
+    .mx-meeting-body .bg-emerald-500\/10 { background-color: #E7F8F0 !important; }
+    .mx-meeting-body .border-emerald-500\/30,
+    .mx-meeting-body .border-emerald-500\/25,
+    .mx-meeting-body .border-emerald-400\/60 { border-color: #BFEBD6 !important; }
+    .mx-meeting-body .text-sky-200 { color: #2352D8 !important; }
+    .mx-meeting-body .bg-sky-500\/20 { background-color: #E8EEFF !important; }
+    .mx-meeting-body .border-sky-500\/30 { border-color: #C4D0FF !important; }
+    .mx-meeting-body .text-cyan-100,
+    .mx-meeting-body .text-cyan-300,
+    .mx-meeting-body .text-cyan-400,
+    .mx-meeting-body .group:hover .group-hover\:text-cyan-400\/90 { color: #0A8F9C !important; }
+    .mx-meeting-body .bg-cyan-500\/15,
+    .mx-meeting-body .bg-cyan-500\/10,
+    .mx-meeting-body .bg-cyan-600\/20 { background-color: #DFF7F8 !important; }
+    .mx-meeting-body .hover\:bg-cyan-600\/30:hover { background-color: #CCF1F3 !important; }
+    .mx-meeting-body .border-cyan-500\/20,
+    .mx-meeting-body .border-cyan-500\/35,
+    .mx-meeting-body .hover\:border-cyan-500\/35:hover { border-color: #A6E5EA !important; }
+    .mx-meeting-body .text-rose-200,
+    .mx-meeting-body .text-rose-300 { color: #D8264A !important; }
+    .mx-meeting-body .bg-rose-600\/20,
+    .mx-meeting-body .bg-rose-500\/15 { background-color: #FFE8ED !important; }
+    .mx-meeting-body .border-rose-500\/30,
+    .mx-meeting-body .border-rose-500\/40 { border-color: #FFC3CF !important; }
+    .mx-meeting-body .bg-rose-600\/90,
+    .mx-meeting-body .bg-rose-600 { background-color: var(--lv-coral) !important; }
+    .mx-meeting-body .classroom-room-toolbar-btn { border-radius: 12px; }
+
+    @media (max-width: 560px) {
+        .mx-meeting-room-header { min-height: 3.25rem; }
+        .mx-meeting-brand-name,
+        .mx-meeting-code-chip { display: none; }
+        .mx-btn-meeting { padding: 0.45rem 0.65rem; font-size: 0.78rem; }
+    }
 </style>
 @endonce

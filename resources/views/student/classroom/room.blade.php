@@ -309,6 +309,101 @@
             #permission-gate .lk-prejoin-panel { padding-top: 1rem; padding-bottom: 1.1rem; }
             #permission-gate .lk-prejoin-desc { margin-bottom: 0.8rem; }
         }
+        /* ═══ math2go Live Light — شاشة الإذن وما قبل الدخول (تصميم فقط) ═══ */
+        #permission-gate {
+            background:
+                radial-gradient(40rem 24rem at 95% -10%, rgba(124, 77, 255, 0.18), transparent 70%),
+                radial-gradient(36rem 22rem at -8% 108%, rgba(0, 184, 169, 0.16), transparent 70%),
+                var(--lv-bg, #F4F7FD);
+        }
+        #permission-gate .lk-prejoin {
+            background: var(--lv-surface, #fff);
+            border: 1px solid var(--lv-line, #E1E8F4);
+            border-radius: 28px;
+            box-shadow: var(--lv-shadow-lg, 0 24px 60px rgba(31,45,110,.16));
+            width: min(100%, 62rem);
+            padding: 0.75rem;
+            gap: 0.75rem;
+        }
+        #permission-gate .lk-prejoin-stage {
+            border-radius: 22px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #3D5AFE 0%, #7C4DFF 55%, #00B8A9 120%);
+        }
+        #permission-gate .lk-prejoin-stage::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(18rem 12rem at 80% 10%, rgba(255,255,255,.22), transparent 70%);
+        }
+        #permission-gate .lk-prejoin-video { border-radius: 22px; position: relative; z-index: 1; }
+        #permission-gate .lk-prejoin-placeholder { position: relative; z-index: 1; background: transparent; }
+        .mx-meeting-body #jitsi-container,
+        .mx-meeting-body #meeting-stage { background: var(--lv-bg, #F4F7FD); }
+        #mx-record-dd-panel,
+        .pkg-features-dd-panel-inner { box-shadow: var(--lv-shadow-lg, 0 24px 60px rgba(31,45,110,.16)) !important; border-radius: 16px !important; }
+        #permission-gate .lk-prejoin-placeholder .text-slate-300 { color: #fff !important; font-weight: 600; }
+        #permission-gate .lk-prejoin-placeholder .text-slate-500 { color: rgba(255,255,255,.82) !important; }
+        #permission-gate .lk-prejoin-avatar {
+            background: #fff; color: #3D5AFE; font-weight: 800;
+            box-shadow: 0 0 0 8px rgba(255,255,255,.18), 0 16px 40px rgba(15,27,61,.25);
+        }
+        #permission-gate .lk-prejoin-stage-foot {
+            z-index: 2;
+            background: linear-gradient(transparent, rgba(15, 27, 61, 0.35));
+        }
+        #permission-gate .lk-prejoin-meter { background: rgba(255,255,255,.35); border-radius: 999px; }
+        #permission-gate .lk-prejoin-meter > span { background: #7CF5C3; border-radius: 999px; }
+        #permission-gate .lk-prejoin-toggle {
+            width: 50px; height: 50px; border-radius: 50%; border: 0;
+            background: #fff; color: var(--lv-ink, #0F1B3D);
+            box-shadow: 0 8px 20px rgba(15,27,61,.18);
+        }
+        #permission-gate .lk-prejoin-toggle:hover { background: #F4F7FD; transform: translateY(-1px); }
+        #permission-gate .lk-prejoin-toggle.is-off { background: var(--lv-coral, #FF4D6D); color: #fff; }
+        #permission-gate .lk-prejoin-panel { color: var(--lv-ink, #0F1B3D); padding: 1.5rem 1.4rem; }
+        #permission-gate .lk-prejoin-brand { color: var(--lv-ink, #0F1B3D); font-weight: 700; }
+        #permission-gate .lk-prejoin-brand img { border-radius: 10px; }
+        #permission-gate .lk-prejoin-meta .chip {
+            background: var(--lv-soft, #EEF3FC); border: 1px solid var(--lv-line, #E1E8F4);
+            border-radius: 999px; color: var(--lv-ink-2, #56647F);
+        }
+        #permission-gate .lk-prejoin-meta .chip strong { color: var(--lv-ink, #0F1B3D); }
+        #permission-gate .lk-prejoin-meta .chip .fa-video { color: var(--lv-primary, #3D5AFE) !important; }
+        #permission-gate .lk-prejoin-meta .chip .text-slate-400 { color: var(--lv-ink-3, #8C99B3) !important; }
+        #permission-gate .lk-prejoin-title {
+            color: var(--lv-ink, #0F1B3D); font-weight: 800; letter-spacing: -0.01em;
+            font-size: clamp(1.45rem, 3.4vw, 1.95rem);
+        }
+        #permission-gate .lk-prejoin-desc { color: var(--lv-ink-2, #56647F); line-height: 1.85; }
+        #permission-gate .lk-prejoin-desc strong { color: var(--lv-ink, #0F1B3D); }
+        #permission-gate .lk-prejoin-actions > button {
+            border-radius: 14px; min-height: 52px; font-weight: 700; font-size: 0.98rem;
+            transition: transform .15s, box-shadow .15s, filter .15s;
+        }
+        #permission-gate #btn-request-media {
+            background: var(--lv-grad, linear-gradient(135deg,#3D5AFE,#7C4DFF)); color: #fff; border: 0;
+            box-shadow: 0 14px 30px rgba(61, 90, 254, 0.32);
+        }
+        #permission-gate #btn-request-media:hover { background: var(--lv-grad, linear-gradient(135deg,#3D5AFE,#7C4DFF)); filter: brightness(1.06); transform: translateY(-1px); }
+        #permission-gate #btn-join-without-media {
+            background: var(--lv-surface, #fff); color: var(--lv-ink, #0F1B3D);
+            border: 1.5px solid var(--lv-line, #E1E8F4);
+        }
+        #permission-gate #btn-join-without-media:hover { background: var(--lv-soft, #EEF3FC); border-color: #C9D4EA; }
+        #permission-gate #permission-help { color: var(--lv-ink-3, #8C99B3); }
+        #permission-gate #permission-help.is-error { color: #D8264A; }
+        #permission-gate #permission-help.is-ok { color: #0B8A55; }
+        #permission-gate .lk-prejoin-tip {
+            color: var(--lv-ink-2, #56647F); background: var(--lv-soft, #EEF3FC);
+            border-radius: 12px; padding: 0.6rem 0.8rem;
+        }
+        @media (max-width: 560px) {
+            #permission-gate { padding-inline: 0.6rem; align-items: flex-start; }
+            #permission-gate .lk-prejoin { border-radius: 22px; padding: 0.5rem; }
+            #permission-gate .lk-prejoin-stage { border-radius: 18px; min-height: 16rem; max-height: none; }
+            #permission-gate .lk-prejoin-panel { padding: 1.1rem 0.9rem 1rem; }
+            #permission-gate .lk-prejoin-actions { flex-direction: column; }
+            #permission-gate .lk-prejoin-actions > button { width: 100%; }
+        }
         #jitsi-container iframe { width: 100% !important; height: 100% !important; border: none; }
         #wb-popup { z-index: 140; }
         /* عدم خلط display مع Tailwind: عند الإغلاق لا يبقى flex يتعارض مع hidden */
