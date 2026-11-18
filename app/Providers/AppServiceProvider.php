@@ -97,6 +97,29 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinutes(15, 10)->by('password-update:'.$request->ip());
         });
 
+        /*
+         | دخول الحصص العام (/classroom/join/{code}/...) بدون تسجيل دخول.
+         | الحد بالـ IP + كود الغرفة عشان فصل كامل ورا نفس الراوتر (مدرسة/سنتر) يقدر يدخل،
+         | لكن محدش يقدر يغرق الغرفة بمشاركين وهميين ويقفلها على الطلاب.
+         | النبضة والمغادرة بالـ token بتاع المشارك (النبضة كل 15–30 ثانية).
+         */
+        RateLimiter::for('classroom-join-enter', function (Request $request) {
+            $code = strtoupper((string) $request->route('code'));
+
+            return [
+                Limit::perMinute(40)->by('classroom-enter:'.$request->ip().'|'.$code),
+                Limit::perHour(300)->by('classroom-enter-hour:'.$request->ip()),
+            ];
+        });
+
+        RateLimiter::for('classroom-join-presence', function (Request $request) {
+            $code = strtoupper((string) $request->route('code'));
+            $token = (string) $request->input('token', '');
+            $key = $token !== '' ? substr(hash('sha256', $token), 0, 32) : $request->ip();
+
+            return Limit::perMinute(20)->by('classroom-presence:'.$code.'|'.$key);
+        });
+
         // تحميل دوال المساعدة (تُحمّل من هنا لضمان توفرها حتى قبل composer dump-autoload)
         $filesystemHelper = app_path('Helpers/FilesystemHelper.php');
         if (file_exists($filesystemHelper)) {

@@ -483,6 +483,18 @@
             box-shadow: -12px 0 40px rgba(0,0,0,.45);
         }
     }
+    /* أدوات تحكم المعلم في قائمة المشاركين */
+    #{{ $lkContainerId }} .lk-mod { display: flex; gap: 4px; flex-shrink: 0; }
+    #{{ $lkContainerId }} .lk-mod-btn {
+        width: 30px; height: 30px; border-radius: 8px; border: 0; cursor: pointer;
+        background: #3a3a3a; color: #f2f2f2; display: grid; place-items: center; font-size: 12px;
+    }
+    #{{ $lkContainerId }} .lk-mod-btn:hover { background: #c62f2f; }
+    #{{ $lkContainerId }} .lk-host-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    #{{ $lkContainerId }} .lk-host-bar button {
+        border: 0; cursor: pointer; border-radius: 10px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;
+        background: #3a3a3a; color: #f2f2f2; display: inline-flex; gap: 6px; align-items: center;
+    }
 </style>
 
 <script type="module">
@@ -494,6 +506,8 @@
     const extraBody = @json($lkExtraBody);
     const inviteUrl = @json($lkInviteUrl);
     let hiddenObserver = {{ $lkHiddenObserver ? 'true' : 'false' }};
+    /** رابط تحكم المعلم من السيرفر — بيرجع مع التوكن لصاحب الغرفة بس */
+    let moderateUrl = null;
     const whiteboardEnabled = {{ $lkWhiteboard ? 'true' : 'false' }};
     const csrf = @json(csrf_token())
         || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
@@ -992,11 +1006,76 @@
                 + '<i class="fas fa-microphone ' + (mic ? 'on' : '') + '"></i>'
                 + '<i class="fas fa-video ' + (cam ? 'on' : '') + '"></i>'
                 + (hand ? '<i class="fas fa-hand warn"></i>' : '')
-                + '</div></div>';
+                + '</div>'
+                + ((moderateUrl && !p.isLocal) ? hostActionsHtml(p, mic, cam) : '')
+                + '</div>';
         }).join('');
-        peopleList.innerHTML = rows || '<p style="color:#64748b;font-size:12px;text-align:center">لا يوجد مشاركون بعد</p>';
+        const hostBar = (moderateUrl && rows)
+            ? '<div class="lk-host-bar"><button type="button" data-lk-mod="mute_all_audio"><i class="fas fa-microphone-slash"></i> كتم الكل</button></div>'
+            : '';
+        peopleList.innerHTML = rows ? (hostBar + rows) : '<p style="color:#64748b;font-size:12px;text-align:center">لا يوجد مشاركون بعد</p>';
         updateCount();
     }
+
+    function participantScreenOn(p) {
+        try {
+            const pub = p.getTrackPublication && p.getTrackPublication(LivekitClient.Track.Source.ScreenShare);
+            return !!(pub && !pub.isMuted && pub.track);
+        } catch (e) { return false; }
+    }
+
+    function hostActionsHtml(p, mic, cam) {
+        const id = escapeHtml(p.identity);
+        const btn = (action, icon, title, show) => show
+            ? '<button type="button" class="lk-mod-btn" data-lk-mod="' + action + '" data-lk-mod-id="' + id + '" title="' + title + '" aria-label="' + title + '"><i class="fas ' + icon + '"></i></button>'
+            : '';
+        return '<div class="lk-mod">'
+            + btn('mute_audio', 'fa-microphone-slash', 'كتم المايك', mic)
+            + btn('mute_video', 'fa-video-slash', 'قفل الكاميرا', cam)
+            + btn('stop_screen', 'fa-display', 'إيقاف مشاركة الشاشة', participantScreenOn(p))
+            + btn('remove', 'fa-user-xmark', 'إخراج من الغرفة', true)
+            + '</div>';
+    }
+
+    async function hostModerate(action, identity) {
+        if (!moderateUrl) return;
+        if (action === 'remove') {
+            const p = room.remoteParticipants.get(identity);
+            const name = (p && (p.name || p.identity)) || identity;
+            if (!window.confirm('إخراج «' + name + '» من الغرفة؟ يقدر يرجع يدخل بالرابط.')) return;
+        }
+        try {
+            const res = await fetch(moderateUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrf,
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: JSON.stringify(identity ? { action, identity } : { action }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) throw new Error(data.message || 'تعذر تنفيذ الإجراء.');
+            const done = {
+                mute_audio: 'اتكتم المايك',
+                mute_video: 'اتقفلت الكاميرا',
+                stop_screen: 'اتوقفت مشاركة الشاشة',
+                remove: 'المشارك خرج من الغرفة',
+                mute_all_audio: 'اتكتم كل الطلاب',
+            };
+            toast(done[action] || 'تم');
+        } catch (e) {
+            toast(e.message || 'تعذر تنفيذ الإجراء.');
+        }
+    }
+
+    peopleList?.addEventListener('click', (ev) => {
+        const b = ev.target.closest('[data-lk-mod]');
+        if (!b) return;
+        hostModerate(b.getAttribute('data-lk-mod'), b.getAttribute('data-lk-mod-id') || '');
+    });
 
     function escapeHtml(s) {
         return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1320,6 +1399,9 @@
             const data = await fetchToken();
             setStatus(isReconnect ? 'جاري استعادة البث…' : 'جاري الاتصال…', false);
             await room.connect(data.url, data.token);
+
+            moderateUrl = (data.role === 'host' && data.moderate_url) ? String(data.moderate_url) : null;
+            root.classList.toggle('lk-is-host', !!moderateUrl);
 
             if (data.role === 'hidden_observer' || isCovertParticipant(room.localParticipant)) {
                 hiddenObserver = true;

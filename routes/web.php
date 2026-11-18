@@ -264,9 +264,9 @@ Route::get('/services/{siteService}', [\App\Http\Controllers\Public\SiteServiceC
 
 // Classroom — دخول الضيوف برابط/كود (بدون تسجيل دخول)
 Route::get('/classroom/join/{code}', [\App\Http\Controllers\ClassroomJoinController::class, 'show'])->name('classroom.join')->where('code', '[A-Za-z0-9]+');
-Route::post('/classroom/join/{code}/enter', [\App\Http\Controllers\ClassroomJoinController::class, 'enter'])->name('classroom.join.enter')->where('code', '[A-Za-z0-9]+');
-Route::post('/classroom/join/{code}/heartbeat', [\App\Http\Controllers\ClassroomJoinController::class, 'heartbeat'])->name('classroom.join.heartbeat')->where('code', '[A-Za-z0-9]+');
-Route::post('/classroom/join/{code}/leave', [\App\Http\Controllers\ClassroomJoinController::class, 'leave'])->name('classroom.join.leave')->where('code', '[A-Za-z0-9]+');
+Route::post('/classroom/join/{code}/enter', [\App\Http\Controllers\ClassroomJoinController::class, 'enter'])->middleware('throttle:classroom-join-enter')->name('classroom.join.enter')->where('code', '[A-Za-z0-9]+');
+Route::post('/classroom/join/{code}/heartbeat', [\App\Http\Controllers\ClassroomJoinController::class, 'heartbeat'])->middleware('throttle:classroom-join-presence')->name('classroom.join.heartbeat')->where('code', '[A-Za-z0-9]+');
+Route::post('/classroom/join/{code}/leave', [\App\Http\Controllers\ClassroomJoinController::class, 'leave'])->middleware('throttle:classroom-join-presence')->name('classroom.join.leave')->where('code', '[A-Za-z0-9]+');
 Route::post('/classroom/join/{code}/share-annotation', [\App\Http\Controllers\ClassroomJoinController::class, 'pushShareAnnotation'])
     ->middleware('throttle:90,1')
     ->name('classroom.join.share-annotation')
@@ -286,6 +286,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/livekit/course-sections/{section}/token', [\App\Http\Controllers\LiveKitTokenController::class, 'courseSection'])
         ->middleware('throttle:60,1')
         ->name('livekit.course-section.token');
+
+    // تحكم المعلم (صاحب الغرفة) من السيرفر: كتم / إيقاف شاشة / إخراج / كتم الكل
+    Route::post('/livekit/classroom/{meeting}/moderate', [\App\Http\Controllers\LiveKitModerationController::class, 'classroomMeeting'])
+        ->middleware('throttle:120,1')
+        ->name('livekit.classroom.moderate');
+    Route::post('/livekit/live-sessions/{liveSession}/moderate', [\App\Http\Controllers\LiveKitModerationController::class, 'liveSession'])
+        ->middleware('throttle:120,1')
+        ->name('livekit.live-session.moderate');
+    Route::post('/livekit/course-sections/{section}/moderate', [\App\Http\Controllers\LiveKitModerationController::class, 'courseSection'])
+        ->middleware('throttle:120,1')
+        ->name('livekit.course-section.moderate');
 });
 
 // التواصل

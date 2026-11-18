@@ -77,6 +77,9 @@ class LiveKitTokenController extends Controller
             $user->name ?: 'User',
             $role,
         );
+        if ($role === LiveKitRole::HOST) {
+            $payload['moderate_url'] = route('livekit.classroom.moderate', $meeting);
+        }
 
         return response()->json(['ok' => true] + $payload);
     }
@@ -147,6 +150,9 @@ class LiveKitTokenController extends Controller
             $participant->display_name ?: ($authUser?->name ?: 'ضيف'),
             $role,
         );
+        if ($role === LiveKitRole::HOST) {
+            $payload['moderate_url'] = route('livekit.classroom.moderate', $meeting);
+        }
 
         return response()->json(['ok' => true] + $payload);
     }
@@ -181,6 +187,9 @@ class LiveKitTokenController extends Controller
                 'video_off_on_join' => (bool) $liveSession->video_off_on_join && $role !== LiveKitRole::HOST,
             ],
         );
+        if ($role === LiveKitRole::HOST) {
+            $payload['moderate_url'] = route('livekit.live-session.moderate', $liveSession);
+        }
 
         return response()->json(['ok' => true] + $payload);
     }
@@ -230,6 +239,9 @@ class LiveKitTokenController extends Controller
                 'video_off_on_join' => (bool) $session->video_off_on_join && $role !== LiveKitRole::HOST,
             ],
         );
+        if ($role === LiveKitRole::HOST) {
+            $payload['moderate_url'] = route('livekit.course-section.moderate', $section);
+        }
 
         return response()->json(['ok' => true, 'live_session_id' => $session->id] + $payload);
     }

@@ -62,6 +62,28 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->call(function () {
             app(\App\Services\TutorAttendanceService::class)->expireAllStale();
         })->everyMinute()->name('tutor-lesson-expire-stale-presence')->withoutOverlapping();
+
+        // تسجيلات حصص فضلت "بتتسجل/بتترفع" بعد ما الحصة خلصت (webhook ضاع أو السيرفر اتقفل):
+        // نسأل LiveKit Egress عن حالتها ونقفلها بدل ما تفضل معلّقة للأبد.
+        $schedule->call(function () {
+            if (! \Illuminate\Support\Facades\Schema::hasTable('lesson_session_recordings')) {
+                return;
+            }
+            $service = app(\App\Services\LessonRecordingService::class);
+            \App\Models\LessonSessionRecording::query()
+                ->whereIn('status', [
+                    \App\Models\LessonSessionRecording::STATUS_STARTING,
+                    \App\Models\LessonSessionRecording::STATUS_RECORDING,
+                    \App\Models\LessonSessionRecording::STATUS_UPLOADING,
+                ])
+                ->where('updated_at', '<', now()->subMinutes(10))
+                ->whereHas('meeting', fn ($q) => $q->whereNotNull('ended_at'))
+                ->limit(50)
+                ->pluck('classroom_meeting_id')
+                ->unique()
+                ->filter()
+                ->each(fn ($meetingId) => $service->finalizePendingForMeeting((int) $meetingId));
+        })->everyFiveMinutes()->name('lesson-recordings-reconcile')->withoutOverlapping();
     })
     ->withMiddleware(function (Middleware $middleware): void {
         // Security Headers - يجب أن يكون أول middleware
