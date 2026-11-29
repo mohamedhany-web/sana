@@ -18,7 +18,7 @@ class TutorFormBuilderSeeder extends Seeder
         }
 
         $steps = [
-            ['slug' => 'intro', 'title' => 'مقدمة التقديم', 'description' => 'مرحباً بك في نموذج توظيف معلمي أكاديمية سنا', 'sort_order' => 1, 'step_type' => 'intro'],
+            ['slug' => 'intro', 'title' => 'مقدمة التقديم', 'description' => 'مرحباً بك في نموذج توظيف معلمي منصة math2go', 'sort_order' => 1, 'step_type' => 'intro'],
             ['slug' => 'personal', 'title' => 'البيانات الشخصية', 'description' => null, 'sort_order' => 2, 'step_type' => 'fields'],
             ['slug' => 'account', 'title' => 'إنشاء الحساب', 'description' => null, 'sort_order' => 3, 'step_type' => 'fields'],
             ['slug' => 'qualification', 'title' => 'المؤهل والخبرة', 'description' => null, 'sort_order' => 4, 'step_type' => 'fields'],
@@ -104,7 +104,7 @@ class TutorFormBuilderSeeder extends Seeder
             ['step_id' => $stepIds['video_docs'], 'field_key' => 'portfolio_file', 'label' => 'نماذج أعمال', 'field_type' => 'file', 'is_required' => false, 'width' => 'full', 'sort_order' => 9, 'settings' => ['accept' => '.pdf,.jpg,.jpeg,.png,.ppt,.pptx', 'mimes' => 'pdf,jpg,jpeg,png,ppt,pptx']],
 
             // screening
-            ['step_id' => $stepIds['screening'], 'field_key' => 'why_sana', 'label' => 'لماذا ترغب في العمل مع أكاديمية سنا؟', 'field_type' => 'textarea', 'is_required' => true, 'width' => 'full', 'sort_order' => 1, 'settings' => ['max' => 5000, 'rows' => 3]],
+            ['step_id' => $stepIds['screening'], 'field_key' => 'why_sana', 'label' => 'لماذا ترغب في العمل مع منصة math2go؟', 'field_type' => 'textarea', 'is_required' => true, 'width' => 'full', 'sort_order' => 1, 'settings' => ['max' => 5000, 'rows' => 3]],
             ['step_id' => $stepIds['screening'], 'field_key' => 'weak_student_approach', 'label' => 'كيف تتعامل مع طالب ضعيف في الأساسيات؟', 'field_type' => 'textarea', 'is_required' => true, 'width' => 'full', 'sort_order' => 2, 'settings' => ['max' => 5000, 'rows' => 3]],
             ['step_id' => $stepIds['screening'], 'field_key' => 'online_interactivity', 'label' => 'كيف تجعل الحصة الأونلاين تفاعلية؟', 'field_type' => 'textarea', 'is_required' => true, 'width' => 'full', 'sort_order' => 3, 'settings' => ['max' => 5000, 'rows' => 3]],
             ['step_id' => $stepIds['screening'], 'field_key' => 'teaching_tools', 'label' => 'ما الأدوات التي تستخدمها في الشرح؟', 'field_type' => 'textarea', 'is_required' => true, 'width' => 'full', 'sort_order' => 4, 'settings' => ['max' => 5000, 'rows' => 3]],

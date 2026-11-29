@@ -173,17 +173,27 @@
                             @endif
                             <p class="text-xs text-slate-500 mb-4">{{ __('طلب') }} {{ optional($req->created_at)->diffForHumans() }}</p>
                             <div class="flex flex-wrap gap-2">
-                                <form action="{{ route('admin.subscription-requests.approve', $req) }}" method="POST" class="inline-flex flex-col sm:flex-row sm:items-end gap-2 w-full sm:w-auto">
+                                <form action="{{ route('admin.subscription-requests.approve', $req) }}" method="POST" class="inline-flex flex-col gap-2 w-full">
                                     @csrf
                                     @if($req->payment_method === 'online')
                                         <div class="w-full min-w-0">
                                             <label for="gw_tx_{{ $req->id }}" class="block text-[10px] font-semibold text-slate-500 mb-0.5">{{ __('مرجع فواتيرك (اختياري — من لوحة فواتيرك)') }}</label>
-                                            <input type="text" name="gateway_transaction_id" id="gw_tx_{{ $req->id }}" placeholder="{{ __('رقم العملية / الفاتورة') }}" class="w-full sm:w-48 text-xs rounded-lg border border-slate-200 px-2 py-1.5" dir="ltr" autocomplete="off">
+                                            <input type="text" name="gateway_transaction_id" id="gw_tx_{{ $req->id }}" placeholder="{{ __('رقم العملية / الفاتورة') }}" class="w-full text-xs rounded-lg border border-slate-200 px-2 py-1.5" dir="ltr" autocomplete="off">
+                                        </div>
+                                    @elseif(in_array($req->payment_method, ['bank_transfer', 'wallet', null, ''], true) || empty($req->payment_method))
+                                        <div class="w-full min-w-0">
+                                            <label for="wallet_{{ $req->id }}" class="block text-[10px] font-semibold text-slate-500 mb-0.5">{{ __('حساب الاستلام على المنصة') }}</label>
+                                            <select name="wallet_id" id="wallet_{{ $req->id }}" class="w-full text-xs rounded-lg border border-slate-200 px-2 py-1.5" @required(! $req->wallet_id)>
+                                                <option value="">{{ __('اختر الحساب') }}</option>
+                                                @foreach(($platformWallets ?? []) as $pw)
+                                                    <option value="{{ $pw->id }}" @selected((int) $req->wallet_id === (int) $pw->id)>{{ $pw->displayLabel() }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     @endif
-                                    <button type="submit" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors shrink-0">
+                                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors shrink-0">
                                         <i class="fas fa-check"></i>
-                                        {{ __('تفعيل الاشتراك') }}
+                                        {{ __('موافقة → فاتورة وتفعيل') }}
                                     </button>
                                 </form>
                                 <form action="{{ route('admin.subscription-requests.reject', $req) }}" method="POST" class="inline" onsubmit="return confirm(@json(__('هل تريد رفض هذا الطلب؟')));">

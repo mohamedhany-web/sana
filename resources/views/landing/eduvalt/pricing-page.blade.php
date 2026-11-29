@@ -1,4 +1,4 @@
-{{-- أنماط صفحة باقات SANA --}}
+{{-- أنماط صفحة باقات MATH2GO --}}
 <style>
     .edu-pricing-pillar {
         text-align: center;

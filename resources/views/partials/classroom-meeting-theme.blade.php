@@ -1,7 +1,7 @@
-{{-- ثيم موحّد لصفحات الانضمام والاجتماعات — ألوان وهوية منصة Sana --}}
+{{-- ثيم موحّد لصفحات الانضمام والاجتماعات — ألوان وهوية منصة math2go --}}
 @once
 @php
-    $mxPlatformName = config('brand.name', config('app.name', 'Sana'));
+    $mxPlatformName = config('brand.name', config('app.name', 'math2go'));
     $mxLogoUrl = \App\Services\AdminPanelBranding::logoPublicUrl();
 @endphp
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -459,6 +459,7 @@
         margin: 0;
     }
     .mx-meeting-ended-overlay p { color: #94a3b8; font-size: 0.875rem; margin: 0; }
+
     /* ═════════════════════════════════════════════════════════════
        math2go Live — Light (فاتح وزاهي) · طبقة تصميم فقط
        نفس العناصر والـ IDs والسلوك؛ الطبقة دي بتغيّر الشكل بس.

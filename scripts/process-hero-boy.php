@@ -6,8 +6,8 @@
  * Usage: php scripts/process-hero-boy.php [src] [dst]
  */
 
-$src = $argv[1] ?? __DIR__ . '/../public/img/sanua/hero-boy-raw.png';
-$dst = $argv[2] ?? __DIR__ . '/../public/img/sanua/hero-boy.png';
+$src = $argv[1] ?? __DIR__ . '/../public/img/m2g/hero-boy-raw.png';
+$dst = $argv[2] ?? __DIR__ . '/../public/img/m2g/hero-boy.png';
 
 if (! is_file($src)) {
     fwrite(STDERR, "Missing: {$src}\n");

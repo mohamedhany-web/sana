@@ -16,6 +16,11 @@ return new class extends Migration
             return;
         }
 
+        // MySQL-only: information_schema / MODIFY COLUMN / DROP FOREIGN KEY
+        if (Schema::getConnection()->getDriverName() !== 'mysql') {
+            return;
+        }
+
         // حذف Foreign Keys الموجودة إذا كانت موجودة باستخدام SQL مباشر
         $foreignKeys = DB::select("
             SELECT CONSTRAINT_NAME 

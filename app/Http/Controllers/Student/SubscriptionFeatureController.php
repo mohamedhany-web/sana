@@ -177,8 +177,8 @@ class SubscriptionFeatureController extends Controller
                 'prompt' => $prompt,
                 'game_html_url' => $gameHtmlUrl,
                 'game_storage_path' => $gameStoragePath,
-                'Sana_ai_text' => $aiText,
-                'Sana_ai_error' => $aiError,
+                'm2g_ai_text' => $aiText,
+                'm2g_ai_error' => $aiError,
             ]);
     }
 }

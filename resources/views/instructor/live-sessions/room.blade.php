@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="{{ config('brand.colors.blue') }}">
-    <title>{{ $liveSession->title }} — بث مباشر | {{ config('brand.name', 'Sana') }}</title>
+    <title>{{ $liveSession->title }} — بث مباشر | {{ config('brand.name', 'math2go') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     @include('partials.classroom-meeting-theme')
@@ -43,7 +43,7 @@
     </style>
 </head>
 @php
-    $platformName = config('brand.name', config('app.name', 'Sana'));
+    $platformName = config('brand.name', config('app.name', 'math2go'));
     $logoUrl = \App\Services\AdminPanelBranding::logoPublicUrl();
 @endphp
 <body class="mx-meeting-body">
@@ -146,7 +146,7 @@
 
     <div class="room-body">
         <div id="mx-video-stack" class="relative flex-1 min-h-0 flex flex-col">
-            <main id="mx-live-broadcast-root" class="flex-1 min-h-0 relative" role="application" aria-label="{{ __('غرفة البث — Sana') }}"></main>
+            <main id="mx-live-broadcast-root" class="flex-1 min-h-0 relative" role="application" aria-label="{{ __('غرفة البث — math2go') }}"></main>
         </div>
     </div>
 
@@ -163,8 +163,8 @@
         ══════════════════════════════════════════════ */
         const api = {
             executeCommand: function (cmd) {
-                if (cmd === 'hangup' && window.SanaLiveKit) {
-                    window.SanaLiveKit.disconnect();
+                if (cmd === 'hangup' && window.M2GLiveKit) {
+                    window.M2GLiveKit.disconnect();
                 }
             },
             addEventListener: function () {}
@@ -220,7 +220,7 @@
             const url  = URL.createObjectURL(blob);
             const a    = document.createElement('a');
             a.href     = url;
-            a.download = 'Sana-rec-' + Date.now() + '.webm';
+            a.download = 'm2g-pub-rec-' + Date.now() + '.webm';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);

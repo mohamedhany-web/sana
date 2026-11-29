@@ -79,7 +79,7 @@ echo "=== Full form POST with file uploads ===\n";
 $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
 $subjectIds = \App\Models\AcademicSubject::where('is_active', true)->limit(1)->pluck('id')->all();
 $yearIds = \App\Models\AcademicYear::where('is_active', true)->limit(1)->pluck('id')->all();
-$email = 'tutor-r2-'.Str::lower(Str::random(8)).'@sana-test.local';
+$email = 'tutor-r2-'.Str::lower(Str::random(8)).'@math2go-test.local';
 $token = 'r2-test-'.Str::random(16);
 
 $commitments = [];

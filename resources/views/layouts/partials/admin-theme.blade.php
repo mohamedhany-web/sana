@@ -18,7 +18,7 @@
 
     body { background: var(--admin-surface); }
 
-    /* ========== SIDEBAR — Sana dark ========== */
+    /* ========== SIDEBAR — math2go dark ========== */
     .admin-sidebar--brand {
         background: linear-gradient(180deg, var(--admin-sidebar-bg) 0%, var(--admin-sidebar-bg-2) 55%, #0f1633 100%) !important;
         border-inline-end: none !important;

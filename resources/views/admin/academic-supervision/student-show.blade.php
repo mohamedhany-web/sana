@@ -29,7 +29,7 @@
                 <p class="text-sm text-amber-700">{{ __('لا يوجد اشتراك نشط حالياً.') }}</p>
             @endif
             <p class="text-sm mt-3">
-                <span class="text-gray-500">Sana Classroom:</span>
+                <span class="text-gray-500">math2go Classroom:</span>
                 @if($hasClassroom)
                     <span class="font-semibold text-emerald-700">{{ __('مفعّل') }}</span>
                 @else

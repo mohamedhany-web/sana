@@ -75,7 +75,7 @@
 @endonce
 
 @php
-    $brandName = config('app.name', 'Sana');
+    $brandName = config('app.name', 'math2go');
     $logoUrl = $logoUrl ?? \App\Services\AdminPanelBranding::logoPublicUrl();
     $tagline = $tagline ?? trim((string) (\App\Services\PublicFooterSettings::payload()['brand_tagline'] ?? ''));
     $href = $href ?? route('home');

@@ -379,7 +379,7 @@
 
     {{-- Mascot --}}
     <div class="stu-sidebar-mascot">
-        <img src="{{ public_static_url('img/sanua/sidebar-mascot.png') }}" alt="" width="160" height="160" loading="lazy">
+        <img src="{{ public_static_url('img/m2g/sidebar-mascot.png') }}" alt="" width="160" height="160" loading="lazy">
         <p>{{ __('معاً نتعلّم وننجح! ✨') }}</p>
     </div>
 

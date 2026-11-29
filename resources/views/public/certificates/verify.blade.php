@@ -1,117 +1,127 @@
-@extends('layouts.public')
-
-@section('title', 'التحقق من الشهادة - ' . config('app.name'))
-@section('meta_description', 'تحقق من صحة شهادات ' . config('app.name') . ' عبر رمز التحقق أو الرقم التسلسلي.')
-@section('meta_keywords', 'تحقق شهادة, ' . config('app.name') . ', شهادات')
-@section('canonical_url', url()->current())
-
-@push('styles')
+@php
+    $brand = config('app.name', 'math2go');
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
+    $pub = fn (string $key) => str_replace(':brand', $brand, __('public.'.$key));
+    $htmlLang = $htmlLang ?? (str_starts_with((string) app()->getLocale(), 'en') ? 'en' : 'ar');
+    $htmlDir = $htmlDir ?? ($htmlLang === 'en' ? 'ltr' : 'rtl');
+@endphp
+<!DOCTYPE html>
+<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+    <title>{{ __('public.certificates_verify_cta') }} — {{ $brand }}</title>
+    <meta name="description" content="{{ $pub('certificates_panel_desc') }}">
+    <meta name="theme-color" content="#2A1050">
+    <link rel="canonical" href="{{ url('/certificates/verify') }}">
+    @include('partials.favicon-links')
+    @include('partials.seo-jsonld', ['jsonldType' => 'website'])
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    @include('partials.rtl-base')
+    @include('landing.m2g.theme')
+    @include('landing.m2g.courses-catalog-theme')
+    @include('landing.m2g.subpages-theme')
     @include('components.certificate-styles')
-@endpush
+</head>
+<body class="m2g-sub m2g-pub-home m2g-pub-courses-page">
 
-@section('content')
-<section class="hero-gradient min-h-[32vh] flex items-center relative overflow-hidden pt-28 pb-10" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.85) 25%, rgba(14, 165, 233, 0.7) 50%, rgba(14, 165, 233, 0.75) 75%, rgba(2, 132, 199, 0.8) 100%);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <h1 class="text-3xl md:text-4xl font-black text-white mb-2" style="text-shadow: 0 4px 16px rgba(0,0,0,0.8), 0 0 12px rgba(14, 165, 233, 0.4);">
-            التحقق من الشهادة
-        </h1>
-        <p class="text-white/95 text-sm md:text-base max-w-xl mx-auto">
-            أدخل رمز التحقق أو السيريال للتحقق من صحة الشهادة الصادرة عن {{ config('app.name') }}
-        </p>
+<div id="m2g-pub-scroll-progress"></div>
+@include('landing.m2g.navbar')
+
+<main class="m2g-pub-sub-page">
+
+<section class="m2g-pub-sub-hero">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-sub-hero__grid m2g-pub-reveal">
+            <div class="m2g-pub-sub-hero__content">
+                <nav class="m2g-pub-sub-hero__breadcrumb" aria-label="{{ __('public.breadcrumb_aria') }}">
+                    <a href="{{ route('home') }}">{{ $tr('nav.home') }}</a>
+                    <i class="fas fa-chevron-left" style="font-size:10px;opacity:.5"></i>
+                    <a href="{{ route('public.certificates') }}">{{ __('public.certificates_page_title') }}</a>
+                    <i class="fas fa-chevron-left" style="font-size:10px;opacity:.5"></i>
+                    <span>{{ __('public.certificates_verify_cta') }}</span>
+                </nav>
+                <span class="m2g-pub-sub-hero__eyebrow"><i class="fas fa-shield-halved"></i> {{ __('public.certificates_panel_title') }}</span>
+                <h1 class="m2g-pub-sub-hero__title">{{ __('public.certificates_verify_cta') }}</h1>
+                <p class="m2g-pub-sub-hero__sub">{{ $pub('certificates_panel_desc') }}</p>
+            </div>
+        </div>
     </div>
 </section>
 
-<div class="py-10 md:py-14 px-4">
-    <div class="max-w-4xl mx-auto">
-        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8 border border-slate-100">
-            <form method="GET" action="{{ route('public.certificates.verify') }}" class="flex flex-col sm:flex-row gap-4">
-                <input type="text"
-                       name="code"
-                       value="{{ request('code') }}"
-                       placeholder="أدخل رمز التحقق أو السيريال"
-                       class="flex-1 px-6 py-4 border-2 border-slate-200 rounded-xl bg-white text-slate-900 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-lg outline-none transition-colors">
-                <button type="submit"
-                        class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg shadow-sky-500/25 hover:shadow-xl whitespace-nowrap">
-                    <i class="fas fa-search ml-2"></i>
-                    التحقق
+<section class="m2g-pub-section">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-cert-verify-box m2g-pub-reveal">
+            <form method="GET" action="{{ route('public.certificates.verify') }}" class="m2g-pub-sub-toolbar" style="gap:12px;margin:0">
+                <label class="m2g-pub-sub-search" style="flex:1;margin:0">
+                    <input type="text" name="code" value="{{ request('code') }}" required
+                           placeholder="{{ $pub('certificates_panel_desc') }}">
+                    <i class="fas fa-hashtag"></i>
+                </label>
+                <button type="submit" class="m2g-pub-btn m2g-pub-btn--yellow">
+                    <i class="fas fa-search"></i> {{ __('public.search_btn') }}
                 </button>
             </form>
         </div>
 
         @if(isset($certificate))
-            @if($certificate && $isValid)
-                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-emerald-500">
-                    <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 p-6 text-white">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
-                                <i class="fas fa-check-circle text-3xl"></i>
+            @if($certificate && ($isValid ?? true))
+                <article class="m2g-pub-cert-card m2g-pub-reveal" style="margin-top:24px;text-align:start;border:2px solid #059669">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+                        <span class="m2g-pub-cert-card__icon" style="margin:0;width:48px;height:48px"><i class="fas fa-check-circle"></i></span>
+                        <div>
+                            <h2 style="margin:0;font-size:1.2rem">{{ __('public.certificates_type_completion_title') }}</h2>
+                            <p style="margin:4px 0 0;color:var(--muted);font-weight:600">{{ __('public.digital_certificate_verifiable') }}</p>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;gap:20px;margin-bottom:24px">
+                        <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+                            <div>
+                                <h3 style="font-size:.95rem;margin:0 0 10px">{{ __('auth.name') }}</h3>
+                                <p style="margin:0;font-weight:800">{{ $certificate->user->name ?? '—' }}</p>
                             </div>
                             <div>
-                                <h2 class="text-2xl font-black">شهادة إتمام رقمية صالحة</h2>
-                                <p class="text-emerald-100">تم التحقق من صحة هذه الشهادة على المنصة</p>
+                                <h3 style="font-size:.95rem;margin:0 0 10px">{{ __('public.certificates_page_title') }}</h3>
+                                <p style="margin:0;font-weight:800;font-family:monospace">{{ $certificate->certificate_number }}</p>
+                                @if($certificate->serial_number)
+                                    <p style="margin:8px 0 0;font-weight:700;font-family:monospace;font-size:.85rem">{{ $certificate->serial_number }}</p>
+                                @endif
+                            </div>
+                            <div>
+                                <p style="margin:0;color:var(--muted);font-weight:700;font-size:.85rem">
+                                    {{ $certificate->issued_at ? $certificate->issued_at->format('Y-m-d') : '—' }}
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="p-8">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-900 mb-4">معلومات المعلم</h3>
-                                <div class="space-y-2 text-sm">
-                                    <div><span class="text-gray-600">الاسم:</span> <span class="font-semibold text-gray-900">{{ $certificate->user->name ?? 'غير معروف' }}</span></div>
-                                    <div><span class="text-gray-600">البريد:</span> <span class="font-semibold text-gray-900">{{ $certificate->user->email ?? '-' }}</span></div>
-                                </div>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-gray-900 mb-4">معلومات الشهادة</h3>
-                                <div class="space-y-2 text-sm">
-                                    <div><span class="text-gray-600">رقم الشهادة:</span> <span class="font-semibold text-gray-900 font-mono">{{ $certificate->certificate_number }}</span></div>
-                                    @if($certificate->serial_number)
-                                    <div><span class="text-gray-600">السيريال:</span> <span class="font-semibold text-gray-900 font-mono">{{ $certificate->serial_number }}</span></div>
-                                    @endif
-                                    <div><span class="text-gray-600">تاريخ الإصدار:</span> <span class="font-semibold text-gray-900">{{ $certificate->issued_at ? $certificate->issued_at->format('Y-m-d') : '-' }}</span></div>
-                                    <div><span class="text-gray-600">الحالة:</span>
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
-                                            مُصدرة من المنصة
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-gray-200 pt-8">
-                            <h3 class="text-lg font-bold text-gray-900 mb-4">معاينة الشهادة</h3>
-                            <div class="certificate-container">
-                                @include('components.certificate-templates', [
-                                    'certificate' => $certificate,
-                                    'template' => $certificate->template ?? 'classic'
-                                ])
-                            </div>
-                        </div>
+                    <div class="certificate-container">
+                        @include('components.certificate-templates', [
+                            'certificate' => $certificate,
+                            'template' => $certificate->template ?? 'classic'
+                        ])
                     </div>
-                </div>
+                </article>
             @else
-                <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-red-500">
-                    <div class="text-center">
-                        <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-times-circle text-red-600 text-4xl"></i>
-                        </div>
-                        <h2 class="text-2xl font-black text-gray-900 mb-2">شهادة غير صحيحة</h2>
-                        <p class="text-red-600 font-semibold">{{ $error ?? 'تم اكتشاف تلاعب في الشهادة أو الشهادة غير موجودة' }}</p>
-                    </div>
+                <div class="m2g-pub-sub-empty m2g-pub-reveal" style="margin-top:24px;border-color:#FECACA;background:#FEF2F2">
+                    <div class="m2g-pub-sub-empty__icon" style="background:#FEE2E2;color:#B91C1C"><i class="fas fa-times-circle"></i></div>
+                    <p>{{ $error ?? __('public.no_results_hint') }}</p>
                 </div>
             @endif
         @elseif(isset($error))
-            <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-amber-500">
-                <div class="text-center">
-                    <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-exclamation-triangle text-amber-600 text-4xl"></i>
-                    </div>
-                    <h2 class="text-2xl font-black text-gray-900 mb-2">تنبيه</h2>
-                    <p class="text-amber-700 font-semibold">{{ $error }}</p>
-                </div>
+            <div class="m2g-pub-sub-empty m2g-pub-reveal" style="margin-top:24px;border-color:#FDE68A;background:#FFFBEB">
+                <div class="m2g-pub-sub-empty__icon" style="background:#FEF3C7;color:#92400E"><i class="fas fa-exclamation-triangle"></i></div>
+                <p>{{ $error }}</p>
             </div>
         @endif
     </div>
-</div>
-@endsection
+</section>
+
+</main>
+
+@include('landing.m2g.footer')
+@include('landing.m2g.scripts')
+@include('partials.pwa-service-worker')
+</body>
+</html>

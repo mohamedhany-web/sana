@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('instructor.submit_request_title') . ' - ' . config('app.name', 'Sana'))
+@section('title', __('instructor.submit_request_title') . ' - ' . config('app.name', 'math2go'))
 @section('header', __('instructor.submit_request_title'))
 
 @section('content')

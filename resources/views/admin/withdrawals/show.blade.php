@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'طلب سحب #' . ($withdrawal->request_number ?? $withdrawal->id) . ' - ' . config('app.name', 'Sana'))
+@section('title', 'طلب سحب #' . ($withdrawal->request_number ?? $withdrawal->id) . ' - ' . config('app.name', 'math2go'))
 @section('header', __('تفاصيل طلب السحب'))
 
 @section('content')

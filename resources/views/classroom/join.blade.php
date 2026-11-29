@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="{{ config('brand.colors.blue') }}">
-    <title>انضمام للاجتماع — {{ config('brand.name', 'Sana') }}</title>
+    <title>انضمام للاجتماع — {{ config('brand.name', 'math2go') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     @include('partials.classroom-meeting-theme')
@@ -15,7 +15,7 @@
     </style>
 </head>
 @php
-    $platformName = config('brand.name', config('app.name', 'Sana'));
+    $platformName = config('brand.name', config('app.name', 'math2go'));
     $logoUrl = \App\Services\AdminPanelBranding::logoPublicUrl();
     $isAuthenticated = (bool) ($authUser ?? auth()->user());
     $displayName = $isAuthenticated ? ($authUser->name ?? auth()->user()->name) : null;
@@ -162,7 +162,7 @@
         'livekitTokenUrl' => $livekitTokenUrl,
         'livekitContainerId' => 'jitsi-container',
         'livekitAutoConnect' => false,
-        'livekitOnLeftJs' => 'if (window.__sanaJoinIntentionalLeave) { if (typeof closeStudentSession === "function") closeStudentSession(); else if (typeof leaveMeetingAndReload === "function") leaveMeetingAndReload(); }',
+        'livekitOnLeftJs' => 'if (window.__m2gJoinIntentionalLeave) { if (typeof closeStudentSession === "function") closeStudentSession(); else if (typeof leaveMeetingAndReload === "function") leaveMeetingAndReload(); }',
     ])
     <script>
         const code = '{{ $code }}';
@@ -186,8 +186,8 @@
                 clearInterval(heartbeatTimer);
                 heartbeatTimer = null;
             }
-            if (window.SanaLiveKit && typeof window.SanaLiveKit.disconnect === 'function') {
-                window.SanaLiveKit.disconnect();
+            if (window.M2GLiveKit && typeof window.M2GLiveKit.disconnect === 'function') {
+                window.M2GLiveKit.disconnect();
             }
             leaveMeetingAndReload();
         }
@@ -261,7 +261,7 @@
                     return;
                 }
                 joinToken = enterData.token;
-                window.__sanaLiveKitParticipantToken = joinToken;
+                window.__m2gLiveKitParticipantToken = joinToken;
                 applyPresence(enterData);
             } catch (e) {
                 alert('تعذر الاتصال بالخادم. حاول مرة أخرى.');
@@ -274,9 +274,9 @@
             document.getElementById('join-screen').classList.add('hidden');
             document.getElementById('meeting-screen').classList.remove('hidden');
 
-            if (window.SanaLiveKit && typeof window.SanaLiveKit.connect === 'function') {
+            if (window.M2GLiveKit && typeof window.M2GLiveKit.connect === 'function') {
                 try {
-                    await window.SanaLiveKit.connect();
+                    await window.M2GLiveKit.connect();
                 } catch (e) {
                     alert(e.message || 'تعذر الاتصال بغرفة البث.');
                     joinInProgress = false;
@@ -286,7 +286,8 @@
                 }
             }
 
-            heartbeatTimer = setInterval(async function() {
+            let heartbeatMisses = 0;
+            async function sendHeartbeat() {
                 if (!joinToken) return;
                 try {
                     const resp = await fetch(`/classroom/join/${code}/heartbeat`, {
@@ -300,22 +301,36 @@
                         body: JSON.stringify({ token: joinToken })
                     });
                     const data = await resp.json().catch(function () { return {}; });
-                    if (data.meeting_ended || resp.status === 409 || resp.status === 404) {
+                    // 409 / meeting_ended = نهاية حقيقية. 404 لمرة واحدة ممكن race بعد revive — متقفلش الجلسة فوراً
+                    if (data.meeting_ended || resp.status === 409) {
                         closeStudentSession();
                         return;
                     }
+                    if (resp.status === 404) {
+                        heartbeatMisses += 1;
+                        if (heartbeatMisses >= 3) closeStudentSession();
+                        return;
+                    }
+                    heartbeatMisses = 0;
                     applyPresence(data);
                 } catch (e) {}
-            }, isLessonMeeting ? 15000 : 30000);
+            }
+
+            heartbeatTimer = setInterval(sendHeartbeat, isLessonMeeting ? 15000 : 30000);
+            // التبويب الخلفي بيبطّئ التايمر: نبعت نبضة فورية أول ما المستخدم يرجع للتبويب أو الشبكة ترجع
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) sendHeartbeat();
+            });
+            window.addEventListener('online', sendHeartbeat);
 
             document.getElementById('btn-leave').onclick = function() {
                 sessionClosed = true;
-                window.__sanaJoinIntentionalLeave = true;
-                if (window.SanaLiveKit) {
-                    if (typeof window.SanaLiveKit.markIntentionalLeave === 'function') {
-                        window.SanaLiveKit.markIntentionalLeave();
+                window.__m2gJoinIntentionalLeave = true;
+                if (window.M2GLiveKit) {
+                    if (typeof window.M2GLiveKit.markIntentionalLeave === 'function') {
+                        window.M2GLiveKit.markIntentionalLeave();
                     }
-                    window.SanaLiveKit.disconnect({ intentional: true });
+                    window.M2GLiveKit.disconnect({ intentional: true });
                 }
                 leaveMeetingAndReload();
             };
@@ -330,7 +345,7 @@
         }
 
         async function leaveMeetingAndReload() {
-            window.__sanaJoinIntentionalLeave = true;
+            window.__m2gJoinIntentionalLeave = true;
             if (heartbeatTimer) clearInterval(heartbeatTimer);
             heartbeatTimer = null;
             if (joinToken) {
@@ -358,7 +373,7 @@
 
         // لا نرسل leave عند خلفية الموبايل/قفل الشاشة — هذا كان يسبب طرد خلال دقائق
         window.addEventListener('pagehide', function(e) {
-            if (!joinToken || !window.__sanaJoinIntentionalLeave) return;
+            if (!joinToken || !window.__m2gJoinIntentionalLeave) return;
             if (e.persisted) return;
             try {
                 navigator.sendBeacon(

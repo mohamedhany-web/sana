@@ -1,5 +1,5 @@
 @include('emails.partials.layout-start', [
-    'preheader' => 'تم تفعيل حسابك كمعلم في '.config('app.name', 'Sana'),
+    'preheader' => 'تم تفعيل حسابك كمعلم في '.config('app.name', 'math2go'),
     'title' => 'تم تفعيل حسابك',
 ])
 
@@ -13,7 +13,7 @@
         مرحباً {{ $user->name }}،
         <br>
         نهنئك! تم تفعيل حسابك في
-        <strong style="color:#0f172a;">{{ config('app.name', 'أكاديمية سنا') }}</strong>
+        <strong style="color:#0f172a;">{{ config('app.name', 'منصة math2go') }}</strong>
         ويمكنك الآن الدخول إلى بوابة المعلمين والبدء بالعمل.
     </td>
 </tr>

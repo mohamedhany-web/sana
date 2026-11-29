@@ -321,6 +321,9 @@ Route::middleware('auth')->group(function () {
 Route::get('/courses', [\App\Http\Controllers\Public\CoursesCatalogController::class, 'index'])->name('public.courses');
 Route::get('/courses/saved', [\App\Http\Controllers\Public\CoursesCatalogController::class, 'saved'])->name('public.courses.saved');
 
+// تحويل رابط /teachers القديم إلى صفحة المعلّمين
+Route::redirect('/teachers', '/instructors', 301);
+
 // صفحة المدربين (الملفات التعريفية المعتمدة)
 Route::get('/instructors', [\App\Http\Controllers\Public\InstructorController::class, 'index'])->name('public.instructors.index');
 Route::get('/instructors/{instructor}', [\App\Http\Controllers\Public\InstructorController::class, 'show'])->name('public.instructors.show');
@@ -895,6 +898,14 @@ Route::middleware(['auth', 'prevent-concurrent'])->group(function () {
         Route::post('/academic-subjects/{academicSubject}/toggle-status', [\App\Http\Controllers\Admin\AcademicSubjectController::class, 'toggleStatus'])->name('academic-subjects.toggle-status');
         Route::post('/academic-subjects/reorder', [\App\Http\Controllers\Admin\AcademicSubjectController::class, 'reorder'])->name('academic-subjects.reorder');
 
+        Route::get('/education-curricula', [\App\Http\Controllers\Admin\EducationCurriculumController::class, 'index'])->name('education-curricula.index');
+        Route::get('/education-curricula/create', [\App\Http\Controllers\Admin\EducationCurriculumController::class, 'create'])->name('education-curricula.create');
+        Route::post('/education-curricula', [\App\Http\Controllers\Admin\EducationCurriculumController::class, 'store'])->name('education-curricula.store');
+        Route::get('/education-curricula/{educationCurriculum}/edit', [\App\Http\Controllers\Admin\EducationCurriculumController::class, 'edit'])->name('education-curricula.edit');
+        Route::put('/education-curricula/{educationCurriculum}', [\App\Http\Controllers\Admin\EducationCurriculumController::class, 'update'])->name('education-curricula.update');
+        Route::delete('/education-curricula/{educationCurriculum}', [\App\Http\Controllers\Admin\EducationCurriculumController::class, 'destroy'])->name('education-curricula.destroy');
+        Route::post('/education-curricula/{educationCurriculum}/toggle-status', [\App\Http\Controllers\Admin\EducationCurriculumController::class, 'toggleStatus'])->name('education-curricula.toggle');
+
         // مسارات الكورسات (تصفية صفحة /courses العامة)
         Route::resource('course-categories', \App\Http\Controllers\Admin\CourseCategoryController::class)->except(['show', 'create']);
 
@@ -1073,6 +1084,10 @@ Route::middleware(['auth', 'prevent-concurrent'])->group(function () {
 
         // إدارة الأسعار والباقات
         Route::get('/pricing-packages', [\App\Http\Controllers\Admin\PricingPackagesHubController::class, 'index'])->name('pricing-packages.index');
+
+        // فصل المسجّل عن اللايف — لوحات إدارة وإدخال
+        Route::get('/catalog/recorded', [\App\Http\Controllers\Admin\CatalogHubController::class, 'recorded'])->name('catalog.recorded');
+        Route::get('/catalog/live', [\App\Http\Controllers\Admin\CatalogHubController::class, 'live'])->name('catalog.live');
         Route::resource('packages', \App\Http\Controllers\Admin\PackageController::class);
         Route::post('/packages/{course}/update-price', [\App\Http\Controllers\Admin\PackageController::class, 'updatePrice'])->name('packages.update-price');
         Route::post('/packages/bulk-update', [\App\Http\Controllers\Admin\PackageController::class, 'updateBulkPrices'])->name('packages.bulk-update');

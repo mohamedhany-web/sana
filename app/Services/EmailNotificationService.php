@@ -38,7 +38,7 @@ class EmailNotificationService
             ];
         }
 
-        $subject = $subject ?: 'رسالة من منصة ' . config('app.name', 'Sana');
+        $subject = $subject ?: 'رسالة من منصة ' . config('app.name', 'math2go');
 
         try {
             Mail::raw($message, function ($mail) use ($email, $subject) {

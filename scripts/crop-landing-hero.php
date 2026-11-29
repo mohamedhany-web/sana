@@ -1,5 +1,5 @@
 <?php
-$src = __DIR__ . '/../public/img/sanua/landing-reference.png';
+$src = __DIR__ . '/../public/img/m2g/landing-reference.png';
 if (! is_file($src)) { echo "missing\n"; exit(1); }
 $img = imagecreatefrompng($src);
 $w = imagesx($img);
@@ -12,6 +12,6 @@ $cx = (int) ($w * 0.52);
 $cy = (int) ($h * 0.055);
 $cropped = imagecrop($img, ['x' => $cx, 'y' => $cy, 'width' => $cw, 'height' => $ch]);
 if ($cropped) {
-    imagepng($cropped, __DIR__ . '/../public/img/sanua/landing-hero-scene.png', 1);
+    imagepng($cropped, __DIR__ . '/../public/img/m2g/landing-hero-scene.png', 1);
     echo "saved landing-hero-scene.png {$cw}x{$ch}\n";
 }

@@ -124,7 +124,14 @@ class ClassroomJoinController extends Controller
 
         $owner = $meeting->user;
         if ($owner && $meeting->started_at && ! LessonMeetingAccess::isLessonMeeting($meeting)) {
-            $limits = SubscriptionLimitService::limitsForUser($owner);
+            // ميتنج الإدارة له حدوده الخاصة (حد أقصى 480 دقيقة) — نفس حدود AdminClassroomController،
+            // مش حدود باقة الأدمن الشخصية (60 دقيقة) وإلا الميتنج بيتقفل على الكل بعد ساعة.
+            $isAdminHosted = (bool) data_get($meeting->settings, 'hosted_by_admin', false)
+                || in_array((string) ($owner->role ?? ''), ['super_admin', 'admin'], true)
+                || (bool) ($owner->is_employee ?? false);
+            $limits = $isAdminHosted
+                ? ['classroom_max_duration_minutes' => 480]
+                : SubscriptionLimitService::limitsForUser($owner);
             $packageMax = (int) $limits['classroom_max_duration_minutes'];
             $effectiveDuration = (int) ($meeting->planned_duration_minutes ?: $packageMax);
             if ($effectiveDuration > $packageMax) {
@@ -207,12 +214,32 @@ class ClassroomJoinController extends Controller
             ->where('token', $token)
             ->first();
 
-        if (! $participant || $participant->left_at) {
+        if (! $participant) {
             return response()->json(['ok' => false], 404);
         }
 
-        $participant->update(['last_seen_at' => now()]);
         $attendance = app(TutorAttendanceService::class);
+
+        // لو المشارك اتعلّم "خرج" بسبب تأخر النبضة (شبكة/تبويب خلفي) نرجّعه بدل ما نطرده.
+        // الخروج بسبب التأخر بيسجّل left_at = آخر ظهور (أقدم من مهلة الحضور دايماً)،
+        // أما الخروج المقصود (/leave) فبيسجّل وقت الخروج الحالي — ده ما بنرجّعوش (404).
+        if ($participant->left_at) {
+            $meeting->refresh();
+            if ($meeting->ended_at || LessonMeetingAccess::isClosedForJoin($meeting)) {
+                return response()->json([
+                    'ok' => false,
+                    'meeting_ended' => true,
+                    'message' => __('قام المعلم بإنهاء الاجتماع.'),
+                ], 409);
+            }
+            if (! TutorAttendanceService::wasExpiredAsStale($participant)) {
+                return response()->json(['ok' => false], 404);
+            }
+            $participant->update(['left_at' => null, 'last_seen_at' => now()]);
+            $attendance->handleParticipantJoined($meeting, $participant->fresh());
+        }
+
+        $participant->update(['last_seen_at' => now()]);
         $attendance->expireStaleParticipants($meeting);
         $meeting->refresh();
         $meetingEnded = (bool) $meeting->ended_at || LessonMeetingAccess::isClosedForJoin($meeting);

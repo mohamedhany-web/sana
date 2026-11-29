@@ -1,0 +1,50 @@
+[
+  {
+    "asset": "logo-full",
+    "width": 1774,
+    "height": 887,
+    "png_bytes": 1237328,
+    "webp_bytes": 826672,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "lossless_pixel_match": true
+  },
+  {
+    "asset": "logo-header",
+    "width": 2070,
+    "height": 760,
+    "png_bytes": 1455623,
+    "webp_bytes": 919244,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "lossless_pixel_match": true
+  },
+  {
+    "asset": "favicon-master",
+    "width": 1254,
+    "height": 1254,
+    "png_bytes": 1306775,
+    "webp_bytes": 742660,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "lossless_pixel_match": true
+  },
+  {
+    "asset": "hero",
+    "width": 1370,
+    "height": 1148,
+    "png_bytes": 1297045,
+    "webp_bytes": 802112,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "lossless_pixel_match": true
+  }
+]

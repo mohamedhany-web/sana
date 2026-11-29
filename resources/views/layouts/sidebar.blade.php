@@ -7,8 +7,8 @@
                 <i class="fas fa-code text-white text-lg relative z-10 rotate-animation"></i>
             </div>
             <div>
-                <h2 class="text-lg font-black text-gray-900">{{ config('app.name', 'Sana') }}</h2>
-                <p class="text-xs text-sky-600 font-medium">{{ config('app.name', 'Sana') }}</p>
+                <h2 class="text-lg font-black text-gray-900">{{ config('app.name', 'math2go') }}</h2>
+                <p class="text-xs text-sky-600 font-medium">{{ config('app.name', 'math2go') }}</p>
             </div>
         </div>
     </div>
@@ -325,6 +325,10 @@
                             <span>مجموعات المهارات</span>
                         </a></li>
                         @endhasPermission
+                        <li><a href="{{ route('admin.education-curricula.index') }}" class="flex items-center gap-2 px-4 py-2 text-sm rounded-lg hover:bg-gradient-to-r hover:from-sky-50 hover:to-slate-50 transition-all duration-300 text-gray-600 hover:text-sky-700 {{ request()->routeIs('admin.education-curricula.*') ? 'bg-gradient-to-r from-sky-100 to-slate-100 text-sky-700 font-semibold' : '' }}">
+                            <i class="fas fa-globe w-4"></i>
+                            <span>مناهج الطلاب</span>
+                        </a></li>
                         @hasPermission('manage.courses')
                         @php
                             $advancedCoursesActive = request()->routeIs('admin.advanced-courses.*') || request()->routeIs('admin.courses.lessons.*');

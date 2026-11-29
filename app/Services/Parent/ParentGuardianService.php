@@ -110,7 +110,7 @@ class ParentGuardianService
 
     private function internalParentEmail(User $student): string
     {
-        $host = parse_url(config('app.url', 'http://localhost'), PHP_URL_HOST) ?: 'sana.local';
+        $host = parse_url(config('app.url', 'http://localhost'), PHP_URL_HOST) ?: 'math2go.local';
         $token = substr(md5(strtolower((string) $student->email).$student->id), 0, 10);
 
         return 'parent.'.$student->id.'.'.$token.'@login.'.$host;

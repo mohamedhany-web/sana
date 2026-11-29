@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', ($pageTitle ?? __('إدارة المستخدمين')) . ' - ' . config('app.name', 'Sana'))
+@section('title', ($pageTitle ?? __('إدارة المستخدمين')) . ' - ' . config('app.name', 'math2go'))
 @section('header', $pageTitle ?? __('إدارة المستخدمين'))
 
 @push('styles')

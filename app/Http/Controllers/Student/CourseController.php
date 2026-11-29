@@ -30,17 +30,8 @@ class CourseController extends Controller
             ->where('status', 'active')
             ->exists();
 
-        // جلب المحافظ الإلكترونية النشطة المتاحة للتحويل
-        $availableWallets = \App\Models\Wallet::where('is_active', true)
-            ->whereNotNull('type')
-            ->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer'])
-            ->where(function($query) {
-                $query->whereNotNull('account_number')
-                      ->orWhereNotNull('name');
-            })
-            ->orderBy('type')
-            ->orderBy('name')
-            ->get();
+        // جلب حسابات الاستلام النشطة المتاحة للتحويل اليدوي
+        $availableWallets = \App\Models\Wallet::receivingAccountsQuery()->get();
 
         $studentWalletBalance = (float) (Wallet::where('user_id', auth()->id())->value('balance') ?? 0);
 

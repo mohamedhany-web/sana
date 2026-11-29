@@ -323,10 +323,10 @@ class InstructorApplicationsController extends Controller
         $completeMode = true;
         $prefill = [
             'name' => 'معاينة نموذج',
-            'email' => 'preview@sanaedu.com',
+            'email' => 'preview@math2goedu.com',
         ];
 
-        return view('tutor.apply', compact(
+        return view('tutor.apply-complete', compact(
             'subjects',
             'years',
             'phoneCountries',

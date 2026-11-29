@@ -33,7 +33,7 @@ file_put_contents($cvPath, "%PDF-1.4\n% Simulated CV\n");
 $degreePath = $tmpDir.'/degree.pdf';
 file_put_contents($degreePath, "%PDF-1.4\n% Simulated degree\n");
 
-$email = 'tutor-sim-'.Str::lower(Str::random(8)).'@sana-test.local';
+$email = 'tutor-sim-'.Str::lower(Str::random(8)).'@math2go-test.local';
 $token = 'test-csrf-'.Str::random(16);
 
 $commitments = [];
@@ -64,7 +64,7 @@ $payload = [
     'grades_taught' => 'متوسط وثانوي',
     'curricula_experience_text' => 'المنهج السعودي',
     'headline' => 'معلم رياضيات — ثانوي',
-    'bio' => 'نبذة تجريبية لاختبار نموذج التقديم في أكاديمية سنا. خبرة في التدريس الأونلاين والحضوري.',
+    'bio' => 'نبذة تجريبية لاختبار نموذج التقديم في منصة math2go. خبرة في التدريس الأونلاين والحضوري.',
     'specializations' => ['math'],
     'curricula' => ['saudi'],
     'stages' => ['high'],

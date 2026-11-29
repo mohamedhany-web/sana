@@ -25,7 +25,7 @@
                 <tr>
                     <td style="background:linear-gradient(135deg,#6A2CFF 0%,#1D4EDB 100%);padding:22px 28px;text-align:right;">
                         <div style="font-family:Tahoma,'Segoe UI',Arial,sans-serif;font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;">
-                            {{ config('app.name', 'Sana') }}
+                            {{ config('app.name', 'math2go') }}
                         </div>
                         <div style="font-family:Tahoma,'Segoe UI',Arial,sans-serif;font-size:12px;color:rgba(255,255,255,.85);margin-top:4px;">
                             أكاديمية تعليمية

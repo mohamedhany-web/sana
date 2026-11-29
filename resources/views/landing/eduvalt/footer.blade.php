@@ -1,6 +1,6 @@
 @php
     $brand = config('app.name');
-    $tr = fn (string $key) => str_replace(':brand', $brand, __('sana_home.'.$key));
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
 @endphp
 <footer class="bg-[#0F172A] text-slate-300 pt-16 pb-8">
     <div class="edu-container">

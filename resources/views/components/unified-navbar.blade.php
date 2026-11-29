@@ -112,7 +112,7 @@
                     </div>
                 @endif
                 <div>
-                    <p class="text-white font-black text-[17px]">Sana</p>
+                    <p class="text-white font-black text-[17px]">math2go</p>
                     <p class="text-white/50 text-[12px] font-semibold">{{ $navbarBrandTagline }}</p>
                 </div>
             </div>

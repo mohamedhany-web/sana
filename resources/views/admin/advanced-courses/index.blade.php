@@ -26,6 +26,8 @@
         </div>
     @endif
 
+    @include('admin.partials.catalog-path-map', ['focus' => 'recorded'])
+
     {{-- الهيدر + KPI --}}
     <section class="rounded-2xl bg-white border border-slate-200 shadow-lg overflow-hidden">
         <div class="px-6 py-5 bg-gradient-to-l from-indigo-50 to-white border-b border-slate-200 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

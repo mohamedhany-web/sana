@@ -329,10 +329,29 @@ class AuthController extends Controller
 
         $phoneCountries = config('phone_countries.countries', []);
         $defaultCountry = collect($phoneCountries)->firstWhere('code', config('phone_countries.default_country', 'SA'));
+        $educationCurricula = \App\Models\EducationCurriculum::query()
+            ->active()
+            ->ordered()
+            ->get(['id', 'code', 'name_ar', 'name_en', 'country_code']);
+        $educationCurriculaJson = $educationCurricula->map(static function ($c) {
+            return [
+                'id' => $c->id,
+                'name_ar' => $c->name_ar,
+                'code' => $c->code,
+            ];
+        })->values()->all();
         $authBackgroundUrl = \Illuminate\Support\Facades\Storage::disk('public')->exists(\App\Providers\AppServiceProvider::AUTH_BACKGROUND_STORAGE_PATH)
             ? public_storage_url(\App\Providers\AppServiceProvider::AUTH_BACKGROUND_STORAGE_PATH)
             : asset('images/brainstorm-meeting.jpg');
-        return view('auth.register', compact('phoneCountries', 'defaultCountry', 'authBackgroundUrl', 'pendingReferralCode', 'prefillAccountType'));
+        return view('auth.register', compact(
+            'phoneCountries',
+            'defaultCountry',
+            'authBackgroundUrl',
+            'pendingReferralCode',
+            'prefillAccountType',
+            'educationCurricula',
+            'educationCurriculaJson'
+        ));
     }
 
 
@@ -356,6 +375,7 @@ class AuthController extends Controller
             'country_code' => 'required|string|max:10',
             'phone' => 'required|string|max:20',
             'email' => 'required|email|unique:users',
+            'education_curriculum_id' => 'required|exists:education_curricula,id',
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'onboarding_goal' => 'nullable|string|max:50',
             'onboarding_level' => 'nullable|string|max:50',
@@ -368,6 +388,8 @@ class AuthController extends Controller
             'email.required' => 'البريد الإلكتروني مطلوب',
             'email.email' => 'البريد الإلكتروني غير صحيح',
             'email.unique' => 'البريد الإلكتروني مسجل مسبقاً',
+            'education_curriculum_id.required' => 'اختيار المنهج مطلوب',
+            'education_curriculum_id.exists' => 'المنهج المحدد غير متاح',
             'password.required' => 'كلمة المرور مطلوبة',
             'password.confirmed' => 'تأكيد كلمة المرور غير متطابق',
         ]);
@@ -405,6 +427,17 @@ class AuthController extends Controller
             'completed_at' => now()->toIso8601String(),
         ]);
 
+        $curriculum = \App\Models\EducationCurriculum::query()
+            ->active()
+            ->whereKey((int) $request->input('education_curriculum_id'))
+            ->first();
+
+        if (! $curriculum) {
+            return back()->withErrors(['education_curriculum_id' => __('المنهج المحدد غير متاح')])
+                ->withInput()
+                ->with(compact('phoneCountries', 'defaultCountry'));
+        }
+
         $user = User::create([
             'name' => $request->name,
             'phone' => $fullPhone,
@@ -414,6 +447,19 @@ class AuthController extends Controller
             'is_active' => true,
             'onboarding_preferences' => $onboardingPreferences ?: null,
         ]);
+
+        \App\Models\StudentLearningProfile::updateOrCreate(
+            ['user_id' => $user->id],
+            [
+                'education_curriculum_id' => $curriculum->id,
+                'curriculum_label' => $curriculum->name_ar,
+                'matching_mode' => \App\Models\StudentLearningProfile::MODE_PICK_TEACHER,
+                'preferred_session_type' => \App\Models\StudentLearningProfile::SESSION_ONE_TO_ONE,
+                'lesson_hours_quota' => 0,
+                'lesson_hours_used' => 0,
+                'lesson_hours_bonus' => 0,
+            ]
+        );
 
         $referralCode = $request->input('referral_code');
         if ($referralCode === null || $referralCode === '') {

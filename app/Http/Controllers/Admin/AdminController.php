@@ -268,7 +268,7 @@ class AdminController extends Controller
             $query = User::query()
                 ->where('role', 'student')
                 ->with([
-                    'studentLearningProfile',
+                    'studentLearningProfile.educationCurriculum',
                     'subscriptions' => function ($q) use ($activeSubscription) {
                         $activeSubscription($q);
                         $q->latest()->limit(1);
@@ -601,11 +601,12 @@ class AdminController extends Controller
     {
         Log::info('editUser: start', ['id' => $id]);
         try {
-            $user = User::findOrFail($id);
+            $user = User::with('studentLearningProfile.educationCurriculum')->findOrFail($id);
             Log::info('editUser: user loaded', ['user_id' => $user->id]);
+            $educationCurricula = \App\Models\EducationCurriculum::query()->ordered()->get();
 
             // إجبار الرندر داخل try لالتقاط أي خطأ في الـ Blade/Layout
-            $view = view('admin.users.edit', compact('user'))
+            $view = view('admin.users.edit', compact('user', 'educationCurricula'))
                 ->with('errors', session('errors', new ViewErrorBag()));
             $rendered = $view->render();
 
@@ -696,6 +697,40 @@ class AdminController extends Controller
             }
 
             $user->update($updateData);
+
+            if (($updateData['role'] ?? $user->role) === 'student'
+                && $request->has('education_curriculum_id')) {
+                $curriculumId = $request->filled('education_curriculum_id')
+                    ? (int) $request->input('education_curriculum_id')
+                    : null;
+
+                if ($curriculumId) {
+                    $curriculum = \App\Models\EducationCurriculum::query()->find($curriculumId);
+                    if (! $curriculum) {
+                        if ($isAjax) {
+                            return response()->json([
+                                'success' => false,
+                                'message' => __('المنهج المحدد غير موجود'),
+                            ], 422);
+                        }
+
+                        return back()->withErrors(['education_curriculum_id' => __('المنهج المحدد غير موجود')])->withInput();
+                    }
+
+                    \App\Models\StudentLearningProfile::updateOrCreate(
+                        ['user_id' => $user->id],
+                        [
+                            'education_curriculum_id' => $curriculum->id,
+                            'curriculum_label' => $curriculum->name_ar,
+                        ]
+                    );
+                } elseif ($user->studentLearningProfile) {
+                    $user->studentLearningProfile->update([
+                        'education_curriculum_id' => null,
+                        'curriculum_label' => null,
+                    ]);
+                }
+            }
 
             // تعطيل ActivityLog هنا لتفادي تعليق/تعطل الاستجابة بعد الحفظ.
 

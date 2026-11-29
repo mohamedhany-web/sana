@@ -68,7 +68,7 @@ return [
   'commitments' => [
       'official_channels_only' => 'ألتزم بعدم التواصل مع الطلاب خارج القنوات الرسمية.',
       'punctuality' => 'ألتزم بالحضور في المواعيد المحددة.',
-      'no_private_lessons' => 'ألتزم بعدم تقديم حصص خاصة لطلاب سنا خارج الأكاديمية.',
+      'no_private_lessons' => 'ألتزم بعدم تقديم حصص خاصة لطلاب math2go خارج الأكاديمية.',
       'data_privacy' => 'ألتزم بالحفاظ على سرية بيانات الطلاب وأولياء الأمور.',
       'recording_consent' => 'أوافق على تسجيل بعض الحصص لأغراض الجودة والمتابعة عند الحاجة.',
       'quality_review' => 'أوافق على مراجعة أدائي من إدارة الجودة في الأكاديمية.',
@@ -89,4 +89,11 @@ return [
       'needs_training' => 'يحتاج تدريب',
       'reject' => 'رفض',
   ],
+
+  /*
+   * إصدارات سياسة/نموذج التقديم — تُخزَّن مع application_data.
+   * المفاتيح الداخلية القديمة (مثل why_sana) تبقى متوافقة مع البيانات المخزّنة.
+   */
+  'form_version' => env('TUTOR_APPLY_FORM_VERSION', '2026-11-math2go'),
+  'policy_version' => env('TUTOR_APPLY_POLICY_VERSION', '2026-11-math2go'),
 ];

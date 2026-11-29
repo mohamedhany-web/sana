@@ -112,11 +112,7 @@ class OrderController extends Controller
             'salesNotes.user',
         ]);
 
-        $platformWallets = Wallet::where('is_active', true)
-            ->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer'])
-            ->orderBy('type')
-            ->orderBy('name')
-            ->get();
+        $platformWallets = Wallet::receivingAccountsQuery()->get();
 
         $salesEmployees = User::query()
             ->where('is_employee', true)
@@ -144,7 +140,7 @@ class OrderController extends Controller
         $validated = $request->validate([
             'wallet_id' => [
                 'required',
-                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer']),
+                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', Wallet::RECEIVING_TYPES),
             ],
         ], [
             'wallet_id.required' => 'اختر حساب الاستلام على المنصة.',

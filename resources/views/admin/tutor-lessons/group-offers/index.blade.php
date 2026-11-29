@@ -6,6 +6,8 @@
 <div class="max-w-6xl mx-auto">
     @include('admin.tutor-lessons._nav')
 
+    @include('admin.partials.catalog-path-map', ['focus' => 'live'])
+
     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
             <h1 class="text-2xl font-black text-slate-900">عروض حجز المجموعات</h1>

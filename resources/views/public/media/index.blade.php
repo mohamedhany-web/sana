@@ -1,122 +1,118 @@
-@extends('layouts.public')
+@php
+    $brand = config('app.name', 'math2go');
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
+    $htmlLang = $htmlLang ?? (str_starts_with((string) app()->getLocale(), 'en') ? 'en' : 'ar');
+    $htmlDir = $htmlDir ?? ($htmlLang === 'en' ? 'ltr' : 'rtl');
+    $currentType = request('type', '');
+@endphp
+<!DOCTYPE html>
+<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+    <title>{{ __('public.media_page_title') }} ? {{ $brand }}</title>
+    <meta name="description" content="{{ __('public.media_page_title') }} ? {{ $brand }}">
+    <meta name="theme-color" content="#2A1050">
+    <link rel="canonical" href="{{ url('/gallery') }}">
+    @include('partials.favicon-links')
+    @include('partials.seo-jsonld', ['jsonldType' => 'website'])
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    @include('partials.rtl-base')
+    @include('landing.m2g.theme')
+    @include('landing.m2g.courses-catalog-theme')
+    @include('landing.m2g.subpages-theme')
+</head>
+<body class="m2g-sub m2g-pub-home m2g-pub-courses-page">
 
-@section('title', __('public.media_page_title') . ' - ' . __('public.site_suffix'))
-@section('meta_description', '??????? ????????? ????? Sana — ??????? ????? ?????? ?????? ??????? ????????.')
-@section('meta_keywords', '????? ???????, Sana, ?????? ???????, ????????')
-@section('canonical_url', url('/media'))
+<div id="m2g-pub-scroll-progress"></div>
+@include('landing.m2g.navbar')
 
-@section('content')
-<!-- Hero Section -->
-<section class="hero-gradient min-h-[50vh] flex items-center relative overflow-hidden pt-28" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.85) 25%, rgba(14, 165, 233, 0.7) 50%, rgba(14, 165, 233, 0.75) 75%, rgba(2, 132, 199, 0.8) 100%);">
-    <div class="container mx-auto px-4 text-center relative z-10">
-        <h1 class="text-5xl md:text-6xl font-black text-white leading-tight mb-6 fade-in" style="text-shadow: 0 4px 16px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.6), 0 0 12px rgba(14, 165, 233, 0.4);">
-            ???? ????? ???????????
-        </h1>
-        <p class="text-xl md:text-2xl text-white mb-10 fade-in font-semibold" style="text-shadow: 0 3px 12px rgba(0,0,0,0.7), 0 1px 6px rgba(0,0,0,0.5), 0 0 8px rgba(14, 165, 233, 0.3);">
-            ????? ???? ??????? ????????
-        </p>
+<main class="m2g-pub-sub-page">
+
+<section class="m2g-pub-sub-hero">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-sub-hero__grid m2g-pub-reveal">
+            <div class="m2g-pub-sub-hero__content">
+                <nav class="m2g-pub-sub-hero__breadcrumb" aria-label="{{ __('public.breadcrumb_aria') }}">
+                    <a href="{{ route('home') }}">{{ $tr('nav.home') }}</a>
+                    <i class="fas fa-chevron-left" style="font-size:10px;opacity:.5"></i>
+                    <span>{{ __('public.media_page_title') }}</span>
+                </nav>
+                <span class="m2g-pub-sub-hero__eyebrow"><i class="fas fa-images"></i> {{ __('public.media_page_title') }}</span>
+                <h1 class="m2g-pub-sub-hero__title">{{ __('public.media_page_title') }}</h1>
+                <p class="m2g-pub-sub-hero__sub">{{ __('m2g_about.stories.sub') }}</p>
+                <div class="m2g-pub-sub-hero__stats">
+                    <div class="m2g-pub-sub-hero__stat"><strong>{{ $stats['images'] ?? 0 }}</strong><span><i class="fas fa-image"></i></span></div>
+                    <div class="m2g-pub-sub-hero__stat"><strong>{{ $stats['videos'] ?? 0 }}</strong><span><i class="fas fa-video"></i></span></div>
+                    <div class="m2g-pub-sub-hero__stat"><strong>{{ $stats['documents'] ?? 0 }}</strong><span><i class="fas fa-file"></i></span></div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Media Content -->
-<section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4">
-
-        <!-- Stats -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-200 card-hover">
-                <i class="fas fa-image text-4xl text-blue-600 mb-2"></i>
-                <div class="text-3xl font-bold text-gray-900">{{ $stats['images'] ?? 0 }}</div>
-                <div class="text-gray-600">????</div>
+<section class="m2g-pub-section m2g-pub-section--soft">
+    <div class="m2g-pub-container">
+        <form method="GET" class="m2g-pub-sub-toolbar m2g-pub-reveal" style="margin-bottom:24px">
+            <label class="m2g-pub-sub-search" style="flex:1">
+                <input type="search" name="search" value="{{ request('search') }}" placeholder="{{ __('public.search_btn') }}?">
+                <i class="fas fa-search"></i>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <select name="type" class="m2g-pub-sub-search" style="position:relative;flex:0 0 auto;min-width:140px">
+                    <option value="">{{ __('public.filter_all') }}</option>
+                    <option value="image" @selected($currentType === 'image')>image</option>
+                    <option value="video" @selected($currentType === 'video')>video</option>
+                    <option value="document" @selected($currentType === 'document')>document</option>
+                </select>
+                <select name="category" class="m2g-pub-sub-search" style="flex:0 0 auto;min-width:140px">
+                    <option value="">{{ __('public.filter_category') }}</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
+                    @endforeach
+                </select>
+                <button type="submit" class="m2g-pub-btn m2g-pub-btn--yellow"><i class="fas fa-filter"></i> {{ __('public.search_btn') }}</button>
             </div>
-            <div class="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-200 card-hover">
-                <i class="fas fa-video text-4xl text-red-600 mb-2"></i>
-                <div class="text-3xl font-bold text-gray-900">{{ $stats['videos'] ?? 0 }}</div>
-                <div class="text-gray-600">?????</div>
-            </div>
-            <div class="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-200 card-hover">
-                <i class="fas fa-file text-4xl text-green-600 mb-2"></i>
-                <div class="text-3xl font-bold text-gray-900">{{ $stats['documents'] ?? 0 }}</div>
-                <div class="text-gray-600">?????</div>
-            </div>
-        </div>
+        </form>
 
-        <!-- Filters -->
-        <div class="bg-white rounded-xl shadow-lg p-6 mb-8 border border-gray-200 card-hover">
-            <form method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">?????</label>
-                    <select name="type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all">
-                        <option value="">????</option>
-                        <option value="image" {{ request('type') == 'image' ? 'selected' : '' }}>???</option>
-                        <option value="video" {{ request('type') == 'video' ? 'selected' : '' }}>????????</option>
-                        <option value="document" {{ request('type') == 'document' ? 'selected' : '' }}>???????</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">?????</label>
-                    <select name="category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all">
-                        <option value="">????</option>
-                        @foreach($categories as $category)
-                        <option value="{{ $category }}" {{ request('category') == $category ? 'selected' : '' }}>{{ $category }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">?????</label>
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="????..."
-                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all">
-                </div>
-                <div class="flex items-end">
-                    <button type="submit" class="btn-primary w-full justify-center">
-                        <i class="fas fa-search ml-2"></i>???
-                    </button>
-                </div>
-            </form>
-        </div>
-
-        <!-- Media Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            @forelse($media as $item)
-            <a href="{{ route('public.media.show', $item) }}" class="block bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all border border-gray-200 card-hover">
-                @if($item->type == 'image')
-                <img src="{{ public_storage_url($item->file_path) }}" alt="{{ $item->title }}" class="w-full h-48 object-cover" loading="lazy" decoding="async">
-                @elseif($item->type == 'video')
-                <div class="w-full h-48 bg-gray-200 flex items-center justify-center relative">
-                    @if($item->thumbnail_path)
-                    <img src="{{ public_storage_url($item->thumbnail_path) }}" alt="{{ $item->title }}" class="w-full h-full object-cover" loading="lazy" decoding="async">
-                    @endif
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <i class="fas fa-play-circle text-6xl text-white opacity-80"></i>
-                    </div>
-                </div>
-                @else
-                <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
-                    <i class="fas fa-file-alt text-6xl text-gray-400"></i>
-                </div>
-                @endif
-                <div class="p-4">
-                    <h3 class="font-bold text-gray-900 mb-2">{{ $item->title }}</h3>
-                    <div class="flex items-center text-sm text-gray-500">
-                        <i class="fas fa-eye ml-2"></i>
-                        <span>{{ $item->views_count }}</span>
-                    </div>
-                </div>
-            </a>
-            @empty
-            <div class="col-span-full text-center py-16">
-                <div class="w-24 h-24 bg-gradient-to-br from-gray-200 to-gray-300 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-image text-gray-400 text-5xl"></i>
-                </div>
-                <p class="text-gray-600 text-xl">?? ???? ????? ????? ??????</p>
+        @if($media->isEmpty())
+            <div class="m2g-pub-sub-empty m2g-pub-reveal">
+                <div class="m2g-pub-sub-empty__icon"><i class="fas fa-image"></i></div>
+                <p>{{ __('m2g_about.instructors.empty') }}</p>
             </div>
-            @endforelse
-        </div>
-
-        {{ $media->links() }}
+        @else
+            <div class="m2g-pub-inst-grid m2g-pub-reveal">
+                @foreach($media as $item)
+                    <a href="{{ route('public.media.show', $item) }}" class="m2g-pub-inst-card" style="text-decoration:none">
+                        <div class="m2g-pub-inst-card__photo">
+                            @if($item->type === 'image')
+                                <img src="{{ public_storage_url($item->file_path) }}" alt="{{ $item->title }}" loading="lazy" decoding="async">
+                            @elseif($item->type === 'video')
+                                @if($item->thumbnail_path)
+                                    <img src="{{ public_storage_url($item->thumbnail_path) }}" alt="{{ $item->title }}" loading="lazy">
+                                @else
+                                    <span class="av"><i class="fas fa-play"></i></span>
+                                @endif
+                            @else
+                                <span class="av"><i class="fas fa-file-alt"></i></span>
+                            @endif
+                        </div>
+                        <div class="m2g-pub-inst-card__body">
+                            <strong>{{ $item->title }}</strong>
+                            <p class="m2g-pub-inst-card__exp"><i class="fas fa-eye"></i> {{ $item->views_count }}</p>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+            <div style="margin-top:28px">{{ $media->links() }}</div>
+        @endif
     </div>
 </section>
-@endsection
 
+</main>
 
-
+@include('landing.m2g.footer')
+@include('landing.m2g.scripts')
+@include('partials.pwa-service-worker')
+</body>
+</html>

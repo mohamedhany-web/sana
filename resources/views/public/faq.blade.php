@@ -1,6 +1,6 @@
 @php
-    $brand = config('app.name', 'Sana');
-    $tr = fn (string $key) => str_replace(':brand', $brand, __('sana_home.'.$key));
+    $brand = config('app.name', 'math2go');
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
     $defaultGrouped = collect($defaultFaqs ?? [])->groupBy('category');
     $hasDbFaqs = isset($faqs) && $faqs->isNotEmpty();
     $filterCategories = $hasDbFaqs
@@ -18,44 +18,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
     <title>{{ __('public.faq_page_title') }} — {{ $brand }}</title>
     <meta name="description" content="{{ __('public.faq_meta_description', ['brand' => $brand]) }}">
-    <meta name="theme-color" content="#5B21B6">
+    <meta name="theme-color" content="#2A1050">
     <link rel="canonical" href="{{ url('/faq') }}">
     @include('partials.favicon-links')
     @include('partials.seo-jsonld', ['jsonldType' => 'website'])
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     @include('partials.rtl-base')
-    @include('landing.sana.theme')
-    @include('landing.sana.courses-catalog-theme')
-    @include('landing.sana.subpages-theme')
+    @include('landing.m2g.theme')
+    @include('landing.m2g.courses-catalog-theme')
+    @include('landing.m2g.subpages-theme')
 </head>
-<body class="sana-home sana-courses-page">
+<body class="m2g-sub m2g-pub-home m2g-pub-courses-page">
 
-<div id="sana-scroll-progress"></div>
-@include('landing.sana.navbar')
+<div id="m2g-pub-scroll-progress"></div>
+@include('landing.m2g.navbar')
 
-<main class="sana-sub-page">
+<main class="m2g-pub-sub-page">
 
-<section class="sana-sub-hero">
-    <div class="sana-container">
-        <div class="sana-sub-hero__grid sana-reveal">
-            <div class="sana-sub-hero__content">
-                <nav class="sana-sub-hero__breadcrumb" aria-label="{{ __('public.breadcrumb_aria') }}">
+<section class="m2g-pub-sub-hero">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-sub-hero__grid m2g-pub-reveal">
+            <div class="m2g-pub-sub-hero__content">
+                <nav class="m2g-pub-sub-hero__breadcrumb" aria-label="{{ __('public.breadcrumb_aria') }}">
                     <a href="{{ route('home') }}">{{ $tr('nav.home') }}</a>
                     <i class="fas fa-chevron-left" style="font-size:10px;opacity:.5"></i>
                     <span>{{ __('public.faq_page_title') }}</span>
                 </nav>
-                <span class="sana-sub-hero__eyebrow"><i class="fas fa-circle-question"></i> {{ __('public.faq_hero_highlight') }}</span>
-                <h1 class="sana-sub-hero__title">{{ __('public.faq_page_title') }}</h1>
-                <p class="sana-sub-hero__sub">{{ __('public.faq_hero_sub') }}</p>
-                <div class="sana-sub-hero__actions">
-                    <a href="#faq-main" class="sana-btn sana-btn--yellow"><i class="fas fa-list"></i> {{ __('public.faq_filter_all') }}</a>
-                    <a href="{{ route('public.contact') }}" class="sana-btn sana-btn--white-outline"><i class="fas fa-envelope"></i> {{ __('public.contact_page_title') }}</a>
+                <span class="m2g-pub-sub-hero__eyebrow"><i class="fas fa-circle-question"></i> {{ __('public.faq_hero_highlight') }}</span>
+                <h1 class="m2g-pub-sub-hero__title">{{ __('public.faq_page_title') }}</h1>
+                <p class="m2g-pub-sub-hero__sub">{{ __('public.faq_hero_sub') }}</p>
+                <div class="m2g-pub-sub-hero__actions">
+                    <a href="#faq-main" class="m2g-pub-btn m2g-pub-btn--yellow"><i class="fas fa-list"></i> {{ __('public.faq_filter_all') }}</a>
+                    <a href="{{ route('public.contact') }}" class="m2g-pub-btn m2g-pub-btn--white-outline"><i class="fas fa-envelope"></i> {{ __('public.contact_page_title') }}</a>
                 </div>
             </div>
-            <svg class="sana-sub-hero__illus" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <svg class="m2g-pub-sub-hero__illus" viewBox="0 0 160 160" fill="none" aria-hidden="true">
                 <circle cx="80" cy="80" r="64" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
                 <text x="80" y="92" text-anchor="middle" fill="#FBBF24" font-size="52" font-weight="900">?</text>
                 <circle cx="120" cy="48" r="8" fill="rgba(255,255,255,0.35)"/>
@@ -65,19 +62,19 @@
     </div>
 </section>
 
-<section class="sana-section" id="faq-main">
-    <div class="sana-container">
-        <div class="sana-faq-layout sana-reveal">
-            <aside class="sana-faq-sidebar">
+<section class="m2g-pub-section" id="faq-main">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-faq-layout m2g-pub-reveal">
+            <aside class="m2g-pub-faq-sidebar">
                 @if($filterCategories->isNotEmpty())
-                <div class="sana-faq-filters">
-                    <button type="button" class="sana-faq-filter is-active filter-btn-faq" data-category="all">{{ __('public.faq_filter_all') }}</button>
+                <div class="m2g-pub-faq-filters">
+                    <button type="button" class="m2g-pub-faq-filter is-active filter-btn-faq" data-category="all">{{ __('public.faq_filter_all') }}</button>
                     @foreach($filterCategories as $cat)
-                    <button type="button" class="sana-faq-filter filter-btn-faq" data-category="{{ $cat }}">{{ $cat }}</button>
+                    <button type="button" class="m2g-pub-faq-filter filter-btn-faq" data-category="{{ $cat }}">{{ $cat }}</button>
                     @endforeach
                 </div>
                 @endif
-                <div class="sana-faq-side-panel">
+                <div class="m2g-pub-faq-side-panel">
                     <h4>{{ __('public.faq_quick_links') }}</h4>
                     <a href="{{ route('public.contact') }}"><i class="fas fa-paper-plane"></i> {{ __('public.contact_page_title') }}</a>
                     <a href="{{ route('public.help') }}"><i class="fas fa-book-open"></i> {{ __('public.help_page_title') }}</a>
@@ -86,29 +83,29 @@
                 </div>
             </aside>
 
-            <div class="sana-faq-main">
+            <div class="m2g-pub-faq-main">
                 @if($filterCategories->isNotEmpty())
-                <div class="sana-faq-filters sana-faq-filters--mobile">
-                    <button type="button" class="sana-faq-filter is-active filter-btn-faq" data-category="all">{{ __('public.faq_filter_all') }}</button>
+                <div class="m2g-pub-faq-filters m2g-pub-faq-filters--mobile">
+                    <button type="button" class="m2g-pub-faq-filter is-active filter-btn-faq" data-category="all">{{ __('public.faq_filter_all') }}</button>
                     @foreach($filterCategories as $cat)
-                    <button type="button" class="sana-faq-filter filter-btn-faq" data-category="{{ $cat }}">{{ $cat }}</button>
+                    <button type="button" class="m2g-pub-faq-filter filter-btn-faq" data-category="{{ $cat }}">{{ $cat }}</button>
                     @endforeach
                 </div>
                 @endif
 
                 @if($hasDbFaqs)
                 @foreach($faqs as $categoryName => $categoryFaqs)
-                <div class="sana-faq-block faq-block" data-category="{{ $categoryName ?? 'general' }}">
+                <div class="m2g-pub-faq-block faq-block" data-category="{{ $categoryName ?? 'general' }}">
                     @if($categoryName)
-                    <h2 class="sana-faq-block__title"><i class="fas fa-layer-group"></i> {{ $categoryName }}</h2>
+                    <h2 class="m2g-pub-faq-block__title"><i class="fas fa-layer-group"></i> {{ $categoryName }}</h2>
                     @endif
-                    <div class="sana-faq" id="sana-faq-{{ $loop->index }}">
+                    <div class="m2g-pub-faq" id="m2g-pub-faq-{{ $loop->index }}">
                         @foreach($categoryFaqs as $i => $faq)
-                        <div class="sana-faq-item {{ $loop->parent->first && $i === 0 ? 'is-open' : '' }}">
-                            <button type="button" class="sana-faq-q" aria-expanded="{{ $loop->parent->first && $i === 0 ? 'true' : 'false' }}">
+                        <div class="m2g-pub-faq-item {{ $loop->parent->first && $i === 0 ? 'is-open' : '' }}">
+                            <button type="button" class="m2g-pub-faq-q" aria-expanded="{{ $loop->parent->first && $i === 0 ? 'true' : 'false' }}">
                                 {{ $faq->question }} <i class="fas fa-chevron-down"></i>
                             </button>
-                            <div class="sana-faq-a">{!! nl2br(e($faq->answer)) !!}</div>
+                            <div class="m2g-pub-faq-a">{!! nl2br(e($faq->answer)) !!}</div>
                         </div>
                         @endforeach
                     </div>
@@ -118,15 +115,15 @@
 
                 @if($defaultGrouped->isNotEmpty())
                 @foreach($defaultGrouped as $catName => $items)
-                <div class="sana-faq-block faq-block" data-category="{{ $catName ?? 'general' }}">
-                    <h2 class="sana-faq-block__title"><i class="fas fa-layer-group"></i> {{ $catName ?: __('public.faq_section_platform', ['brand' => $brand]) }}</h2>
-                    <div class="sana-faq sana-faq-group">
+                <div class="m2g-pub-faq-block faq-block" data-category="{{ $catName ?? 'general' }}">
+                    <h2 class="m2g-pub-faq-block__title"><i class="fas fa-layer-group"></i> {{ $catName ?: __('public.faq_section_platform', ['brand' => $brand]) }}</h2>
+                    <div class="m2g-pub-faq m2g-pub-faq-group">
                         @foreach($items as $i => $item)
-                        <div class="sana-faq-item {{ $loop->parent->first && $i === 0 && !$hasDbFaqs ? 'is-open' : '' }}">
-                            <button type="button" class="sana-faq-q" aria-expanded="{{ $loop->parent->first && $i === 0 && !$hasDbFaqs ? 'true' : 'false' }}">
+                        <div class="m2g-pub-faq-item {{ $loop->parent->first && $i === 0 && !$hasDbFaqs ? 'is-open' : '' }}">
+                            <button type="button" class="m2g-pub-faq-q" aria-expanded="{{ $loop->parent->first && $i === 0 && !$hasDbFaqs ? 'true' : 'false' }}">
                                 {{ $item['question'] }} <i class="fas fa-chevron-down"></i>
                             </button>
-                            <div class="sana-faq-a">{!! nl2br(e($item['answer'] ?? '')) !!}</div>
+                            <div class="m2g-pub-faq-a">{!! nl2br(e($item['answer'] ?? '')) !!}</div>
                         </div>
                         @endforeach
                     </div>
@@ -135,10 +132,10 @@
                 @endif
 
                 @if(!$hasDbFaqs && $defaultGrouped->isEmpty())
-                <div class="sana-sub-empty">
-                    <div class="sana-sub-empty__icon"><i class="fas fa-question"></i></div>
+                <div class="m2g-pub-sub-empty">
+                    <div class="m2g-pub-sub-empty__icon"><i class="fas fa-question"></i></div>
                     <h3 style="font-weight:900;margin:0 0 8px">{{ __('public.faq_empty_title') }}</h3>
-                    <a href="{{ route('public.contact') }}" class="sana-btn sana-btn--purple" style="margin-top:16px">
+                    <a href="{{ route('public.contact') }}" class="m2g-pub-btn m2g-pub-btn--purple" style="margin-top:16px">
                         <i class="fas fa-envelope"></i> {{ __('public.faq_empty_cta') }}
                     </a>
                 </div>
@@ -148,14 +145,14 @@
     </div>
 </section>
 
-<section class="sana-sub-final">
-    <div class="sana-container sana-reveal">
-        <div class="sana-sub-final__box">
+<section class="m2g-pub-sub-final">
+    <div class="m2g-pub-container m2g-pub-reveal">
+        <div class="m2g-pub-sub-final__box">
             <h2>{{ __('public.faq_cta_title') }}</h2>
             <p>{{ __('public.faq_cta_desc') }}</p>
-            <div class="sana-sub-final__actions">
-                <a href="{{ route('public.contact') }}" class="sana-btn sana-btn--yellow">{{ __('public.faq_cta_btn') }} <i class="fas fa-arrow-left"></i></a>
-                <a href="{{ route('public.help') }}" class="sana-btn sana-btn--ghost-light">{{ __('public.help_page_title') }} <i class="fas fa-life-ring"></i></a>
+            <div class="m2g-pub-sub-final__actions">
+                <a href="{{ route('public.contact') }}" class="m2g-pub-btn m2g-pub-btn--yellow">{{ __('public.faq_cta_btn') }} <i class="fas fa-arrow-left"></i></a>
+                <a href="{{ route('public.help') }}" class="m2g-pub-btn m2g-pub-btn--ghost-light">{{ __('public.help_page_title') }} <i class="fas fa-life-ring"></i></a>
             </div>
         </div>
     </div>
@@ -163,8 +160,8 @@
 
 </main>
 
-@include('landing.sana.footer')
-@include('landing.sana.scripts')
+@include('landing.m2g.footer')
+@include('landing.m2g.scripts')
 <script>
 document.querySelectorAll('.filter-btn-faq').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -178,15 +175,15 @@ document.querySelectorAll('.filter-btn-faq').forEach(function (btn) {
         });
     });
 });
-document.querySelectorAll('.sana-faq-group, .sana-faq[id^="sana-faq-"]').forEach(function (container) {
+document.querySelectorAll('.m2g-pub-faq-group, .m2g-pub-faq[id^="m2g-pub-faq-"]').forEach(function (container) {
     container.addEventListener('click', function (e) {
-        var btn = e.target.closest('.sana-faq-q');
+        var btn = e.target.closest('.m2g-pub-faq-q');
         if (!btn) return;
-        var item = btn.closest('.sana-faq-item');
+        var item = btn.closest('.m2g-pub-faq-item');
         var open = item.classList.contains('is-open');
-        container.querySelectorAll('.sana-faq-item').forEach(function (i) {
+        container.querySelectorAll('.m2g-pub-faq-item').forEach(function (i) {
             i.classList.remove('is-open');
-            i.querySelector('.sana-faq-q')?.setAttribute('aria-expanded', 'false');
+            i.querySelector('.m2g-pub-faq-q')?.setAttribute('aria-expanded', 'false');
         });
         if (!open) {
             item.classList.add('is-open');

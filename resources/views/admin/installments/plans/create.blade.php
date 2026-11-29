@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'إضافة خطة تقسيط جديدة - ' . config('app.name', 'Sana'))
+@section('title', 'إضافة خطة تقسيط جديدة - ' . config('app.name', 'math2go'))
 @section('header', __('إضافة خطة تقسيط جديدة'))
 
 @section('content')

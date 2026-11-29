@@ -6,7 +6,7 @@
     @php
         $seoTitle = trim($__env->yieldContent('title')) ?: (config('app.name') . ' - ' . __('landing.nav.brand'));
         $seoDescription = trim($__env->yieldContent('meta_description')) ?: __('منصة عربية لتأهيل وتطوير المعلمين للعمل أونلاين باحتراف.');
-        $seoKeywords = trim($__env->yieldContent('meta_keywords')) ?: __('دروس أونلاين, تعليم عن بُعد, ') . config('app.name', 'Sana');
+        $seoKeywords = trim($__env->yieldContent('meta_keywords')) ?: __('دروس أونلاين, تعليم عن بُعد, ') . config('app.name', 'math2go');
         $seoImage = trim($__env->yieldContent('meta_image')) ?: public_static_url('images/og-image.jpg');
         $seoType = trim($__env->yieldContent('meta_type')) ?: 'website';
         $seoCanonical = trim($__env->yieldContent('canonical_url')) ?: url()->current();

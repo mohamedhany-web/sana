@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name', 'Sana') }} - @yield('title', __('auth.dashboard'))</title>
+    <title>{{ config('app.name', 'math2go') }} - @yield('title', __('auth.dashboard'))</title>
 
     @include('partials.favicon-links')
 

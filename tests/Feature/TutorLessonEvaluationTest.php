@@ -227,7 +227,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'TSTROOM1',
-            'room_name' => 'sana-TSTROOM1',
+            'room_name' => 'm2g-pub-TSTROOM1',
             'title' => 'حصة اختبار',
             'max_participants' => 2,
         ]);
@@ -249,13 +249,96 @@ class TutorLessonEvaluationTest extends TestCase
         $this->assertFalse(\App\Services\LessonMeetingAccess::canJoin(null, $meeting));
     }
 
+    public function test_stale_participant_is_revived_by_heartbeat_and_token_not_kicked(): void
+    {
+        config([
+            'livekit.api_key' => 'test-key',
+            'livekit.api_secret' => str_repeat('s', 40),
+            'livekit.url' => 'wss://livekit.invalid',
+            'livekit.public_url' => 'https://livekit.invalid',
+        ]);
+
+        $meeting = \App\Models\ClassroomMeeting::create([
+            'user_id' => $this->instructor->id,
+            'lesson_booking_id' => $this->booking->id,
+            'code' => 'STALEREV1',
+            'room_name' => 'm2g-pub-STALEREV1',
+            'title' => 'حصة تأخر النبضة',
+            'started_at' => now(),
+            'planned_duration_minutes' => 60,
+            'max_participants' => 2,
+        ]);
+        $this->booking->update(['classroom_meeting_id' => $meeting->id, 'status' => LessonBooking::STATUS_CONFIRMED]);
+
+        $enter = $this->actingAs($this->student)
+            ->postJson(route('classroom.join.enter', 'STALEREV1'), ['display_name' => 'طالب'])
+            ->assertOk();
+        $token = (string) $enter->json('token');
+        $participant = \App\Models\ClassroomMeetingParticipant::where('token', $token)->firstOrFail();
+
+        // اتعلّم "خرج" بسبب تأخر النبضة (left_at = آخر ظهور، أقدم من مهلة الحضور)
+        $stale = now()->subSeconds(\App\Services\TutorAttendanceService::PRESENCE_GRACE_SECONDS + 60);
+        $participant->update(['last_seen_at' => $stale, 'left_at' => $stale]);
+
+        $this->actingAs($this->student)
+            ->postJson(route('classroom.join.heartbeat', 'STALEREV1'), ['token' => $token])
+            ->assertOk()
+            ->assertJsonPath('ok', true);
+        $this->assertNull($participant->fresh()->left_at);
+
+        // نفس الحالة لإعادة إصدار توكن LiveKit بعد انقطاع
+        $participant->update(['last_seen_at' => $stale, 'left_at' => $stale]);
+        $this->actingAs($this->student)
+            ->postJson(route('classroom.join.livekit-token', 'STALEREV1'), ['token' => $token])
+            ->assertOk()
+            ->assertJsonPath('ok', true);
+        $this->assertNull($participant->fresh()->left_at);
+
+        // الخروج المقصود (/leave) ما بيترجّعش حتى لو النبضة جت بعده
+        $this->actingAs($this->student)
+            ->postJson(route('classroom.join.leave', 'STALEREV1'), ['token' => $token])
+            ->assertOk();
+        $this->actingAs($this->student)
+            ->postJson(route('classroom.join.heartbeat', 'STALEREV1'), ['token' => $token])
+            ->assertStatus(404);
+        $this->actingAs($this->student)
+            ->postJson(route('classroom.join.livekit-token', 'STALEREV1'), ['token' => $token])
+            ->assertStatus(403);
+    }
+
+    public function test_admin_hosted_meeting_is_not_capped_by_owner_package_after_an_hour(): void
+    {
+        $admin = User::create([
+            'name' => 'إدارة',
+            'email' => 'admin.cap@test.local',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+        $meeting = \App\Models\ClassroomMeeting::create([
+            'user_id' => $admin->id,
+            'code' => 'ADMINCAP1',
+            'room_name' => 'm2g-pub-ADMINCAP1',
+            'title' => 'ميتنج إدارة',
+            'started_at' => now()->subMinutes(75),
+            'planned_duration_minutes' => 120,
+            'max_participants' => 25,
+            'settings' => ['hosted_by_admin' => true],
+        ]);
+
+        $this->postJson(route('classroom.join.enter', 'ADMINCAP1'), ['display_name' => 'معلمة'])
+            ->assertOk()
+            ->assertJsonPath('ok', true);
+        $this->assertNull($meeting->fresh()->ended_at);
+    }
+
     public function test_lesson_join_http_rejects_guests_parents_and_strangers(): void
     {
         $meeting = \App\Models\ClassroomMeeting::create([
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'HTTPJOIN1',
-            'room_name' => 'sana-HTTPJOIN1',
+            'room_name' => 'm2g-pub-HTTPJOIN1',
             'title' => 'حصة قفل الدخول',
             'started_at' => now(),
             'planned_duration_minutes' => 60,
@@ -350,13 +433,13 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'PATHAAA1',
-            'room_name' => 'sana-PATHAAA1',
+            'room_name' => 'm2g-pub-PATHAAA1',
             'title' => 'أ',
         ]);
         $meetingB = \App\Models\ClassroomMeeting::create([
             'user_id' => $this->instructor->id,
             'code' => 'PATHBBB2',
-            'room_name' => 'sana-PATHBBB2',
+            'room_name' => 'm2g-pub-PATHBBB2',
             'title' => 'ب',
         ]);
 
@@ -376,7 +459,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'TSTROOM2',
-            'room_name' => 'sana-TSTROOM2',
+            'room_name' => 'm2g-pub-TSTROOM2',
             'title' => 'حصة حضور',
             'started_at' => now(),
             'planned_duration_minutes' => 60,
@@ -440,7 +523,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'TSTZOMB1',
-            'room_name' => 'sana-TSTZOMB1',
+            'room_name' => 'm2g-pub-TSTZOMB1',
             'title' => 'حصة قصيرة',
             'started_at' => $joined,
             'ended_at' => now(),
@@ -500,7 +583,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'OBSROOM1',
-            'room_name' => 'sana-OBSROOM1',
+            'room_name' => 'm2g-pub-OBSROOM1',
             'title' => 'حصة رقابة',
             'started_at' => now(),
             'max_participants' => 2,
@@ -527,7 +610,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'NOTLIVE1',
-            'room_name' => 'sana-NOTLIVE1',
+            'room_name' => 'm2g-pub-NOTLIVE1',
             'title' => 'حصة غير مباشرة',
             'max_participants' => 2,
         ]);
@@ -557,7 +640,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'LIVOBS1',
-            'room_name' => 'sana-LIVOBS1',
+            'room_name' => 'm2g-pub-LIVOBS1',
             'title' => 'حصة مباشرة',
             'started_at' => now(),
             'planned_duration_minutes' => 60,
@@ -591,7 +674,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'IDXLIVE1',
-            'room_name' => 'sana-IDXLIVE1',
+            'room_name' => 'm2g-pub-IDXLIVE1',
             'title' => 'حصة في القائمة',
             'started_at' => now(),
             'max_participants' => 2,
@@ -627,7 +710,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'TOKOBS1',
-            'room_name' => 'sana-TOKOBS1',
+            'room_name' => 'm2g-pub-TOKOBS1',
             'title' => 'توكن رقابة',
             'started_at' => now(),
             'max_participants' => 2,
@@ -668,7 +751,7 @@ class TutorLessonEvaluationTest extends TestCase
             'user_id' => $this->instructor->id,
             'lesson_booking_id' => $this->booking->id,
             'code' => 'ZOOMUI1',
-            'room_name' => 'sana-ZOOMUI1',
+            'room_name' => 'm2g-pub-ZOOMUI1',
             'title' => 'حصة تصميم',
             'started_at' => now(),
             'planned_duration_minutes' => 60,
@@ -688,7 +771,7 @@ class TutorLessonEvaluationTest extends TestCase
         $this->assertStringContainsString('lk-pip-1on1', $html);
         $this->assertStringContainsString('data-lk-wb-btn', $html);
         $this->assertStringContainsString('wb-popup', $html);
-        $this->assertStringContainsString('__mxSanaOpenWhiteboardPopup', $html);
+        $this->assertStringContainsString('__mxM2GOpenWhiteboardPopup', $html);
         $this->assertStringContainsString('سبورة', $html);
     }
 

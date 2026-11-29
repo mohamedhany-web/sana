@@ -550,7 +550,7 @@ class TutorApplicationFormService
                 fn ($path, $key) => ! in_array($key, ['demo_video', 'cv', 'degree_photo', 'id_photo', 'experience_certs', 'training_certs', 'portfolio_file'], true),
                 ARRAY_FILTER_USE_BOTH
             )),
-            'form_version' => '2026-05-sana',
+            'form_version' => config('tutor_application.form_version', '2026-11-math2go'),
             'form_schema' => TutorFormSchemaService::isEnabled() ? 'dynamic' : 'legacy',
         ];
     }
@@ -657,7 +657,7 @@ class TutorApplicationFormService
         $data = $profile->application_data ?? [];
         $data['policy'] = [
             'accepted_at' => now()->toIso8601String(),
-            'version' => config('tutor_application.policy_version', '2026-05-sana'),
+            'version' => config('tutor_application.policy_version', '2026-11-math2go'),
         ];
         $profile->update(['application_data' => $data]);
     }

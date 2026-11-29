@@ -14,7 +14,7 @@
 {{-- الخطوة 1: مقدمة (تُتخطى في وضع الإكمال) --}}
 @unless(!empty($completeMode))
 <div x-show="step === 1" class="ix-step-panel" data-tutor-step="1">
-    <span class="edu-badge mb-4">أكاديمية سنا — بيانات المتقدم</span>
+    <span class="edu-badge mb-4">منصة math2go — بيانات المتقدم</span>
     <h1 class="ta-headline mb-4">{{ __('tutor.apply_title') }}</h1>
     <p class="ta-lead mb-4 max-w-lg">{{ __('tutor.apply_subtitle') }}</p>
     <ul class="text-sm text-slate-600 space-y-2 mb-6 list-disc list-inside">
@@ -238,7 +238,7 @@
 <div x-show="step === 9" x-cloak class="ix-step-panel space-y-4" data-tutor-step="9">
     <h2 class="ta-headline" style="font-size:1.5rem">١٠. أسئلة تقييم مبدئية</h2>
     @foreach([
-        'why_sana' => 'لماذا ترغب/ترغبين في العمل مع أكاديمية سنا؟',
+        'why_sana' => 'لماذا ترغب/ترغبين في العمل مع منصة math2go؟',
         'weak_student_approach' => 'كيف تتعامل/ين مع طالب ضعيف جدًا في الأساسيات؟',
         'online_interactivity' => 'كيف تجعل/ين الحصة الأونلاين تفاعلية؟',
         'teaching_tools' => 'ما الأدوات التي تستخدمها/تستخدمينها في شرح الدروس؟',
@@ -266,7 +266,7 @@
         @endforeach
     </div>
     <div class="rounded-xl border border-slate-200 p-4 text-sm text-slate-700 bg-slate-50">
-        أقر بأن جميع البيانات صحيحة، وأتعهد بالالتزام بسياسات أكاديمية سنا للسرية وحماية البيانات وعدم التواصل خارج القنوات الرسمية.
+        أقر بأن جميع البيانات صحيحة، وأتعهد بالالتزام بسياسات منصة math2go للسرية وحماية البيانات وعدم التواصل خارج القنوات الرسمية.
     </div>
     <label class="ta-check-item"><input type="hidden" name="declaration_agreed" value="0"><input type="checkbox" name="declaration_agreed" value="1" required @checked(old('declaration_agreed'))> أوافق على الإقرار أعلاه *</label>
     <div class="grid sm:grid-cols-2 gap-4">

@@ -29,6 +29,9 @@ class Wallet extends Model
         'is_active' => 'boolean',
     ];
 
+    /** أنواع حسابات الاستلام المعروضة للتحويل اليدوي من الموقع */
+    public const RECEIVING_TYPES = ['vodafone_cash', 'instapay', 'bank_transfer'];
+
     /**
      * خريطة أنواع المحافظ
      */
@@ -41,6 +44,42 @@ class Wallet extends Model
             'cash' => 'كاش',
             'other' => 'أخرى',
         ];
+    }
+
+    /**
+     * محافظ/حسابات استلام المنصة (تحويل أو بنكي) الظاهرة في الشيك أوت العام.
+     */
+    public static function receivingAccountsQuery(bool $activeOnly = true)
+    {
+        $query = static::query()
+            ->whereIn('type', self::RECEIVING_TYPES)
+            ->where(function ($q) {
+                $q->whereNotNull('account_number')->orWhereNotNull('name');
+            })
+            ->orderBy('type')
+            ->orderBy('name');
+
+        if ($activeOnly) {
+            $query->where('is_active', true);
+        }
+
+        return $query;
+    }
+
+    public function isReceivingAccount(): bool
+    {
+        return in_array((string) $this->type, self::RECEIVING_TYPES, true);
+    }
+
+    public function displayLabel(): string
+    {
+        $parts = array_filter([
+            $this->name ?: static::typeLabel($this->type),
+            $this->account_number,
+            $this->bank_name,
+        ]);
+
+        return implode(' — ', $parts) ?: static::typeLabel($this->type);
     }
 
     /**

@@ -37,7 +37,7 @@
             @if($liveServer->provider === 'livekit')
             <div class="md:col-span-2 rounded-xl border border-cyan-200 bg-cyan-50 p-4 text-sm text-cyan-900 leading-relaxed">
                 <p class="font-semibold mb-1"><i class="fas fa-info-circle text-cyan-600 ml-1"></i> LiveKit</p>
-                <p>ضع النطاق <code class="text-xs bg-cyan-100 px-1 rounded" dir="ltr">live.sanaedu.com</code> ثم عيّنه كنطاق افتراضي. التوكنات تُصدر من Laravel عبر API Key/Secret في <code class="text-xs">.env</code>.</p>
+                <p>ضع النطاق <code class="text-xs bg-cyan-100 px-1 rounded" dir="ltr">live.math2goedu.com</code> ثم عيّنه كنطاق افتراضي. التوكنات تُصدر من Laravel عبر API Key/Secret في <code class="text-xs">.env</code>.</p>
             </div>
             @endif
             <div>

@@ -21,6 +21,7 @@ class StudentLearningProfile extends Model
     protected $fillable = [
         'user_id',
         'academic_year_id',
+        'education_curriculum_id',
         'subject_ids',
         'curriculum_label',
         'grade_stage',
@@ -49,6 +50,11 @@ class StudentLearningProfile extends Model
     public function academicYear(): BelongsTo
     {
         return $this->belongsTo(AcademicYear::class);
+    }
+
+    public function educationCurriculum(): BelongsTo
+    {
+        return $this->belongsTo(EducationCurriculum::class, 'education_curriculum_id');
     }
 
     public function remainingHours(): int

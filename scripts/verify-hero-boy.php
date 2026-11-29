@@ -1,6 +1,6 @@
 <?php
 
-$img = imagecreatefrompng(__DIR__ . '/../public/img/sanua/hero-boy.png');
+$img = imagecreatefrompng(__DIR__ . '/../public/img/m2g/hero-boy.png');
 $w = imagesx($img);
 $h = imagesy($img);
 $opaque = 0;

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use App\Models\Course;
 use App\Models\User;
 use App\Models\Subject;
@@ -241,137 +242,86 @@ class DashboardController extends Controller
     private function studentDashboard()
     {
         $user = Auth::user();
-        
-        $activeCourses = $user->activeCourses()
-            ->with(['academicYear', 'academicSubject', 'teacher'])
-            ->withCount('lessons')
+        $coursesEnabled = (bool) config('student.courses_enabled');
+
+        // ساعات الباقة (الحصص المباشرة ١:١ والمجموعات)
+        $profile = \App\Services\TutorLessonQuotaService::syncProfileForUser($user);
+
+        $upcomingBookings = LessonBooking::query()
+            ->where('student_id', $user->id)
+            ->where(function ($q) {
+                $q->where(function ($upcoming) {
+                    $upcoming->whereIn('status', [
+                        LessonBooking::STATUS_PENDING,
+                        LessonBooking::STATUS_CONFIRMED,
+                    ])->where('scheduled_at', '>=', now());
+                })->orWhere('status', LessonBooking::STATUS_IN_PROGRESS);
+            })
+            ->orderBy('scheduled_at')
+            ->with(['instructor', 'classroomMeeting'])
+            ->limit(4)
             ->get();
 
-        $activeCourseIds = $activeCourses->pluck('id')->filter()->unique()->values();
-
-        // تحميل بيانات التسجيلات لضمان توفر التقدم
-        $enrollments = $user->courseEnrollments()
-            ->whereIn('advanced_course_id', $activeCourseIds)
-            ->whereIn('status', ['active', 'completed'])
-            ->get()
-            ->keyBy('advanced_course_id');
-
-        $activeCourses->each(function ($course) use ($enrollments, $user) {
-            if ($enrollment = $enrollments->get($course->id)) {
-                $course->setRelation('enrollment', $enrollment);
-
-                if ($course->pivot) {
-                    $course->pivot->progress = (float) ($course->pivot->progress ?? $enrollment->progress ?? 0);
-                }
-            }
-            $course->student_points = LectureVideoQuestionAnswer::totalScoreForUserInCourse($user->id, $course->id);
-        });
-
-        $recentOrders = Order::where('user_id', $user->id)
-            ->with(['course.academicYear', 'course.academicSubject'])
-            ->latest()
-            ->take(5)
-            ->get();
-
-        $stats = [
-            'active_courses' => $activeCourses->count(),
-            'pending_orders' => Order::where('user_id', $user->id)->where('status', 'pending')->count(),
-            'completed_courses' => $user->courseEnrollments()->where('status', 'completed')->count(),
-            'total_progress' => $this->calculateOverallProgress($user),
-            'total_learning_hours' => $activeCourseIds->isEmpty()
-                ? 0
-                : (int) AdvancedCourse::whereIn('id', $activeCourseIds)->sum('duration_hours'),
-            'average_score' => round($user->getAverageScore(), 1),
-            'completed_exams' => $user->getCompletedExamsCount(),
-        ];
-
-        $upcomingAssignments = Assignment::with(['course', 'lesson'])
-            ->where('status', 'published')
-            ->where(function ($query) use ($activeCourseIds) {
-                $query->whereIn('advanced_course_id', $activeCourseIds)
-                    ->orWhereIn('course_id', $activeCourseIds);
-            })
-            ->where(function ($query) {
-                $query->whereNull('due_date')
-                    ->orWhere('due_date', '>=', now()->startOfDay());
-            })
-            ->get()
-            ->sortBy(function ($assignment) {
-                return $assignment->due_date ?? now()->addYear();
-            })
-            ->values()
-            ->take(5);
-
-        $upcomingExams = Exam::with(['course.academicSubject'])
-            ->whereIn('advanced_course_id', $activeCourseIds)
-            ->where('is_active', true)
-            ->where('is_published', true)
-            ->where(function ($query) {
-                $query->whereNull('end_time')
-                    ->orWhere('end_time', '>=', now());
-            })
-            ->get()
-            ->sortBy(function ($exam) {
-                if ($exam->start_time) {
-                    return $exam->start_time;
-                }
-
-                if ($exam->start_date) {
-                    return $exam->start_date->startOfDay();
-                }
-
-                return $exam->created_at ?? now();
-            })
-            ->values()
-            ->take(5);
-
-        $recentExamAttempts = $user->examAttempts()
-            ->with(['exam.course'])
-            ->latest()
-            ->take(5)
-            ->get();
-
-        $recentCertificates = Certificate::where('user_id', $user->id)
-            ->with('course')
-            ->orderByDesc('issued_at')
-            ->orderByDesc('created_at')
-            ->take(5)
-            ->get();
+        $completedBookingsCount = LessonBooking::query()
+            ->where('student_id', $user->id)
+            ->where('status', LessonBooking::STATUS_COMPLETED)
+            ->count();
 
         $activeSubscription = $user->activeSubscription();
 
-        $dashboardService = app(StudentDashboardService::class);
-        $upcomingCalendar = $dashboardService->upcomingCalendarItems(
-            $user,
-            $upcomingAssignments,
-            $upcomingExams,
-            5
-        );
-        $recentActivity = $dashboardService->recentActivity(
-            $user,
-            $recentExamAttempts,
-            $recentCertificates,
-            6
-        );
-        $achievementsCount = $dashboardService->achievementsCount($user);
+        // الكورسات المسجّلة (تظهر حسب إعداد STUDENT_COURSES_ENABLED)
+        $activeCourses = collect();
+        if ($coursesEnabled) {
+            $activeCourses = $user->activeCourses()
+                ->with(['academicSubject', 'teacher'])
+                ->withCount('lessons')
+                ->take(3)
+                ->get()
+                ->each(function ($course) use ($user) {
+                    $enrollment = $user->courseEnrollments()
+                        ->where('advanced_course_id', $course->id)
+                        ->first();
+                    $course->dashboard_progress = (int) round((float) ($enrollment?->progress ?? 0));
+                });
+        }
 
-        return view(
-            'dashboard.student',
-            compact(
-                'stats',
-                'activeCourses',
-                'recentOrders',
-                'upcomingAssignments',
-                'upcomingExams',
-                'recentExamAttempts',
-                'recentCertificates',
-                'activeSubscription',
-                'upcomingCalendar',
-                'recentActivity',
-                'achievementsCount',
-                'dashboardService'
-            )
-        );
+        // دفعات يدوية قيد المراجعة (إيصالات بانتظار موافقة الإدارة)
+        $pendingPaymentsCount = Order::query()
+            ->where('user_id', $user->id)
+            ->where('status', 'pending')
+            ->count();
+
+        $routeOr = static function (array $names, string $fallback = '#'): string {
+            foreach ($names as $name) {
+                if (Route::has($name)) {
+                    return route($name);
+                }
+            }
+
+            return $fallback;
+        };
+
+        $links = [
+            'book_one_to_one' => \App\Support\Math2goBrand::liveInstructorsUrl('one_to_one'),
+            'book_group' => \App\Support\Math2goBrand::liveInstructorsUrl('small_group'),
+            'buy_hours' => $routeOr(['student.tutor-lessons.hours'], route('public.pricing')),
+            'bookings' => $routeOr(['student.tutor-lessons.bookings.index'], route('public.pricing')),
+            'subscription' => $routeOr(['student.my-subscription'], route('public.pricing')),
+            'orders' => $routeOr(['student.orders.index', 'orders.index'], route('public.pricing')),
+            'courses' => $coursesEnabled ? $routeOr(['my-courses.index'], route('public.courses')) : null,
+            'certificates' => $routeOr(['student.certificates.index'], '#'),
+        ];
+
+        return view('dashboard.student', compact(
+            'profile',
+            'upcomingBookings',
+            'completedBookingsCount',
+            'activeSubscription',
+            'activeCourses',
+            'coursesEnabled',
+            'pendingPaymentsCount',
+            'links'
+        ));
     }
 
     private function calculateOverallProgress($user)

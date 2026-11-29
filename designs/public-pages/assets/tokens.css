@@ -1,82 +1,70 @@
 /*
- * Sana — Public marketing design tokens
- * Design-only. Source of truth for designs/public-pages/*.html
- * Brand: config/brand.php + landing/sana/theme.blade.php
+ * math2go v2 — Path-gate (light marketplace)
+ * UX: first viewport = choose recorded vs live (not a dark campaign hero)
  */
 :root {
-  --brand-purple: #6A2CFF;
-  --brand-purple-dark: #5520CC;
-  --brand-purple-deep: #4C1D95;
-  --brand-purple-light: #F0EBFF;
-  --brand-blue: #1D4EDB;
-  --brand-yellow: #F4B000;
-  --brand-yellow-dark: #D99E00;
+  --ink: #111827;
+  --ink-soft: #374151;
+  --paper: #FAFBFC;
+  --surface: #FFFFFF;
+  --line: #E5E7EB;
+  --muted: #6B7280;
+  --go: #B8F000;          /* signal lime — “go” */
+  --go-ink: #111827;      /* text on lime */
+  --live: #FF5A36;        /* live path */
+  --live-soft: #FFF1ED;
+  --rec: #111827;         /* recorded path */
+  --rec-soft: #F3F4F6;
+  --mist: #FAFBFC;
+  --text: #111827;
 
-  --p: #6D28D9;
-  --p-dark: #5B21B6;
-  --p-deep: #4C1D95;
-  --p-light: #8B5CF6;
-  --gold: #FBBF24;
+  /* Blade aliases */
+  --p: #111827;
+  --p-dark: #030712;
+  --p-deep: #030712;
+  --p-light: #B8F000;
+  --p-glow: #D9FF4D;
+  --gold: #FF5A36;
+  --gold-dark: #E04525;
+  --go-dark: #030712;
+  --go-light: #F4FFC7;
+  --bg: #FAFBFC;
+  --accent: #FF5A36;
+  --accent-dark: #E04525;
 
-  --bg: #F8F7FC;
-  --surface: #ffffff;
-  --text: #1e1b4b;
-  --muted: #64748b;
-  --line: #e2e8f0;
-
-  --radius: 24px;
-  --radius-sm: 14px;
-  --font: "Tajawal", "Cairo", system-ui, sans-serif;
-  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
-  --shadow: 0 24px 60px -24px rgba(91, 33, 182, 0.35);
-  --max: 1200px;
+  --radius: 28px;
+  --radius-sm: 16px;
+  --font: "Rubik", system-ui, sans-serif;
+  --font-display: "Rubik", system-ui, sans-serif;
+  --font-brand: "Syne", "Rubik", system-ui, sans-serif;
+  --shadow: 0 20px 50px -28px rgba(17, 24, 39, 0.28);
+  --max: 1180px;
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-
 body {
   margin: 0;
   font-family: var(--font);
-  background: var(--bg);
+  background: var(--paper);
   color: var(--text);
   direction: rtl;
   text-align: right;
   -webkit-font-smoothing: antialiased;
 }
-
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 900;
-  line-height: 1.25;
-  margin: 0 0 0.5em;
-}
-
-p { margin: 0 0 1em; line-height: 1.7; color: var(--muted); }
-
-a { color: inherit; text-decoration: none; }
-
-img { max-width: 100%; display: block; }
-
-.container {
-  width: min(100% - 2rem, var(--max));
-  margin-inline: auto;
-}
-
-.badge-design {
-  position: fixed;
-  inset-inline-start: 12px;
-  bottom: 12px;
-  z-index: 9999;
-  background: #0f172a;
-  color: #fff;
-  font-size: 11px;
   font-weight: 700;
-  padding: 8px 12px;
-  border-radius: 999px;
-  opacity: 0.85;
-  pointer-events: none;
+  line-height: 1.2;
+  margin: 0 0 0.45em;
+  color: var(--ink);
+}
+p { margin: 0 0 1em; line-height: 1.65; color: var(--muted); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+.badge-design {
+  position: fixed; inset-inline-start: 12px; bottom: 12px; z-index: 9999;
+  background: var(--ink); color: #fff; font-size: 11px; font-weight: 700;
+  padding: 8px 12px; border-radius: 999px; opacity: 0.85; pointer-events: none;
 }

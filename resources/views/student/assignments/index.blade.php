@@ -3,7 +3,7 @@
 @section('title', __('واجباتي'))
 
 @push('styles')
-@include('dashboard.partials.sanua-theme')
+@include('dashboard.partials.m2g-app-theme')
 @endpush
 
 @section('content')
@@ -14,54 +14,54 @@
     $returnedCount = $assignments->filter(fn ($a) => ($a->my_submission->status ?? null) === 'returned')->count();
 @endphp
 
-<div class="sanua-dash">
+<div class="m2g-app-dash">
 
-    <header class="sanua-page-head">
+    <header class="m2g-app-page-head">
         <div>
-            <h1 class="sanua-page-head__title">{{ __('واجباتي') }}</h1>
-            <p class="sanua-page-head__sub">{{ __('الواجبات المنشورة في كورساتك المسجّل بها') }}</p>
+            <h1 class="m2g-app-page-head__title">{{ __('واجباتي') }}</h1>
+            <p class="m2g-app-page-head__sub">{{ __('الواجبات المنشورة في كورساتك المسجّل بها') }}</p>
         </div>
-        <div class="sanua-page-head__actions">
-            <a href="{{ route('my-courses.index') }}" class="sanua-page-head__btn">
+        <div class="m2g-app-page-head__actions">
+            <a href="{{ route('my-courses.index') }}" class="m2g-app-page-head__btn">
                 <i class="fas fa-book-open"></i>
                 كورساتي
             </a>
         </div>
     </header>
 
-    <div class="sanua-stats-row">
-        <div class="sanua-stat-pill">
-            <span class="sanua-stat-pill__icon sanua-stat-pill__icon--purple" aria-hidden="true">
+    <div class="m2g-app-stats-row">
+        <div class="m2g-app-stat-pill">
+            <span class="m2g-app-stat-pill__icon m2g-app-stat-pill__icon--purple" aria-hidden="true">
                 <i class="fas fa-tasks"></i>
             </span>
-            <div class="sanua-stat-pill__body">
+            <div class="m2g-app-stat-pill__body">
                 <strong>{{ $assignments->count() }}</strong>
                 <span>{{ __('إجمالي الواجبات') }}</span>
             </div>
         </div>
-        <div class="sanua-stat-pill">
-            <span class="sanua-stat-pill__icon sanua-stat-pill__icon--amber" aria-hidden="true">
+        <div class="m2g-app-stat-pill">
+            <span class="m2g-app-stat-pill__icon m2g-app-stat-pill__icon--amber" aria-hidden="true">
                 <i class="fas fa-hourglass-half"></i>
             </span>
-            <div class="sanua-stat-pill__body">
+            <div class="m2g-app-stat-pill__body">
                 <strong>{{ $pendingCount }}</strong>
                 <span>{{ __('لم يُسلَّم') }}</span>
             </div>
         </div>
-        <div class="sanua-stat-pill">
-            <span class="sanua-stat-pill__icon sanua-stat-pill__icon--gold" aria-hidden="true">
+        <div class="m2g-app-stat-pill">
+            <span class="m2g-app-stat-pill__icon m2g-app-stat-pill__icon--gold" aria-hidden="true">
                 <i class="fas fa-paper-plane"></i>
             </span>
-            <div class="sanua-stat-pill__body">
+            <div class="m2g-app-stat-pill__body">
                 <strong>{{ $submittedCount }}</strong>
                 <span>{{ __('قيد التصحيح') }}</span>
             </div>
         </div>
-        <div class="sanua-stat-pill">
-            <span class="sanua-stat-pill__icon sanua-stat-pill__icon--green" aria-hidden="true">
+        <div class="m2g-app-stat-pill">
+            <span class="m2g-app-stat-pill__icon m2g-app-stat-pill__icon--green" aria-hidden="true">
                 <i class="fas fa-check-circle"></i>
             </span>
-            <div class="sanua-stat-pill__body">
+            <div class="m2g-app-stat-pill__body">
                 <strong>{{ $gradedCount + $returnedCount }}</strong>
                 <span>{{ __('مُقيَّم / مُعاد') }}</span>
             </div>
@@ -69,46 +69,46 @@
     </div>
 
     @if($assignments->isEmpty())
-        <div class="sanua-empty">
-            <div class="sanua-empty__icon">
+        <div class="m2g-app-empty">
+            <div class="m2g-app-empty__icon">
                 <i class="fas fa-tasks"></i>
             </div>
             <h3>{{ __('لا توجد واجبات متاحة حالياً') }}</h3>
             <p>{{ __('ستظهر الواجبات هنا عند نشرها في كورساتك') }}</p>
-            <a href="{{ route('my-courses.index') }}" class="sanua-empty__btn">
+            <a href="{{ route('my-courses.index') }}" class="m2g-app-empty__btn">
                 <i class="fas fa-book-open"></i>
                 كورساتي
             </a>
         </div>
     @else
-        <section class="sanua-section">
-            <h2 class="sanua-section-title">📝 قائمة الواجبات</h2>
-            <div class="sanua-session-list">
+        <section class="m2g-app-section">
+            <h2 class="m2g-app-section-title">📝 قائمة الواجبات</h2>
+            <div class="m2g-app-session-list">
                 @foreach($assignments as $assignment)
                     @php
                         $sub = $assignment->my_submission ?? null;
                         $courseTitle = $assignment->course->title ?? __('كورس');
                     @endphp
-                    <a href="{{ route('student.assignments.show', $assignment) }}" class="sanua-session-card">
-                        <div class="sanua-session-card__row">
-                            <div class="sanua-session-card__main">
-                                <div class="sanua-live-card__badges">
+                    <a href="{{ route('student.assignments.show', $assignment) }}" class="m2g-app-session-card">
+                        <div class="m2g-app-session-card__row">
+                            <div class="m2g-app-session-card__main">
+                                <div class="m2g-app-live-card__badges">
                                     @if(! $sub)
-                                        <span class="sanua-badge sanua-badge--pending">{{ __('لم يُسلَّم') }}</span>
+                                        <span class="m2g-app-badge m2g-app-badge--pending">{{ __('لم يُسلَّم') }}</span>
                                     @elseif($sub->status === 'submitted')
-                                        <span class="sanua-badge sanua-badge--submitted">{{ __('قيد التصحيح') }}</span>
+                                        <span class="m2g-app-badge m2g-app-badge--submitted">{{ __('قيد التصحيح') }}</span>
                                     @elseif($sub->status === 'graded')
-                                        <span class="sanua-badge sanua-badge--graded">
+                                        <span class="m2g-app-badge m2g-app-badge--graded">
  {{ __('مُقيَّم') }}{{ $sub->score !== null ? ' — '.$sub->score.'/'.$assignment->max_score : '' }}
                                         </span>
                                     @elseif($sub->status === 'returned')
-                                        <span class="sanua-badge sanua-badge--returned">{{ __('مُعاد للتعديل') }}</span>
+                                        <span class="m2g-app-badge m2g-app-badge--returned">{{ __('مُعاد للتعديل') }}</span>
                                     @endif
-                                    <span class="sanua-badge sanua-badge--course">{{ $courseTitle }}</span>
+                                    <span class="m2g-app-badge m2g-app-badge--course">{{ $courseTitle }}</span>
                                 </div>
-                                <h3 class="sanua-session-card__title">{{ $assignment->title }}</h3>
+                                <h3 class="m2g-app-session-card__title">{{ $assignment->title }}</h3>
                                 @if($assignment->due_date)
-                                    <div class="sanua-session-card__details">
+                                    <div class="m2g-app-session-card__details">
                                         <span>
                                             <i class="fas fa-clock"></i>
  {{ __('التسليم:') }} {{ $assignment->due_date->timezone(config('app.timezone'))->format('Y-m-d H:i') }}
@@ -116,7 +116,7 @@
                                     </div>
                                 @endif
                             </div>
-                            <span class="sanua-session-card__action">
+                            <span class="m2g-app-session-card__action">
                                 فتح الواجب
                                 <i class="fas fa-chevron-left"></i>
                             </span>

@@ -414,7 +414,7 @@ class TutorApplyController extends Controller
             'linkedin_url' => $profile->application_data['personal']['linkedin_url'] ?? '',
         ];
 
-        return view('tutor.apply', compact(
+        return view('tutor.apply-complete', compact(
             'subjects',
             'years',
             'phoneCountries',

@@ -18,14 +18,29 @@ use Illuminate\Support\Facades\DB;
 
 class WalletController extends Controller
 {
+    /**
+     * محافظ المحاسبة للمنصة: حسابات تحويل/بنكية (+ كاش/أخرى بدون ربط بطالب).
+     * محافظ رصيد الطلاب (user_id + بدون نوع استلام) تُدار من التسويق ولا تظهر هنا.
+     */
     private function ownedWalletsQuery()
     {
-        return Wallet::query()->where('user_id', Auth::id());
+        return Wallet::query()->where(function ($q) {
+            $q->whereNull('user_id')
+                ->orWhereIn('type', Wallet::RECEIVING_TYPES)
+                ->orWhere(function ($inner) {
+                    $inner->where('user_id', Auth::id())
+                        ->whereIn('type', ['cash', 'other']);
+                });
+        });
     }
 
     private function ensureWalletOwnership(Wallet $wallet): void
     {
-        if ((int) $wallet->user_id !== (int) Auth::id()) {
+        $allowed = $wallet->user_id === null
+            || $wallet->isReceivingAccount()
+            || ((int) $wallet->user_id === (int) Auth::id());
+
+        if (! $allowed) {
             abort(403, __('غير مصرح لك بالوصول إلى هذه المحفظة'));
         }
     }
@@ -326,7 +341,8 @@ class WalletController extends Controller
         ]);
 
         Wallet::create([
-            'user_id' => Auth::id(),
+            // حسابات الاستلام للمنصة (تظهر في الشيك أوت العام) — بدون ربط بمستخدم
+            'user_id' => null,
             'name' => $validated['name'],
             'type' => $validated['type'],
             'account_number' => $validated['account_number'] ?? null,
@@ -340,7 +356,7 @@ class WalletController extends Controller
         ]);
 
         return redirect()->route('admin.wallets.index')
-            ->with('success', __('تم إنشاء المحفظة بنجاح'));
+            ->with('success', __('تم إنشاء حساب الاستلام بنجاح وسيظهر للعملاء عند التحويل اليدوي.'));
     }
 
     public function edit(Wallet $wallet)

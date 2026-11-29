@@ -34,8 +34,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AcademicYearSeeder::class,
             SubjectsSeeder::class,
+            EducationCurriculumSeeder::class,
         ]);
-        $this->command->info('✅ تم إنشاء السنوات الأكاديمية والمواد');
+        $this->command->info('✅ تم إنشاء السنوات الأكاديمية والمواد والمناهج');
         $this->command->newLine();
 
         // 3. الوظائف الثابتة للموظفين (محاسب، اشراف عام، HR، مشرفه، سيلز)
@@ -55,6 +56,16 @@ class DatabaseSeeder extends Seeder
         ]);
         $this->command->info('✅ تم إنشاء المستخدمين');
         $this->command->newLine();
+
+        // 4b. معلّمو اللايف (١:١ + مجموعات) وجداول الحجز والباقات
+        if (\Illuminate\Support\Facades\Schema::hasTable('instructor_profiles')) {
+            $this->command->info('🎥 4b. بيانات حصص اللايف والحجز...');
+            $this->call([
+                LiveTutoringPublicSeeder::class,
+            ]);
+            $this->command->info('✅ تم تجهيز معلّمي اللايف والمجموعات');
+            $this->command->newLine();
+        }
 
         // 5. إنشاء نظام المحاسبة (اختياري - يحتاج كورسات وطلاب)
         if (\Illuminate\Support\Facades\Schema::hasTable('wallets') && \Illuminate\Support\Facades\Schema::hasTable('orders')) {
@@ -114,10 +125,10 @@ class DatabaseSeeder extends Seeder
         $this->command->info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
         $this->command->newLine();
         $this->command->info('📋 بيانات الدخول الافتراضية (كلمة المرور: password123):');
-        $this->command->info('   👨‍💼 مدير المنصة: admin@sana.test أو 0500000000');
-        $this->command->info('   👩‍💼 مديرة أكاديمية: academy@sana.test أو 0500000001');
-        $this->command->info('   👨‍🏫 مدرب: instructor1@sana.test أو 0500000010');
-        $this->command->info('   👩‍🎓 طالب: student1@sana.test أو 0500000020');
+        $this->command->info('   👨‍💼 مدير المنصة: admin@math2go.test أو 0500000000');
+        $this->command->info('   👩‍💼 مديرة أكاديمية: academy@math2go.test أو 0500000001');
+        $this->command->info('   👨‍🏫 مدرب: instructor1@math2go.test أو 0500000010');
+        $this->command->info('   👩‍🎓 طالب: student1@math2go.test أو 0500000020');
         $this->command->newLine();
     }
 }

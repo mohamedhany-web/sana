@@ -10,19 +10,19 @@ use App\Services\PublicFooterSettings;
 class PublicContactInfo
 {
     /** @var list<string> */
-    private const LEGACY_EMAILS = ['info@sana.edu'];
+    private const LEGACY_EMAILS = ['info@math2go.edu'];
 
     /** @var list<string> */
     private const LEGACY_PHONE_DIGITS = ['01044610507', '201044610507'];
 
     public static function officialEmail(): string
     {
-        return trim((string) config('contact.email', 'info@sanaedu.com'));
+        return trim((string) config('contact.email', 'info@math2goedu.com'));
     }
 
     public static function domain(): string
     {
-        return trim((string) config('contact.domain', 'sanaedu.com'));
+        return trim((string) config('contact.domain', 'math2goedu.com'));
     }
 
     public static function supportDays(): string
@@ -63,7 +63,7 @@ class PublicContactInfo
             return self::officialEmail();
         }
 
-        if (str_ends_with($email, '@sana.edu')) {
+        if (str_ends_with($email, '@math2go.edu')) {
             return self::officialEmail();
         }
 
@@ -102,10 +102,6 @@ class PublicContactInfo
             }
         }
 
-        if (preg_match('#wa\.me/20\d+#', $url)) {
-            return '';
-        }
-
         return $url;
     }
 
@@ -128,8 +124,9 @@ class PublicContactInfo
             return '';
         }
 
-        if (str_starts_with($digits, '01') || str_starts_with($digits, '201')) {
-            return '';
+        // أرقام مصرية محلية → صيغة دولية لـ wa.me
+        if (preg_match('/^01[0125]\d{8}$/', $digits)) {
+            $digits = '20'.$digits;
         }
 
         return self::sanitizeWhatsappUrl('https://wa.me/'.$digits);

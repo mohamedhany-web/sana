@@ -3,6 +3,9 @@
 .env
 .env.backup
 .env.production
+CREDENTIALS.local.md
+CREDENTIALS.local.txt
+.credentials/
 .phpactor.json
 .phpunit.result.cache
 /.fleet

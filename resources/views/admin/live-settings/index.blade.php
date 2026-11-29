@@ -5,7 +5,7 @@
 <div class="space-y-6">
     <div>
         <h1 class="text-2xl font-bold text-slate-800"><i class="fas fa-sliders-h text-violet-500 ml-2"></i>إعدادات نظام البث المباشر</h1>
-        <p class="text-sm text-slate-500 mt-1">تكوين LiveKit والبث العامة على live.sanaedu.com</p>
+        <p class="text-sm text-slate-500 mt-1">تكوين LiveKit والبث العامة على live.math2goedu.com</p>
     </div>
 
     <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-4 flex items-start gap-3">
@@ -46,7 +46,7 @@
             @if($group === 'jitsi')
             <div class="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 leading-relaxed">
                 <p class="font-semibold text-slate-800 mb-2"><i class="fas fa-info-circle text-cyan-500 ml-1"></i> ملاحظة التوافق</p>
-                <p>حقل <strong>jitsi_domain</strong> إن وُجد يُستخدم كنطاق احتياطي لـ LiveKit عند غياب <code class="text-xs bg-slate-200 px-1 rounded">LIVEKIT_PUBLIC_URL</code>. القيمة الموصى بها: <code class="text-xs bg-slate-200 px-1 rounded" dir="ltr">live.sanaedu.com</code>.</p>
+                <p>حقل <strong>jitsi_domain</strong> إن وُجد يُستخدم كنطاق احتياطي لـ LiveKit عند غياب <code class="text-xs bg-slate-200 px-1 rounded">LIVEKIT_PUBLIC_URL</code>. القيمة الموصى بها: <code class="text-xs bg-slate-200 px-1 rounded" dir="ltr">live.math2goedu.com</code>.</p>
             </div>
             @endif
             <div class="space-y-4">
@@ -68,7 +68,7 @@
                     @elseif($setting->type === 'integer')
                         <input type="number" name="settings[{{ $index }}][value]" value="{{ $setting->value }}" class="w-32 rounded-lg border-slate-300 text-sm">
                     @else
-                        <input type="text" name="settings[{{ $index }}][value]" value="{{ $setting->value }}" class="w-64 rounded-lg border-slate-300 text-sm" placeholder="live.sanaedu.com" dir="ltr">
+                        <input type="text" name="settings[{{ $index }}][value]" value="{{ $setting->value }}" class="w-64 rounded-lg border-slate-300 text-sm" placeholder="live.math2goedu.com" dir="ltr">
                     @endif
                 </div>
                 @php $index++; @endphp

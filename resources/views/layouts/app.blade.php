@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Sana') }} - @yield('title', __('auth.dashboard'))</title>
+    <title>{{ config('app.name', 'math2go') }} - @yield('title', __('auth.dashboard'))</title>
 
     @include('partials.favicon-links')
 
@@ -269,7 +269,7 @@
             @endif
         @endauth
 
-        <div class="flex flex-col {{ ($useStudentShell ?? false) ? 'sanua-main-wrap' : 'flex-1 min-w-0' }}">
+        <div class="flex flex-col {{ ($useStudentShell ?? false) ? 'm2g-app-main-wrap' : 'flex-1 min-w-0' }}">
             @auth
                 @if($useParentShell ?? false)
                     @include('layouts.partials.parent-app-header')
@@ -410,8 +410,8 @@
                 @endif
             @endauth
 
-            <main class="flex-1 overflow-auto {{ ($useStudentShell ?? false) ? 'sanua-main' : 'bg-surface-50' }}">
-                <div class="{{ ($useStudentShell ?? false) ? 'sanua-main-inner' : 'p-4 md:p-6 lg:p-8 w-full max-w-full' }}">
+            <main class="flex-1 overflow-auto {{ ($useStudentShell ?? false) ? 'm2g-app-main' : 'bg-surface-50' }}">
+                <div class="{{ ($useStudentShell ?? false) ? 'm2g-app-main-inner' : 'p-4 md:p-6 lg:p-8 w-full max-w-full' }}">
                     @if(session('success'))
                         <div class="mb-5 {{ ($useInstructorShell ?? false) ? 'ins-flash' : 'flex items-center gap-3' }} bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-sm">
                             <i class="fas fa-check-circle flex-shrink-0"></i>
@@ -437,8 +437,8 @@
 
         @auth
             @if($useStudentShell ?? false)
-            <aside class="app-sidebar sanua-rail flex flex-col overflow-visible z-50">
-                @include('layouts.partials.sanua-student-rail')
+            <aside class="app-sidebar m2g-app-rail flex flex-col overflow-visible z-50">
+                @include('layouts.partials.m2g-app-student-rail')
             </aside>
             @endif
         @endauth

@@ -1,7 +1,7 @@
 <?php
 
-$src = __DIR__ . '/../public/img/sanua/hero-banner.png';
-$dst = __DIR__ . '/../public/img/sanua/hero-banner-1280x300.png';
+$src = __DIR__ . '/../public/img/m2g/hero-banner.png';
+$dst = __DIR__ . '/../public/img/m2g/hero-banner-1280x300.png';
 
 $img = imagecreatefrompng($src);
 $sw = imagesx($img);

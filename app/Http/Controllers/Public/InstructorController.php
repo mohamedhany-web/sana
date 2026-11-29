@@ -15,6 +15,12 @@ class InstructorController extends Controller
     public function index(Request $request)
     {
         $tutorBookingMode = $request->boolean('tutors') || $request->input('mode') === 'pick_teacher';
+        $sessionType = trim((string) $request->input('session_type', ''));
+
+        // Live path tabs (1:1 / group) should only show bookable tutors.
+        if ($sessionType !== '' && ! $request->filled('availability')) {
+            $request->merge(['availability' => 'bookable']);
+        }
 
         if ($tutorBookingMode) {
             $profiles = LessonBookingService::bookableInstructorsQuery(

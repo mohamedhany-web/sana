@@ -1,12 +1,12 @@
 @php
-    $brand = config('app.name', 'Sana');
-    $tr = fn (string $key) => str_replace(':brand', $brand, __('sana_home.'.$key));
-    $p = fn (string $key) => str_replace(':brand', $brand, __('sana_pricing.'.$key));
-    $v2 = __('sana_pricing.v2');
-    $planMarketing = __('sana_pricing.plan_marketing');
-    $comparisonFeatures = __('sana_pricing.comparison_features');
-    $pricingFaq = __('sana_pricing.pricing_faq');
-    $whyUpgrade = __('sana_pricing.why_upgrade');
+    $brand = config('app.name', 'math2go');
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
+    $p = fn (string $key) => str_replace(':brand', $brand, __('m2g_pricing.'.$key));
+    $v2 = __('m2g_pricing.v2');
+    $planMarketing = __('m2g_pricing.plan_marketing');
+    $comparisonFeatures = __('m2g_pricing.comparison_features');
+    $pricingFaq = __('m2g_pricing.pricing_faq');
+    $whyUpgrade = __('m2g_pricing.why_upgrade');
     $currency = __('public.currency');
 
     $fmtStat = function (int $n): string {
@@ -67,7 +67,7 @@
 
     $contactUrl = route('public.contact');
     $localeTag = str_starts_with((string) app()->getLocale(), 'en') ? 'en-US' : 'ar-EG';
-    $aboutMetrics = __('sana_about.metrics');
+    $aboutMetrics = __('m2g_about.metrics');
 @endphp
 <!DOCTYPE html>
 @php
@@ -80,21 +80,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
     <title>{{ $v2['hero_title'] ?? $p('meta_title') }} — {{ $brand }}</title>
     <meta name="description" content="{{ $p('meta_description') }}">
-    <meta name="theme-color" content="#5B21B6">
+    <meta name="theme-color" content="#2A1050">
     <link rel="canonical" href="{{ url('/pricing') }}">
     @include('partials.favicon-links')
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     @include('partials.rtl-base')
-    @include('landing.sana.theme')
-    @include('landing.sana.courses-catalog-theme')
-    @include('landing.sana.pricing-theme')
+    @include('landing.m2g.theme')
+    @include('landing.m2g.pricing-theme')
 </head>
-<body class="sana-home sana-courses-page"
-      x-data="sanaPricingPage({
+<body class="m2g-pub-home m2g-pricing"
+      x-data="m2gPricingPage({
           plans: @js($plansJson),
           currency: @js($currency),
           contactUrl: @js($contactUrl),
@@ -114,94 +110,124 @@
           localeTag: @js($localeTag),
       })">
 
-<div id="sana-scroll-progress"></div>
-@include('landing.sana.navbar')
+<div id="m2g-pub-scroll-progress"></div>
+@include('landing.m2g.navbar')
 
-<main class="sana-pricing-page">
+<main class="m2g-pub-pricing-page">
 
-{{-- §1 Hero + trust --}}
-<section class="sana-prx-hero">
-    <div class="sana-container sana-prx-hero__inner sana-reveal">
-        <span class="sana-prx-hero__eyebrow"><i class="fas fa-sparkles"></i> {{ $v2['hero_eyebrow'] }}</span>
-        <h1 class="sana-prx-hero__title">
-            {{ $v2['hero_title'] }}
-            <span class="hl">{{ $v2['hero_highlight'] }}</span>
-        </h1>
-        <p class="sana-prx-hero__sub">{{ $v2['hero_sub'] }}</p>
-        <div class="sana-prx-hero__actions">
-            <a href="{{ \App\Support\PublicSiteCta::assessmentUrl() }}" class="sana-btn sana-btn--yellow sana-btn--lg"><i class="fas fa-clipboard-check"></i> {{ __('public.cta_assessment_free') }}</a>
-            <a href="#plans" class="sana-btn sana-btn--white-outline sana-btn--lg"><i class="fas fa-layer-group"></i> {{ $v2['hero_cta_primary'] }}</a>
-        </div>
-        @if($hasTrustStats)
-        <div class="sana-prx-trust">
-            @if($realReviews > 0 && $realRating)
-            <div class="sana-prx-trust__item">
-                <i class="fas fa-star"></i>
-                <strong>{{ $realRating }}/5</strong>
-                <span>{{ $v2['trust_rating'] }}</span>
+{{-- §1 Masthead + path lanes --}}
+<section class="m2g-pub-prx-hero">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-prx-hero__inner m2g-pub-reveal">
+            <div class="m2g-pub-prx-hero__copy">
+                <p class="m2g-pub-prx-hero__brand">{!! preg_replace('/2/u', '<span>2</span>', e($brand), 1) !!}</p>
+                <span class="m2g-pub-prx-hero__eyebrow"><i class="fas fa-ticket"></i> {{ $v2['hero_eyebrow'] }}</span>
+                <h1 class="m2g-pub-prx-hero__title">
+                    {{ $v2['hero_title'] }}
+                    <span class="hl">{{ $v2['hero_highlight'] }}</span>
+                </h1>
+                <p class="m2g-pub-prx-hero__sub">{{ $v2['hero_sub'] }}</p>
+                <div class="m2g-pub-prx-hero__actions">
+                    <a href="#plans" class="m2g-pub-btn m2g-pub-btn--yellow m2g-pub-btn--lg"><i class="fas fa-layer-group"></i> {{ $v2['hero_cta_primary'] }}</a>
+                    <a href="{{ \App\Support\Math2goBrand::liveInstructorsUrl('one_to_one') }}" class="m2g-pub-btn m2g-pub-btn--outline-purple m2g-pub-btn--lg"><i class="fas fa-video"></i> {{ __('public.path_live_cta') }}</a>
+                </div>
+            </div>
+
+            @if($hasTrustStats)
+            <div class="m2g-pub-prx-trust">
+                @if($realReviews > 0 && $realRating)
+                <div class="m2g-pub-prx-trust__item">
+                    <i class="fas fa-star"></i>
+                    <strong>{{ $realRating }}/5</strong>
+                    <span>{{ $v2['trust_rating'] }}</span>
+                </div>
+                @endif
+                @if($realStudents > 0)
+                <div class="m2g-pub-prx-trust__item">
+                    <i class="fas fa-user-graduate"></i>
+                    <strong data-m2g-pub-counter="{{ min($realStudents, 999999) }}" data-m2g-pub-suffix="+">{{ $fmtStat($realStudents) }}</strong>
+                    <span>{{ $v2['trust_students'] }}</span>
+                </div>
+                @endif
+                @if($realCerts > 0)
+                <div class="m2g-pub-prx-trust__item">
+                    <i class="fas fa-certificate"></i>
+                    <strong data-m2g-pub-counter="{{ min($realCerts, 999999) }}" data-m2g-pub-suffix="+">{{ $fmtStat($realCerts) }}</strong>
+                    <span>{{ $v2['trust_certificates'] }}</span>
+                </div>
+                @endif
+            </div>
+            @else
+            <div class="m2g-pub-prx-trust">
+                <div class="m2g-pub-prx-trust__item">
+                    <i class="fas fa-comments"></i>
+                    <strong>{{ $v2['launch_trust_pricing'] }}</strong>
+                    <span>{{ $v2['launch_trust_sub'] }}</span>
+                </div>
+                <div class="m2g-pub-prx-trust__item">
+                    <i class="fas fa-layer-group"></i>
+                    <strong>{{ $v2['launch_trust_flexible'] }}</strong>
+                    <span>{{ $brand }}</span>
+                </div>
+                <div class="m2g-pub-prx-trust__item">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <strong>{{ $v2['launch_trust_tutors'] }}</strong>
+                    <span>{{ $brand }}</span>
+                </div>
             </div>
             @endif
-            @if($realStudents > 0)
-            <div class="sana-prx-trust__item">
-                <i class="fas fa-user-graduate"></i>
-                <strong data-sana-counter="{{ min($realStudents, 999999) }}" data-sana-suffix="+">{{ $fmtStat($realStudents) }}</strong>
-                <span>{{ $v2['trust_students'] }}</span>
-            </div>
-            @endif
-            @if($realCerts > 0)
-            <div class="sana-prx-trust__item">
-                <i class="fas fa-certificate"></i>
-                <strong data-sana-counter="{{ min($realCerts, 999999) }}" data-sana-suffix="+">{{ $fmtStat($realCerts) }}</strong>
-                <span>{{ $v2['trust_certificates'] }}</span>
-            </div>
-            @endif
         </div>
-        @else
-        <div class="sana-prx-trust">
-            <div class="sana-prx-trust__item">
-                <i class="fas fa-comments"></i>
-                <strong>{{ $v2['launch_trust_pricing'] }}</strong>
-                <span>{{ $v2['launch_trust_sub'] }}</span>
-            </div>
-            <div class="sana-prx-trust__item">
-                <i class="fas fa-layer-group"></i>
-                <strong>{{ $v2['launch_trust_flexible'] }}</strong>
-                <span>{{ $brand }}</span>
-            </div>
-            <div class="sana-prx-trust__item">
-                <i class="fas fa-chalkboard-user"></i>
-                <strong>{{ $v2['launch_trust_tutors'] }}</strong>
-                <span>{{ $brand }}</span>
-            </div>
+
+        <div class="m2g-prx-lanes m2g-pub-reveal" aria-label="{{ __('public.catalog_path_switcher_aria') }}">
+            <a href="{{ route('public.courses') }}" class="m2g-prx-lane m2g-prx-lane--rec">
+                <span class="m2g-prx-lane__icon" aria-hidden="true"><i class="fas fa-play"></i></span>
+                <span>
+                    <strong>{{ __('public.catalog_path_recorded') }}</strong>
+                    <small>{{ __('public.catalog_path_recorded_hint') }}</small>
+                </span>
+            </a>
+            <a href="{{ \App\Support\Math2goBrand::liveInstructorsUrl('one_to_one') }}" class="m2g-prx-lane m2g-prx-lane--one">
+                <span class="m2g-prx-lane__icon" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <span>
+                    <strong>{{ __('public.catalog_path_live_1to1') }}</strong>
+                    <small>{{ __('public.catalog_path_live_1to1_hint') }}</small>
+                </span>
+            </a>
+            <a href="{{ \App\Support\Math2goBrand::liveInstructorsUrl('small_group') }}" class="m2g-prx-lane m2g-prx-lane--group">
+                <span class="m2g-prx-lane__icon" aria-hidden="true"><i class="fas fa-users"></i></span>
+                <span>
+                    <strong>{{ __('public.catalog_path_live_group') }}</strong>
+                    <small>{{ __('public.catalog_path_live_group_hint') }}</small>
+                </span>
+            </a>
         </div>
-        @endif
     </div>
 </section>
 
 {{-- §2 Toggle + §3 Cards --}}
-<section class="sana-section" id="plans">
-    <div class="sana-container">
-        <div class="sana-head sana-head--center sana-reveal" style="margin-bottom:32px">
-            <span class="sana-head__eyebrow">{{ $brand }}</span>
-            <h2 class="sana-head__title">{{ $v2['plans_title'] }} <span class="hl">{{ $v2['plans_highlight'] }}</span></h2>
-            <span class="sana-head__line"></span>
-            <p class="sana-head__sub">{{ $v2['plans_sub'] }}</p>
+<section class="m2g-prx-board" id="plans">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-head m2g-pub-head--center m2g-pub-reveal" style="margin-bottom:32px">
+            <span class="m2g-pub-head__eyebrow">{{ $brand }}</span>
+            <h2 class="m2g-pub-head__title">{{ $v2['plans_title'] }} <span class="hl">{{ $v2['plans_highlight'] }}</span></h2>
+            <span class="m2g-pub-head__line"></span>
+            <p class="m2g-pub-head__sub">{{ $v2['plans_sub'] }}</p>
             @unless($showBillingToggle)
-            <p class="sana-prx-pricing-note sana-reveal">{{ $v2['pricing_note'] }}</p>
+            <p class="m2g-pub-prx-pricing-note m2g-pub-reveal">{{ $v2['pricing_note'] }}</p>
             @endunless
         </div>
 
         @if($showBillingToggle)
-        <div class="sana-prx-billing sana-reveal">
-            <div class="sana-prx-billing__save" x-show="billing === 'yearly'" x-cloak>
+        <div class="m2g-pub-prx-billing m2g-pub-reveal">
+            <div class="m2g-pub-prx-billing__save" x-show="billing === 'yearly'" x-cloak>
                 <i class="fas fa-bolt"></i>
                 <span>{{ $v2['billing_save_yearly'] }} — {{ $v2['billing_yearly_hint'] }}</span>
             </div>
-            <div class="sana-prx-billing__save" x-show="billing === 'quarterly'" x-cloak style="background:linear-gradient(135deg,rgba(109,40,217,0.12),rgba(109,40,217,0.05));border-color:rgba(109,40,217,0.25);color:var(--p-dark)">
+            <div class="m2g-pub-prx-billing__save" x-show="billing === 'quarterly'" x-cloak style="background:linear-gradient(135deg,rgba(109,40,217,0.12),rgba(109,40,217,0.05));border-color:rgba(109,40,217,0.25);color:var(--p-dark)">
                 <i class="fas fa-percent"></i>
                 <span>{{ $v2['billing_save_quarterly'] }}</span>
             </div>
-            <div class="sana-prx-toggle" role="group" aria-label="{{ $v2['billing_title'] }}">
+            <div class="m2g-pub-prx-toggle" role="group" aria-label="{{ $v2['billing_title'] }}">
                 <button type="button" :class="{ 'is-active': billing === 'monthly' }" @click="billing = 'monthly'">{{ $v2['billing_monthly'] }}</button>
                 <button type="button" :class="{ 'is-active': billing === 'quarterly' }" @click="billing = 'quarterly'">
                     {{ $v2['billing_quarterly'] }}
@@ -215,7 +241,7 @@
         </div>
         @endif
 
-        <div class="sana-prx-plans">
+        <div class="m2g-pub-prx-plans">
             @foreach($planKeys as $key)
             @php
                 $plan = $plans[$key] ?? [];
@@ -226,46 +252,46 @@
                     || \App\Services\StudentSubscriptionPlansService::publicMonthlyPrice($plan) === null
                     || (float) ($plan['price'] ?? 0) <= 0;
             @endphp
-            <article class="sana-prx-plan sana-reveal {{ $isFeatured ? 'is-featured' : '' }}"
+            <article class="m2g-pub-prx-plan m2g-pub-reveal {{ $isFeatured ? 'is-featured' : '' }}"
                      :data-plan="{{ json_encode($key) }}">
                 @if($isFeatured)
-                    <span class="sana-prx-plan__ribbon">{{ $marketing['featured_label'] ?? __('sana_pricing.default_featured_label') }}</span>
+                    <span class="m2g-pub-prx-plan__ribbon">{{ $marketing['featured_label'] ?? __('m2g_pricing.default_featured_label') }}</span>
                 @elseif($isBestValue)
-                    <span class="sana-prx-plan__ribbon sana-prx-plan__ribbon--value">{{ $marketing['best_value_label'] ?? __('sana_pricing.default_best_value_label') }}</span>
+                    <span class="m2g-pub-prx-plan__ribbon m2g-pub-prx-plan__ribbon--value">{{ $marketing['best_value_label'] ?? __('m2g_pricing.default_best_value_label') }}</span>
                 @endif
-                <div class="sana-prx-plan__head">
-                    <div class="sana-prx-plan__icon"><i class="fas {{ $marketing['icon'] ?? 'fa-layer-group' }}"></i></div>
-                    <p class="sana-prx-plan__tagline">{{ $marketing['tagline'] ?? '' }}</p>
-                    <h3 class="sana-prx-plan__name">{{ $plan['label'] ?? $key }}</h3>
-                    <p class="sana-prx-plan__desc">{{ $marketing['description'] ?? ($plan['card_subtitle'] ?? '') }}</p>
+                <div class="m2g-pub-prx-plan__head">
+                    <div class="m2g-pub-prx-plan__icon"><i class="fas {{ $marketing['icon'] ?? 'fa-layer-group' }}"></i></div>
+                    <p class="m2g-pub-prx-plan__tagline">{{ $marketing['tagline'] ?? '' }}</p>
+                    <h3 class="m2g-pub-prx-plan__name">{{ $plan['label'] ?? $key }}</h3>
+                    <p class="m2g-pub-prx-plan__desc">{{ $marketing['description'] ?? ($plan['card_subtitle'] ?? '') }}</p>
                 </div>
-                <div class="sana-prx-plan__price-block">
-                    <div class="sana-prx-plan__price">
+                <div class="m2g-pub-prx-plan__price-block">
+                    <div class="m2g-pub-prx-plan__price">
                         <strong class="{{ $contactPlan ? 'is-contact-price' : '' }}" x-text="formatPrice('{{ $key }}')">{{ $contactPlan ? $v2['contact_price'] : '—' }}</strong>
                         <span x-show="!isContactPlan('{{ $key }}')" x-cloak x-text="periodSuffix()">{{ $v2['per_month'] }}</span>
                     </div>
-                    <p class="sana-prx-plan__contact-sub" x-show="isContactPlan('{{ $key }}')" x-cloak>{{ $v2['contact_price_sub'] }}</p>
+                    <p class="m2g-pub-prx-plan__contact-sub" x-show="isContactPlan('{{ $key }}')" x-cloak>{{ $v2['contact_price_sub'] }}</p>
                     @if(!empty($plan['card_price_hint']))
-                    <p class="sana-prx-plan__hint">{{ $plan['card_price_hint'] }}</p>
+                    <p class="m2g-pub-prx-plan__hint">{{ $plan['card_price_hint'] }}</p>
                     @endif
-                    <p class="sana-prx-plan__equiv" x-show="billing !== 'monthly' && !isContactPlan('{{ $key }}')" x-cloak x-text="equivalentText('{{ $key }}')"></p>
-                    <p class="sana-prx-plan__period" x-show="!isContactPlan('{{ $key }}')" x-cloak x-text="billingNote()"></p>
+                    <p class="m2g-pub-prx-plan__equiv" x-show="billing !== 'monthly' && !isContactPlan('{{ $key }}')" x-cloak x-text="equivalentText('{{ $key }}')"></p>
+                    <p class="m2g-pub-prx-plan__period" x-show="!isContactPlan('{{ $key }}')" x-cloak x-text="billingNote()"></p>
                 </div>
-                <div class="sana-prx-plan__body">
-                    <ul class="sana-prx-plan__benefits">
+                <div class="m2g-pub-prx-plan__body">
+                    <ul class="m2g-pub-prx-plan__benefits">
                         @foreach($marketing['benefits'] ?? [] as $benefit)
                         <li><i class="fas fa-check"></i><span>{{ $benefit }}</span></li>
                         @endforeach
                     </ul>
                     @if($contactPlan)
                     <a href="{{ route('public.contact') }}?subject={{ urlencode(str_replace(':plan', $plan['label'] ?? $key, $v2['package_inquiry_subject'])) }}"
-                       class="sana-btn {{ $isFeatured ? 'sana-btn--yellow' : 'sana-btn--purple' }} sana-prx-plan__cta">
+                       class="m2g-pub-btn {{ $isFeatured ? 'm2g-pub-btn--yellow' : 'm2g-pub-btn--purple' }} m2g-pub-prx-plan__cta">
                         {{ $v2['contact_cta'] }}
                         <i class="fas fa-comments"></i>
                     </a>
                     @else
                     <a href="{{ route('register') }}?plan={{ $key }}"
-                       class="sana-btn {{ $isFeatured ? 'sana-btn--yellow' : 'sana-btn--purple' }} sana-prx-plan__cta">
+                       class="m2g-pub-btn {{ $isFeatured ? 'm2g-pub-btn--yellow' : 'm2g-pub-btn--purple' }} m2g-pub-prx-plan__cta">
                         {{ $marketing['cta'] ?? __('public.pricing_buy_now') }}
                         <i class="fas fa-arrow-left"></i>
                     </a>
@@ -278,15 +304,15 @@
 </section>
 
 {{-- §4 Feature comparison --}}
-<section class="sana-section sana-section--soft" id="compare">
-    <div class="sana-container sana-reveal">
-        <div class="sana-head sana-head--center" style="margin-bottom:32px">
-            <h2 class="sana-head__title">{{ $v2['compare_title'] }} <span class="hl">{{ $v2['compare_highlight'] }}</span></h2>
-            <span class="sana-head__line"></span>
-            <p class="sana-head__sub">{{ $v2['compare_sub'] }}</p>
+<section class="m2g-pub-section m2g-pub-section--soft" id="compare">
+    <div class="m2g-pub-container m2g-pub-reveal">
+        <div class="m2g-pub-head m2g-pub-head--center" style="margin-bottom:32px">
+            <h2 class="m2g-pub-head__title">{{ $v2['compare_title'] }} <span class="hl">{{ $v2['compare_highlight'] }}</span></h2>
+            <span class="m2g-pub-head__line"></span>
+            <p class="m2g-pub-head__sub">{{ $v2['compare_sub'] }}</p>
         </div>
-        <div class="sana-prx-compare-wrap">
-            <table class="sana-prx-compare">
+        <div class="m2g-pub-prx-compare-wrap">
+            <table class="m2g-pub-prx-compare">
                 <thead>
                     <tr>
                         <th>{{ __('public.compare_feature_col') }}</th>
@@ -329,17 +355,17 @@
 </section>
 
 {{-- §5 Why upgrade --}}
-<section class="sana-section">
-    <div class="sana-container">
-        <div class="sana-head sana-head--center sana-reveal" style="margin-bottom:36px">
-            <h2 class="sana-head__title">{{ $v2['why_title'] }} <span class="hl">{{ $v2['why_highlight'] }}</span></h2>
-            <span class="sana-head__line"></span>
-            <p class="sana-head__sub">{{ $v2['why_sub'] }}</p>
+<section class="m2g-pub-section">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-head m2g-pub-head--center m2g-pub-reveal" style="margin-bottom:36px">
+            <h2 class="m2g-pub-head__title">{{ $v2['why_title'] }} <span class="hl">{{ $v2['why_highlight'] }}</span></h2>
+            <span class="m2g-pub-head__line"></span>
+            <p class="m2g-pub-head__sub">{{ $v2['why_sub'] }}</p>
         </div>
-        <div class="sana-prx-why">
+        <div class="m2g-pub-prx-why">
             @foreach($whyUpgrade as $item)
-            <div class="sana-prx-why__card sana-reveal">
-                <div class="sana-prx-why__icon"><i class="fas {{ $item['icon'] }}"></i></div>
+            <div class="m2g-pub-prx-why__card m2g-pub-reveal">
+                <div class="m2g-pub-prx-why__icon"><i class="fas {{ $item['icon'] }}"></i></div>
                 <strong>{{ $item['title'] }}</strong>
                 <p>{{ $item['desc'] }}</p>
             </div>
@@ -350,32 +376,32 @@
 
 {{-- §6 Success metrics (real data only) --}}
 @if($hasTrustStats)
-<section class="sana-section sana-section--soft">
-    <div class="sana-container">
-        <div class="sana-head sana-head--center sana-reveal" style="margin-bottom:36px">
-            <h2 class="sana-head__title">{{ $v2['metrics_title'] }} <span class="hl">{{ $v2['metrics_highlight'] }}</span></h2>
-            <span class="sana-head__line"></span>
-            <p class="sana-head__sub">{{ $v2['metrics_sub'] }}</p>
+<section class="m2g-pub-section m2g-pub-section--soft">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-head m2g-pub-head--center m2g-pub-reveal" style="margin-bottom:36px">
+            <h2 class="m2g-pub-head__title">{{ $v2['metrics_title'] }} <span class="hl">{{ $v2['metrics_highlight'] }}</span></h2>
+            <span class="m2g-pub-head__line"></span>
+            <p class="m2g-pub-head__sub">{{ $v2['metrics_sub'] }}</p>
         </div>
-        <div class="sana-prx-metrics">
+        <div class="m2g-pub-prx-metrics">
             @if($realStudents > 0)
-            <div class="sana-prx-metric sana-reveal">
+            <div class="m2g-pub-prx-metric m2g-pub-reveal">
                 <i class="fas fa-user-graduate"></i>
-                <strong data-sana-counter="{{ min($realStudents, 999999) }}" data-sana-suffix="+">{{ $fmtStat($realStudents) }}</strong>
+                <strong data-m2g-pub-counter="{{ min($realStudents, 999999) }}" data-m2g-pub-suffix="+">{{ $fmtStat($realStudents) }}</strong>
                 <span>{{ $aboutMetrics['students'] }}</span>
             </div>
             @endif
             @if($realCompleted > 0)
-            <div class="sana-prx-metric sana-reveal">
+            <div class="m2g-pub-prx-metric m2g-pub-reveal">
                 <i class="fas fa-book-open"></i>
-                <strong data-sana-counter="{{ min($realCompleted, 999999) }}" data-sana-suffix="+">{{ $fmtStat($realCompleted) }}</strong>
+                <strong data-m2g-pub-counter="{{ min($realCompleted, 999999) }}" data-m2g-pub-suffix="+">{{ $fmtStat($realCompleted) }}</strong>
                 <span>{{ $aboutMetrics['completed'] }}</span>
             </div>
             @endif
             @if($realCerts > 0)
-            <div class="sana-prx-metric sana-reveal">
+            <div class="m2g-pub-prx-metric m2g-pub-reveal">
                 <i class="fas fa-certificate"></i>
-                <strong data-sana-counter="{{ min($realCerts, 999999) }}" data-sana-suffix="+">{{ $fmtStat($realCerts) }}</strong>
+                <strong data-m2g-pub-counter="{{ min($realCerts, 999999) }}" data-m2g-pub-suffix="+">{{ $fmtStat($realCerts) }}</strong>
                 <span>{{ $aboutMetrics['certificates'] }}</span>
             </div>
             @endif
@@ -386,16 +412,16 @@
 
 {{-- §7 Testimonials --}}
 @if($testimonials->isNotEmpty())
-<section class="sana-section" id="testimonials">
-    <div class="sana-container">
-        <div class="sana-head sana-head--center sana-reveal" style="margin-bottom:36px">
-            <h2 class="sana-head__title">{{ $v2['testimonials_title'] }} <span class="hl">{{ $v2['testimonials_highlight'] }}</span></h2>
-            <span class="sana-head__line"></span>
-            <p class="sana-head__sub">{{ $v2['testimonials_sub'] }}</p>
+<section class="m2g-pub-section" id="testimonials">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-head m2g-pub-head--center m2g-pub-reveal" style="margin-bottom:36px">
+            <h2 class="m2g-pub-head__title">{{ $v2['testimonials_title'] }} <span class="hl">{{ $v2['testimonials_highlight'] }}</span></h2>
+            <span class="m2g-pub-head__line"></span>
+            <p class="m2g-pub-head__sub">{{ $v2['testimonials_sub'] }}</p>
         </div>
-        <div class="sana-test-m">
+        <div class="m2g-pub-test-m">
             @foreach($testimonials as $t)
-            <article class="sana-test-m__card sana-reveal">
+            <article class="m2g-pub-test-m__card m2g-pub-reveal">
                 <div class="quote"><i class="fas fa-quote-right"></i></div>
                 <p>«{{ Str::limit(strip_tags($t->body ?? ''), 180) }}»</p>
                 <div class="stars">@for($s = 0; $s < 5; $s++)<i class="fas fa-star"></i>@endfor</div>
@@ -417,32 +443,36 @@
 </section>
 @endif
 
-{{-- §8 FAQ --}}
-<section class="sana-section sana-section--soft" id="faq">
-    <div class="sana-container">
-        <div class="sana-head sana-head--center sana-reveal" style="margin-bottom:32px">
-            <h2 class="sana-head__title">{{ $v2['faq_title'] }} <span class="hl">{{ $v2['faq_highlight'] }}</span></h2>
-            <span class="sana-head__line"></span>
-            <p class="sana-head__sub">{{ $v2['faq_sub'] }}</p>
-        </div>
-        @php
-            $faqChar = public_static_exists('img/sanua/landing-hero-boy.png')
-                ? public_static_url('img/sanua/landing-hero-boy.png')
-                : public_static_url('img/sanua/hero-boy.png');
-        @endphp
-        <div class="sana-faq-m sana-reveal">
-            <div class="sana-faq-m__visual">
-                <img src="{{ $faqChar }}" alt="">
-                <span class="bubble bubble--1">💳</span>
-                <span class="bubble bubble--2">✅</span>
+{{-- ملخص سياسة الإلغاء والاسترداد قبل قرار الشراء --}}
+<section class="m2g-pub-section" id="policy-summary">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-reveal" style="max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:22px 24px">
+            <h2 style="font-size:1.1rem;font-weight:800;margin:0 0 8px;color:var(--ink)"><i class="fas fa-circle-info" style="color:var(--teal)"></i> {{ __('m2g_pricing.policy_summary.title') }}</h2>
+            <p style="margin:0 0 12px;line-height:1.9;color:var(--muted);font-size:.95rem">{{ __('m2g_pricing.policy_summary.body') }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;font-weight:800">
+                <a href="{{ route('public.refund') }}" style="color:var(--ink)">{{ __('m2g_pricing.policy_summary.refund_link') }} <i class="fas fa-arrow-left"></i></a>
+                <a href="{{ route('public.terms') }}#attendance" style="color:var(--ink)">{{ __('m2g_pricing.policy_summary.terms_link') }} <i class="fas fa-arrow-left"></i></a>
             </div>
-            <div class="sana-faq" id="sana-faq">
+        </div>
+    </div>
+</section>
+
+{{-- §8 FAQ --}}
+<section class="m2g-pub-section m2g-pub-section--soft" id="faq">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-head m2g-pub-head--center m2g-pub-reveal" style="margin-bottom:32px">
+            <h2 class="m2g-pub-head__title">{{ $v2['faq_title'] }} <span class="hl">{{ $v2['faq_highlight'] }}</span></h2>
+            <span class="m2g-pub-head__line"></span>
+            <p class="m2g-pub-head__sub">{{ $v2['faq_sub'] }}</p>
+        </div>
+        <div class="m2g-pub-faq-m m2g-pub-reveal">
+            <div class="m2g-pub-faq" id="m2g-pub-faq">
                 @foreach($pricingFaq as $i => $faq)
-                <div class="sana-faq-item {{ $i === 0 ? 'is-open' : '' }}">
-                    <button type="button" class="sana-faq-q" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}">
+                <div class="m2g-pub-faq-item {{ $i === 0 ? 'is-open' : '' }}">
+                    <button type="button" class="m2g-pub-faq-q" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}">
                         {{ $faq['q'] }} <i class="fas fa-chevron-down"></i>
                     </button>
-                    <div class="sana-faq-a">{{ $faq['a'] }}</div>
+                    <div class="m2g-pub-faq-a">{{ $faq['a'] }}</div>
                 </div>
                 @endforeach
             </div>
@@ -451,16 +481,16 @@
 </section>
 
 {{-- §9 Final CTA --}}
-<section class="sana-prx-final">
-    <div class="sana-container sana-reveal">
-        <div class="sana-prx-final__box">
+<section class="m2g-pub-prx-final">
+    <div class="m2g-pub-container m2g-pub-reveal">
+        <div class="m2g-pub-prx-final__box">
             <h2>{{ $v2['final_title'] }}</h2>
             <p>{{ str_replace(':brand', $brand, $v2['final_sub']) }}</p>
-            <div class="sana-prx-final__actions">
-                <a href="{{ route('register') }}" class="sana-btn sana-btn--yellow sana-btn--lg">
+            <div class="m2g-pub-prx-final__actions">
+                <a href="{{ route('register') }}" class="m2g-pub-btn m2g-pub-btn--yellow m2g-pub-btn--lg">
                     {{ $v2['final_cta'] }} <i class="fas fa-arrow-left"></i>
                 </a>
-                <a href="{{ route('public.contact') }}" class="sana-btn sana-btn--ghost-light sana-btn--lg">
+                <a href="{{ route('public.contact') }}" class="m2g-pub-btn m2g-pub-btn--ghost-light m2g-pub-btn--lg">
                     {{ $v2['final_secondary'] }} <i class="fas fa-comments"></i>
                 </a>
             </div>
@@ -470,10 +500,10 @@
 
 </main>
 
-@include('landing.sana.footer')
+@include('landing.m2g.footer')
 
 <script>
-function sanaPricingPage(config) {
+function m2gPricingPage(config) {
     var planMap = {};
     (config.plans || []).forEach(function (p) { planMap[p.key] = p; });
     var localeTag = config.localeTag || 'en-US';
@@ -536,7 +566,7 @@ function sanaPricingPage(config) {
 }
 </script>
 
-@include('landing.sana.scripts')
+@include('landing.m2g.scripts')
 @include('partials.pwa-service-worker')
 <style>[x-cloak]{display:none!important}</style>
 </body>

@@ -14,14 +14,14 @@ class PublicFooterSettings
     public static function defaults(): array
     {
         return [
-            'footer_brand_tagline' => 'منصة تطوير المعلم العربي',
-            'footer_blurb' => 'تجربة تعليمية عربية تركز على التمكين المهني للمعلم عبر التدريب العملي وأدوات التدريس الحديثة.',
-            'footer_email' => (string) config('contact.email', 'info@sanaedu.com'),
+            'footer_brand_tagline' => 'تعلّم الرياضيات بثقة',
+            'footer_blurb' => 'منصة عربية لدروس الرياضيات أونلاين: حصص لايف فردية ومجموعات صغيرة، وكورسات مسجّلة، ومتابعة واضحة لوليّ الأمر.',
+            'footer_email' => (string) config('contact.email', 'info@math2goedu.com'),
             'footer_phone' => (string) (config('contact.phone') ?? ''),
             'footer_whatsapp_url' => (string) (config('contact.whatsapp_url') ?? ''),
             'footer_address' => (string) config('contact.address', 'الرياض، المملكة العربية السعودية'),
             'footer_support_hours' => (string) config('contact.support.hours_full', 'الأحد – الخميس: 9 ص – 9 م'),
-            'footer_bottom_tagline' => 'تعليم عربي احترافي يركز على النتائج',
+            'footer_bottom_tagline' => 'جميع الحقوق محفوظة',
             'social_facebook_url' => '',
             'social_x_url' => '',
             'social_instagram_url' => '',

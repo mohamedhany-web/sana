@@ -42,6 +42,13 @@
             || $u->hasPermission('manage.tutor-lessons');
         $sidebarTutorLessons = ($isFull || $u->hasPermission('manage.tutor-lessons'))
             && Route::has('admin.tutor-lessons.index');
+        $sidebarRecordedCatalog = ($isFull || $u->hasPermission('manage.courses') || $u->hasPermission('manage.packages'))
+            && Route::has('admin.catalog.recorded');
+        $sidebarLiveCatalog = (
+                $isFull
+                || $u->hasPermission('manage.tutor-lessons')
+                || $u->hasPermission('manage.personal-branding')
+            ) && Route::has('admin.catalog.live');
     @endphp
     <!-- Navigation -->
     <nav class="flex-1 px-3 py-4 overflow-y-auto sidebar-nav" style="min-height: 0;">
@@ -250,8 +257,8 @@
 
             @endif
 
-            @if($sidebarTutorLessons)
-            {{-- حصص الطلاب مع المعلمين: توصيف، حجوزات، طلبات مساعدة --}}
+            @if($sidebarTutorLessons && ! $sidebarLiveCatalog)
+            {{-- احتياطي إن لم يتوفر قسم اللايف الموحّد --}}
             @php
                 $tutorLessonsOpen = request()->routeIs('admin.tutor-lessons.*')
                     && ! request()->routeIs('admin.tutor-lessons.settings*')
@@ -664,8 +671,139 @@
             </li>
             @endif
 
-            @if($isFull || $u->hasPermission('manage.enrollments') || $u->hasPermission('manage.courses') || $u->hasPermission('manage.exams') || $u->hasPermission('manage.lectures') || $u->hasPermission('manage.assignments') || $u->hasPermission('manage.live-sessions') || $u->hasPermission('manage.live-servers') || $u->hasPermission('manage.tutor-lessons') || $u->hasPermission('manage.question-bank') || $u->hasPermission('manage.attendance') || $u->hasPermission('manage.achievements') || $u->hasPermission('manage.badges') || $u->hasPermission('manage.reviews'))
+            @if($isFull || $u->hasPermission('manage.enrollments') || $u->hasPermission('manage.courses') || $u->hasPermission('manage.exams') || $u->hasPermission('manage.lectures') || $u->hasPermission('manage.assignments') || $u->hasPermission('manage.live-sessions') || $u->hasPermission('manage.live-servers') || $u->hasPermission('manage.tutor-lessons') || $u->hasPermission('manage.question-bank') || $u->hasPermission('manage.attendance') || $u->hasPermission('manage.achievements') || $u->hasPermission('manage.badges') || $u->hasPermission('manage.reviews') || $u->hasPermission('manage.packages') || $u->hasPermission('manage.personal-branding'))
             <li class="sidebar-section-label">{{ __('admin.education_section') }}</li>
+
+            @if($sidebarRecordedCatalog || $sidebarLiveCatalog)
+            <li class="sidebar-section-label text-[11px] tracking-wide opacity-80">{{ __('admin.catalog_sections_label') }}</li>
+            @endif
+
+            {{-- قسم المسجّل: /courses — إدارة وإدخال منفصل --}}
+            @if($sidebarRecordedCatalog)
+            @php
+                $recordedCatalogOpen = request()->routeIs('admin.catalog.recorded')
+                    || request()->routeIs('admin.advanced-courses.*')
+                    || request()->routeIs('admin.courses.lessons.*')
+                    || request()->routeIs('admin.course-categories.*')
+                    || request()->routeIs('admin.academic-subjects.*')
+                    || request()->routeIs('admin.academic-years.*')
+                    || (request()->routeIs('admin.packages.*') && ! request()->routeIs('admin.pricing-packages.*'));
+            @endphp
+            <li x-data="{ open: {{ $recordedCatalogOpen ? 'true' : 'false' }} }">
+                <button @click="open = !open" class="sidebar-group-btn">
+                    <span class="flex items-center gap-3">
+                        <i class="fas fa-play-circle w-5 text-center text-sky-400"></i>
+                        <span>{{ __('admin.catalog_recorded_section') }}</span>
+                    </span>
+                    <i class="fas fa-chevron-down chevron" :class="open ? 'rotate-180' : ''"></i>
+                </button>
+                <ul x-show="open" x-cloak class="mt-1 ms-3 space-y-0.5 border-s border-sky-200 ps-3">
+                    <li>
+                        <a href="{{ route('admin.catalog.recorded') }}" class="sidebar-sub-link {{ request()->routeIs('admin.catalog.recorded') ? 'active' : '' }}">
+                            <i class="fas fa-th-large"></i><span>{{ __('admin.catalog_recorded_hub') }}</span>
+                        </a>
+                    </li>
+                    @if($isFull || $u->hasPermission('manage.courses'))
+                    @php $advancedCoursesActive = request()->routeIs('admin.advanced-courses.*') || request()->routeIs('admin.courses.lessons.*'); @endphp
+                    <li><a href="{{ route('admin.advanced-courses.index') }}" class="sidebar-sub-link {{ $advancedCoursesActive ? 'active' : '' }}"><i class="fas fa-graduation-cap"></i><span>{{ __('admin.courses_management') }}</span></a></li>
+                    @if(Route::has('admin.advanced-courses.create'))
+                    <li><a href="{{ route('admin.advanced-courses.create') }}" class="sidebar-sub-link {{ request()->routeIs('admin.advanced-courses.create') ? 'active' : '' }}"><i class="fas fa-plus"></i><span>{{ __('admin.catalog_recorded_create') }}</span></a></li>
+                    @endif
+                    <li><a href="{{ route('admin.course-categories.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.course-categories.*') ? 'active' : '' }}"><i class="fas fa-tags"></i><span>{{ __('admin.course_categories') }}</span></a></li>
+                    <li><a href="{{ route('admin.academic-subjects.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.academic-subjects.*') ? 'active' : '' }}"><i class="fas fa-book"></i><span>{{ __('admin.academic_subjects') }}</span></a></li>
+                    <li><a href="{{ route('admin.academic-years.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.academic-years.*') ? 'active' : '' }}"><i class="fas fa-layer-group"></i><span>{{ __('admin.academic_years') }}</span></a></li>
+                    <li><a href="{{ route('admin.education-curricula.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.education-curricula.*') ? 'active' : '' }}"><i class="fas fa-globe"></i><span>{{ __('مناهج الطلاب') }}</span></a></li>
+                    @endif
+                    @if(($isFull || $u->hasPermission('manage.packages')) && Route::has('admin.packages.index'))
+                    <li><a href="{{ route('admin.packages.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.packages.*') ? 'active' : '' }}"><i class="fas fa-box"></i><span>{{ __('admin.pricing_packages') }}</span></a></li>
+                    @endif
+                </ul>
+            </li>
+            @endif
+
+            {{-- قسم اللايف: /instructors — ١:١ والمجموعات --}}
+            @if($sidebarLiveCatalog)
+            @php
+                $liveCatalogOpen = request()->routeIs('admin.catalog.live')
+                    || request()->routeIs('admin.tutor-lessons.*')
+                    || request()->routeIs('admin.personal-branding.*');
+            @endphp
+            <li x-data="{ open: {{ $liveCatalogOpen ? 'true' : 'false' }} }">
+                <button @click="open = !open" class="sidebar-group-btn">
+                    <span class="flex items-center gap-3">
+                        <i class="fas fa-video w-5 text-center text-pink-400"></i>
+                        <span>{{ __('admin.catalog_live_section') }}</span>
+                    </span>
+                    <i class="fas fa-chevron-down chevron" :class="open ? 'rotate-180' : ''"></i>
+                </button>
+                <ul x-show="open" x-cloak class="mt-1 ms-3 space-y-0.5 border-s border-pink-200 ps-3">
+                    <li>
+                        <a href="{{ route('admin.catalog.live') }}" class="sidebar-sub-link {{ request()->routeIs('admin.catalog.live') ? 'active' : '' }}">
+                            <i class="fas fa-th-large"></i><span>{{ __('admin.catalog_live_hub') }}</span>
+                        </a>
+                    </li>
+                    @if(($isFull || $u->hasPermission('manage.personal-branding')) && Route::has('admin.personal-branding.index'))
+                    <li>
+                        <a href="{{ route('admin.personal-branding.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.personal-branding.*') ? 'active' : '' }}">
+                            <i class="fas fa-user-tie"></i><span>{{ __('admin.catalog_live_profiles') }}</span>
+                        </a>
+                    </li>
+                    @endif
+                    @if($isFull || $u->hasPermission('manage.tutor-lessons'))
+                        @if(Route::has('admin.tutor-lessons.instructors'))
+                        <li>
+                            <a href="{{ route('admin.tutor-lessons.instructors') }}" class="sidebar-sub-link {{ request()->routeIs('admin.tutor-lessons.instructors*') ? 'active' : '' }}">
+                                <i class="fas fa-calendar-check"></i><span>{{ __('admin.catalog_live_one_to_one') }}</span>
+                            </a>
+                        </li>
+                        @endif
+                        @if(Route::has('admin.tutor-lessons.group-offers.index'))
+                        <li>
+                            <a href="{{ route('admin.tutor-lessons.group-offers.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.tutor-lessons.group-offers.*') ? 'active' : '' }}">
+                                <i class="fas fa-users"></i><span>{{ __('admin.catalog_live_groups') }}</span>
+                            </a>
+                        </li>
+                        @endif
+                        @if(Route::has('admin.tutor-lessons.book.create'))
+                        <li>
+                            <a href="{{ route('admin.tutor-lessons.book.create') }}" class="sidebar-sub-link {{ request()->routeIs('admin.tutor-lessons.book.*') ? 'active' : '' }}">
+                                <i class="fas fa-user-check"></i><span>{{ __('admin.student_placement') }}</span>
+                            </a>
+                        </li>
+                        @endif
+                        @if(Route::has('admin.tutor-lessons.bookings'))
+                        <li>
+                            <a href="{{ route('admin.tutor-lessons.bookings') }}" class="sidebar-sub-link {{ request()->routeIs('admin.tutor-lessons.bookings*') ? 'active' : '' }}">
+                                <i class="fas fa-list"></i><span>{{ __('admin.all_bookings') }}</span>
+                            </a>
+                        </li>
+                        @endif
+                        @if(Route::has('admin.tutor-lessons.index'))
+                        <li>
+                            <a href="{{ route('admin.tutor-lessons.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.tutor-lessons.index') ? 'active' : '' }}">
+                                <i class="fas fa-chart-line"></i><span>{{ __('admin.control_panel') }}</span>
+                            </a>
+                        </li>
+                        @endif
+                        @if(Route::has('admin.tutor-lessons.settings'))
+                        <li>
+                            <a href="{{ route('admin.tutor-lessons.settings') }}" class="sidebar-sub-link {{ request()->routeIs('admin.tutor-lessons.settings*') || request()->routeIs('admin.tutor-lessons.student-plans*') ? 'active' : '' }}">
+                                <i class="fas fa-sliders"></i><span>{{ __('admin.pricing_hours_templates') }}</span>
+                            </a>
+                        </li>
+                        @endif
+                        @if(Route::has('admin.tutor-lessons.assisted.index'))
+                        <li>
+                            <a href="{{ route('admin.tutor-lessons.assisted.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.tutor-lessons.assisted.*') ? 'active' : '' }}">
+                                <i class="fas fa-hands-helping"></i><span>{{ __('admin.help_requests') }}</span>
+                            </a>
+                        </li>
+                        @endif
+                    @endif
+                </ul>
+            </li>
+            @endif
+
             {{-- إدارة التسجيلات --}}
             @if($isFull || $u->hasPermission('manage.enrollments'))
             @php $enrollmentsOpen = request()->routeIs('admin.online-enrollments.*'); @endphp
@@ -680,10 +818,10 @@
             </li>
             @endif
 
-            {{-- إدارة المحتوى — الكورسات فقط --}}
-            @if($isFull || $u->hasPermission('manage.courses') || $u->hasPermission('manage.lectures') || $u->hasPermission('manage.assignments') || $u->hasPermission('manage.exams') || $u->hasPermission('manage.question-bank') || $u->hasPermission('manage.attendance') || $u->hasPermission('manage.achievements') || $u->hasPermission('manage.badges') || $u->hasPermission('manage.reviews'))
+            {{-- إدارة المحتوى — محاضرات / امتحانات / بنك أسئلة (بدون كورسات المسجّل — أصبحت أعلاه) --}}
+            @if($isFull || $u->hasPermission('manage.lectures') || $u->hasPermission('manage.assignments') || $u->hasPermission('manage.exams') || $u->hasPermission('manage.question-bank') || $u->hasPermission('manage.attendance') || $u->hasPermission('manage.achievements') || $u->hasPermission('manage.badges') || $u->hasPermission('manage.reviews'))
             @php
-                $contentManagementOpen = request()->routeIs('admin.advanced-courses.*') || request()->routeIs('admin.course-categories.*') || request()->routeIs('admin.academic-subjects.*') || request()->routeIs('admin.academic-years.*') || request()->routeIs('admin.exams.*') || request()->routeIs('admin.question-bank.*') || request()->routeIs('admin.question-categories.*') || request()->routeIs('admin.lectures.*') || request()->routeIs('admin.assignments.*') || request()->routeIs('admin.attendance.*') || request()->routeIs('admin.achievements.*') || request()->routeIs('admin.badges.*') || request()->routeIs('admin.reviews.*');
+                $contentManagementOpen = request()->routeIs('admin.exams.*') || request()->routeIs('admin.question-bank.*') || request()->routeIs('admin.question-categories.*') || request()->routeIs('admin.lectures.*') || request()->routeIs('admin.assignments.*') || request()->routeIs('admin.attendance.*') || request()->routeIs('admin.achievements.*') || request()->routeIs('admin.badges.*') || request()->routeIs('admin.reviews.*');
             @endphp
             <li x-data="{ open: {{ $contentManagementOpen ? 'true' : 'false' }} }">
                 <button @click="open = !open" class="sidebar-group-btn">
@@ -691,13 +829,6 @@
                     <i class="fas fa-chevron-down chevron" :class="open ? 'rotate-180' : ''"></i>
                 </button>
                 <ul x-show="open" x-cloak class="mt-1 ms-3 space-y-0.5 border-s border-slate-200 ps-3">
-                    @if($isFull || $u->hasPermission('manage.courses'))
-                    @php $advancedCoursesActive = request()->routeIs('admin.advanced-courses.*') || request()->routeIs('admin.courses.lessons.*'); @endphp
-                    <li><a href="{{ route('admin.advanced-courses.index') }}" class="sidebar-sub-link {{ $advancedCoursesActive ? 'active' : '' }}"><i class="fas fa-graduation-cap"></i><span>{{ __('admin.courses_management') }}</span></a></li>
-                    <li><a href="{{ route('admin.course-categories.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.course-categories.*') ? 'active' : '' }}"><i class="fas fa-tags"></i><span>{{ __('admin.course_categories') }}</span></a></li>
-                    <li><a href="{{ route('admin.academic-subjects.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.academic-subjects.*') ? 'active' : '' }}"><i class="fas fa-book"></i><span>{{ __('admin.academic_subjects') }}</span></a></li>
-                    <li><a href="{{ route('admin.academic-years.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.academic-years.*') ? 'active' : '' }}"><i class="fas fa-layer-group"></i><span>{{ __('admin.academic_years') }}</span></a></li>
-                    @endif
                     @if($isFull || $u->hasPermission('manage.lectures'))
                     <li><a href="{{ route('admin.lectures.index') }}" class="sidebar-sub-link {{ request()->routeIs('admin.lectures.*') ? 'active' : '' }}"><i class="fas fa-video"></i><span>{{ __('admin.lectures') }}</span></a></li>
                     @endif

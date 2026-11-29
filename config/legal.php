@@ -4,12 +4,12 @@
  * بيانات قانونية عامة — الكيان المسؤول، الخصوصية، والاحتفاظ بالبيانات.
  */
 return [
-    'entity_name' => env('LEGAL_ENTITY_NAME', 'سنا التعليمية'),
+    'entity_name' => env('LEGAL_ENTITY_NAME', 'math2go التعليمية'),
 
-    'entity_name_en' => env('LEGAL_ENTITY_NAME_EN', 'Sana Educational'),
+    'entity_name_en' => env('LEGAL_ENTITY_NAME_EN', 'math2go Educational'),
 
-    /** بريد مخصّص لطلبات الخصوصية وحذف البيانات */
-    'privacy_email' => env('PRIVACY_EMAIL', 'privacy@sanaedu.com'),
+    /** بريد طلبات الخصوصية وحذف البيانات — نفس البريد الرسمي ما لم يُحدَّد PRIVACY_EMAIL */
+    'privacy_email' => env('PRIVACY_EMAIL', env('CONTACT_EMAIL', 'info@math2goedu.com')),
 
     'jurisdiction' => env('LEGAL_JURISDICTION', 'المملكة العربية السعودية'),
 

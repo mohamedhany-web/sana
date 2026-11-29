@@ -92,8 +92,8 @@ return [
     ],
 
     'livekit' => [
-        'url' => env('LIVEKIT_URL', 'wss://live.sanaedu.com'),
-        'public_url' => env('LIVEKIT_PUBLIC_URL', 'https://live.sanaedu.com'),
+        'url' => env('LIVEKIT_URL', 'wss://live.math2goedu.com'),
+        'public_url' => env('LIVEKIT_PUBLIC_URL', 'https://live.math2goedu.com'),
         'api_key' => env('LIVEKIT_API_KEY'),
         'api_secret' => env('LIVEKIT_API_SECRET'),
     ],

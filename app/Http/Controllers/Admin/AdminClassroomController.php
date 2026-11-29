@@ -254,7 +254,7 @@ class AdminClassroomController extends ClassroomController
         $presenceLeaveUrl = $this->classroomRoute('leave-presence', $meeting);
         $serverRecordingActive = false;
         $subscriptionFeatureMenuItems = [];
-        $subscriptionPackageLabel = 'إدارة Sana';
+        $subscriptionPackageLabel = 'إدارة math2go';
         $jitsiDisplayName = 'إدارة: '.$user->name;
 
         return view('student.classroom.room', compact(
