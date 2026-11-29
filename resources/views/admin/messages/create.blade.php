@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', '????? ????? ????? - Sana')
+@section('title', '????? ????? ????? - math2go')
 @section('header', '????? ????? ?????')
 
 @section('content')
@@ -189,7 +189,7 @@
                         </div>
                         <div class="flex-1">
                             <div class="text-xs text-green-700 mb-1">
-                                {{ __('???? Sana') }}
+                                {{ __('???? math2go') }}
                                 @isset($prefillTitle)
                                     - {{ $prefillTitle }}
                                 @endisset

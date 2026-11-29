@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('إضافة مهمة جديدة - ') . config('app.name', 'Sana'))
+@section('title', __('إضافة مهمة جديدة - ') . config('app.name', 'math2go'))
 @section('header', __('إضافة مهمة جديدة'))
 
 @push('styles')

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'سجلات التحقق الثنائي (2FA) - ' . config('app.name', 'Sana'))
+@section('title', 'سجلات التحقق الثنائي (2FA) - ' . config('app.name', 'math2go'))
 @section('header', __('تسجيلات الدخول (2FA)'))
 
 @section('content')

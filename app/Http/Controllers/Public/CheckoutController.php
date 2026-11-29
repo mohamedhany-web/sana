@@ -86,16 +86,7 @@ class CheckoutController extends Controller
         }
 
         // جلب المحافظ الإلكترونية النشطة
-        $wallets = \App\Models\Wallet::where('is_active', true)
-            ->whereNotNull('type')
-            ->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer'])
-            ->where(function ($query) {
-                $query->whereNotNull('account_number')
-                    ->orWhereNotNull('name');
-            })
-            ->orderBy('type')
-            ->orderBy('name')
-            ->get();
+        $wallets = \App\Models\Wallet::receivingAccountsQuery()->get();
 
         $platformLogoUrl = AdminPanelBranding::logoPublicUrl();
 
@@ -715,7 +706,7 @@ class CheckoutController extends Controller
                 'nullable',
                 'required_if:payment_method,bank_transfer',
                 'required_if:payment_method,wallet',
-                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer']),
+                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', \App\Models\Wallet::RECEIVING_TYPES),
             ],
             'payment_proof' => ($proofRequired ? 'required|' : 'nullable|').'image|mimes:jpeg,png,jpg|max:'.config('upload_limits.max_upload_kb'),
             'notes' => 'nullable|string|max:1000',
@@ -916,16 +907,7 @@ class CheckoutController extends Controller
         }
 
         // جلب المحافظ الإلكترونية النشطة
-        $wallets = \App\Models\Wallet::where('is_active', true)
-            ->whereNotNull('type')
-            ->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer'])
-            ->where(function ($query) {
-                $query->whereNotNull('account_number')
-                    ->orWhereNotNull('name');
-            })
-            ->orderBy('type')
-            ->orderBy('name')
-            ->get();
+        $wallets = \App\Models\Wallet::receivingAccountsQuery()->get();
 
         $platformLogoUrl = AdminPanelBranding::logoPublicUrl();
 
@@ -971,7 +953,7 @@ class CheckoutController extends Controller
                 'nullable',
                 'required_if:payment_method,bank_transfer',
                 'required_if:payment_method,wallet',
-                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer']),
+                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', \App\Models\Wallet::RECEIVING_TYPES),
             ],
             'payment_proof' => 'required|image|mimes:jpeg,png,jpg|max:'.config('upload_limits.max_upload_kb'),
             'notes' => 'nullable|string|max:1000',

@@ -329,25 +329,36 @@ class TutorLessonsAdminController extends Controller
     public function hourPurchasesShow(TutorHourPurchase $purchase)
     {
         $purchase->load(['user', 'wallet', 'approver']);
+        $platformWallets = \App\Models\Wallet::receivingAccountsQuery()->get();
 
-        return view('admin.tutor-lessons.hour-purchases-show', compact('purchase'));
+        return view('admin.tutor-lessons.hour-purchases-show', compact('purchase', 'platformWallets'));
     }
 
     public function hourPurchasesApprove(Request $request, TutorHourPurchase $purchase)
     {
         $data = $request->validate([
             'admin_notes' => ['nullable', 'string', 'max:2000'],
+            'wallet_id' => ['nullable', 'integer', 'exists:wallets,id'],
         ]);
 
         if (! $purchase->isPending()) {
             return back()->with('error', __('تمت معالجة هذا الطلب مسبقاً.'));
         }
 
-        TutorLessonQuotaService::approvePurchase($purchase, Auth::user(), $data['admin_notes'] ?? null);
+        try {
+            TutorLessonQuotaService::approvePurchase(
+                $purchase,
+                Auth::user(),
+                $data['admin_notes'] ?? null,
+                isset($data['wallet_id']) ? (int) $data['wallet_id'] : null
+            );
+        } catch (\Throwable $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return redirect()
             ->route('admin.tutor-lessons.hour-purchases.show', $purchase)
-            ->with('success', __('تم قبول الطلب وإضافة الساعات لرصيد الطالب.'));
+            ->with('success', __('تم قبول الطلب وإنشاء الفاتورة وإضافة الساعات لرصيد الطالب.'));
     }
 
     public function hourPurchasesReject(Request $request, TutorHourPurchase $purchase)

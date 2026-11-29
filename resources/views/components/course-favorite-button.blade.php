@@ -11,7 +11,7 @@
     aria-pressed="{{ $saved ? 'true' : 'false' }}"
     aria-label="{{ $saved ? __('public.course_unsave') : __('public.course_save') }}"
     title="{{ $saved ? __('public.course_unsave') : __('public.course_save') }}"
-    onclick="SanaCourseFavorites.handleClick(event)"
+    onclick="M2GCourseFavorites.handleClick(event)"
 >
     <i class="fa-heart {{ $saved ? 'fas' : 'far' }}"></i>
 </button>

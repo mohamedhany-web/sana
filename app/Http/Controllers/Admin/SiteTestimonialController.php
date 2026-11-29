@@ -79,7 +79,11 @@ class SiteTestimonialController extends Controller
                 'image.required' => 'ارفع صورة الشهادة.',
             ]);
             try {
-                $imagePath = SiteTestimonialImageStorage::store($request->file('image'), null);
+                $imagePath = SiteTestimonialImageStorage::store(
+                    $request->file('image'),
+                    null,
+                    $this->cropOptionsFromRequest($request)
+                );
             } catch (Throwable $e) {
                 report($e);
 
@@ -141,7 +145,11 @@ class SiteTestimonialController extends Controller
 
             if ($request->hasFile('image')) {
                 try {
-                    $newImagePath = SiteTestimonialImageStorage::store($request->file('image'), $siteTestimonial->image_path);
+                    $newImagePath = SiteTestimonialImageStorage::store(
+                        $request->file('image'),
+                        $siteTestimonial->image_path,
+                        $this->cropOptionsFromRequest($request)
+                    );
                 } catch (Throwable $e) {
                     report($e);
 
@@ -178,5 +186,26 @@ class SiteTestimonialController extends Controller
 
         return redirect()->route('admin.site-testimonials.index')
             ->with('success', __('تم حذف الرأي.'));
+    }
+
+    /**
+     * @return array{preset:string,w:int,h:int,focus_x:float,focus_y:float}
+     */
+    private function cropOptionsFromRequest(Request $request): array
+    {
+        $preset = (string) $request->input('image_preset', 'card');
+        if (! isset(SiteTestimonialImageStorage::PRESETS[$preset])) {
+            $preset = 'card';
+        }
+
+        $defaults = SiteTestimonialImageStorage::PRESETS[$preset];
+
+        return [
+            'preset' => $preset,
+            'w' => max(64, min(2000, (int) $request->input('crop_width', $defaults['w']))),
+            'h' => max(64, min(2000, (int) $request->input('crop_height', $defaults['h']))),
+            'focus_x' => (float) $request->input('crop_focus_x', 0.5),
+            'focus_y' => (float) $request->input('crop_focus_y', 0.5),
+        ];
     }
 }

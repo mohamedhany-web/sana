@@ -60,26 +60,19 @@
 
                         <template x-if="type === 'image'">
                             <div class="space-y-5">
-                                @if($t->publicImageUrl())
-                                    <div class="admin-field">
-                                        <label>الصورة الحالية</label>
-                                        <div class="rounded-xl border border-slate-200 overflow-hidden max-w-md bg-slate-50">
-                                            <img src="{{ $t->publicImageUrl() }}" alt="" class="w-full h-auto max-h-56 object-contain">
-                                        </div>
-                                    </div>
+                                @include('admin.site-testimonials.partials.image-cropper', [
+                                    'required' => false,
+                                    'inputName' => 'image',
+                                    'existingUrl' => $t->publicImageUrl(),
+                                ])
+                                @error('image')<p class="text-rose-600 text-xs mt-1.5 font-medium">{{ $message }}</p>@enderror
+                                @if($t->image_path)
+                                    <input type="hidden" name="remove_image" value="0">
+                                    <label class="admin-checkbox-row text-rose-700">
+                                        <input type="checkbox" name="remove_image" value="1" class="rounded border-slate-300 text-rose-600">
+                                        <span>حذف الصورة الحالية (يلزم رفع صورة جديدة)</span>
+                                    </label>
                                 @endif
-                                <div class="admin-field">
-                                    <label>استبدال الصورة (اختياري)</label>
-                                    <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-file-input">
-                                    @error('image')<p class="text-rose-600 text-xs mt-1.5 font-medium">{{ $message }}</p>@enderror
-                                    @if($t->image_path)
-                                        <input type="hidden" name="remove_image" value="0">
-                                        <label class="admin-checkbox-row mt-3 text-rose-700">
-                                            <input type="checkbox" name="remove_image" value="1" class="rounded border-slate-300 text-rose-600">
-                                            <span>حذف الصورة الحالية (يلزم رفع صورة جديدة)</span>
-                                        </label>
-                                    @endif
-                                </div>
                                 <div class="admin-field">
                                     <label>وصف تحت الصورة (اختياري)</label>
                                     <textarea name="body" rows="3" class="admin-textarea">{{ old('body', $t->body) }}</textarea>

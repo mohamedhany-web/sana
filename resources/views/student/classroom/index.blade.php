@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('Sana Classroom — إدارة الاجتماعات'))
+@section('title', __('math2go Classroom — إدارة الاجتماعات'))
 @section('header', __('إدارة اجتماعات Classroom'))
 
 @php
@@ -18,7 +18,7 @@
     <div class="rounded-2xl bg-white border border-slate-200 shadow-lg p-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-black text-slate-800">Sana Classroom</h1>
+                <h1 class="text-2xl font-black text-slate-800">math2go Classroom</h1>
                 <p class="text-sm text-slate-600 mt-1">{{ __('صفحة منظمة لإدارة كل اجتماعاتك وصلاحياتها وإعداداتها.') }}</p>
             </div>
             <a href="{{ route($rp.'classroom.create') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-bold shadow-lg shadow-red-500/30">

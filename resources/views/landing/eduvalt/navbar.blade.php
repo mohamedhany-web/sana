@@ -1,6 +1,6 @@
 @php
     $brand = config('app.name');
-    $tr = fn (string $key) => str_replace(':brand', $brand, __('sana_home.'.$key));
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
     $logoUrl = \App\Services\AdminPanelBranding::logoPublicUrl();
 @endphp
 <header id="edu-nav" class="edu-nav fixed top-0 inset-x-0 z-[1000] transition-shadow duration-300">

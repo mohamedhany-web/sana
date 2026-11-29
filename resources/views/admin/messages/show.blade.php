@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', __('تفاصيل الرسالة - Sana'))
+@section('title', __('تفاصيل الرسالة - math2go'))
 @section('header', __('تفاصيل الرسالة'))
 
 @section('content')
@@ -14,7 +14,7 @@
                     {{ __('تفاصيل الرسالة') }}
                 </h1>
                 <p class="text-gray-600">
-                    {{ __('عرض تفاصيل الرسالة المرسلة عبر منصة Sana (بريد إلكتروني / قنوات أخرى)') }}
+                    {{ __('عرض تفاصيل الرسالة المرسلة عبر منصة math2go (بريد إلكتروني / قنوات أخرى)') }}
                 </p>
             </div>
             <a href="{{ route('admin.messages.index') }}" 
@@ -57,7 +57,7 @@
                             <div class="flex-1">
                                 <div class="flex items-center justify-between mb-2">
                                     <div class="text-sm font-bold text-primary-700">
-                                        {{ __('منصة Sana') }}
+                                        {{ __('منصة math2go') }}
                                     </div>
                                     @if($message->status === 'sent')
                                         <div class="text-green-600 text-lg">

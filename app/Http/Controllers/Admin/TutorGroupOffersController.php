@@ -102,8 +102,8 @@ class TutorGroupOffersController extends Controller
 
         return [
             'instructor_id' => (int) $data['instructor_id'],
-            'package_id' => $data['package_id'] ?: null,
-            'academic_subject_id' => $data['academic_subject_id'] ?: null,
+            'package_id' => ! empty($data['package_id']) ? (int) $data['package_id'] : null,
+            'academic_subject_id' => ! empty($data['academic_subject_id']) ? (int) $data['academic_subject_id'] : null,
             'title' => $data['title'],
             'description' => $data['description'] ?? null,
             'max_group_size' => (int) $data['max_group_size'],

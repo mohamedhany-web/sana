@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="view-transition" content="same-origin">
     <title>@yield('title', __('auth.dashboard')) - {{ $platformName ?? config('brand.name', config('app.name')) }}</title>
     
     @include('partials.favicon-links')
@@ -218,7 +219,7 @@
         .sidebar-link {
             display: flex; align-items: center; gap: 0.75rem;
             padding: 0.55rem 0.875rem; border-radius: 10px;
-            transition: background-color 0.1s ease, color 0.1s ease;
+            transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
             position: relative; font-size: 0.8125rem; font-weight: 500;
             white-space: nowrap; overflow: hidden;
         }
@@ -242,7 +243,7 @@
         .sidebar-sub-link {
             display: flex; align-items: center; gap: 0.5rem;
             padding: 0.4rem 0.75rem; border-radius: 8px;
-            transition: background-color 0.1s ease, color 0.1s ease;
+            transition: background-color 0.18s ease, color 0.18s ease;
             font-size: 0.75rem; font-weight: 400;
             white-space: nowrap; overflow: hidden;
         }
@@ -364,10 +365,21 @@
 
         /* ========== ANIMATIONS ========== */
         @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(16px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in { animation: none; }
+        @keyframes adminPageEnter {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes adminTitleEnter {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* دخول خفيف للعناصر المهمة فقط — بدون stagger ثقيل على الداشبورد */
+        .animate-fade-in {
+            animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
         .animate-fade-in-1,
         .animate-fade-in-2,
         .animate-fade-in-3,
@@ -376,6 +388,51 @@
         .admin-dashboard .stat-card,
         .admin-dashboard .section-card,
         .admin-dashboard .dash-quick-panel { animation: none !important; }
+
+        .admin-page-shell {
+            animation: adminPageEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+            transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease;
+            will-change: opacity, transform;
+        }
+        .admin-page-alerts {
+            animation: adminPageEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .top-navbar .admin-page-title-wrap {
+            animation: adminTitleEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* ثبات الشريطين أثناء View Transition بين صفحات الأدمن */
+        .sidebar-desktop { view-transition-name: admin-sidebar; }
+        .top-navbar { view-transition-name: admin-topbar; }
+        .admin-page-shell { view-transition-name: admin-content; }
+
+        ::view-transition-old(admin-content) {
+            animation: 160ms ease-out both fadeSlideOut;
+        }
+        ::view-transition-new(admin-content) {
+            animation: 280ms cubic-bezier(0.16, 1, 0.3, 1) both adminPageEnter;
+        }
+        @keyframes fadeSlideOut {
+            to { opacity: 0; transform: translateY(-6px); }
+        }
+        ::view-transition-group(admin-sidebar),
+        ::view-transition-group(admin-topbar) {
+            animation-duration: 0.01ms;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in,
+            .admin-page-shell,
+            .admin-page-alerts,
+            .top-navbar .admin-page-title-wrap {
+                animation: none !important;
+                transition: none !important;
+            }
+            ::view-transition-old(admin-content),
+            ::view-transition-new(admin-content) {
+                animation: none !important;
+            }
+        }
 
         /* ========== BUTTONS ========== */
         .btn-primary { background: #1E3A8A; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 600; transition: all 0.2s; }
@@ -474,7 +531,7 @@
             z-index: 9999;
             pointer-events: none;
             opacity: 0;
-            transition: opacity 0.18s ease;
+            transition: opacity 0.16s ease;
         }
         .admin-nav-loader.is-visible {
             opacity: 1;
@@ -482,14 +539,15 @@
         .admin-nav-loader__track {
             position: relative;
             height: 100%;
-            background: rgba(30, 58, 138, 0.12);
+            background: rgba(30, 58, 138, 0.1);
             overflow: hidden;
         }
         .admin-nav-loader__bar {
             display: block;
             height: 100%;
             width: 100%;
-            background: linear-gradient(90deg, var(--admin-primary, #1e3a8a), #6366f1 55%, #818cf8);
+            background: linear-gradient(90deg, var(--admin-primary, #1e3a8a), #6366f1 50%, #22d3ee);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.45);
             transform: scaleX(0);
             transform-origin: left center;
             will-change: transform;
@@ -497,12 +555,30 @@
         html[dir="rtl"] .admin-nav-loader__bar {
             transform-origin: right center;
         }
+        html.admin-nav-pending .admin-page-shell {
+            opacity: 0.42;
+            transform: translateY(8px) scale(0.992);
+            filter: saturate(0.9);
+            pointer-events: none;
+        }
+        html.admin-nav-pending .admin-page-alerts {
+            opacity: 0.35;
+            pointer-events: none;
+        }
         html.admin-nav-pending .admin-main-scroll {
-            opacity: 0.88;
             pointer-events: none;
         }
         html.admin-nav-pending .top-navbar {
             pointer-events: none;
+        }
+        html.admin-nav-pending .top-navbar .admin-page-title-wrap {
+            opacity: 0.55;
+        }
+        /* تمييز رابط السايدبار أثناء الانتقال */
+        html.admin-nav-pending .sidebar-link.is-nav-target,
+        html.admin-nav-pending .sidebar-sub-link.is-nav-target {
+            background: rgba(255, 255, 255, 0.1) !important;
+            color: #fff !important;
         }
     </style>
 </head>
@@ -584,7 +660,7 @@
             @endif
 
             <!-- Page title -->
-            <div class="flex-1 min-w-0">
+            <div class="admin-page-title-wrap flex-1 min-w-0">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 hidden sm:block">{{ $platformName ?? config('brand.name', config('app.name')) }} · {{ __('admin.admin_panel') }}</p>
                 <h1 class="text-base sm:text-lg font-heading font-bold text-slate-800 truncate leading-tight">
                     @hasSection('header')
@@ -755,7 +831,7 @@
 
         <!-- Page Content -->
         <main id="admin-main-scroll" class="admin-main-scroll flex-1 overflow-y-auto overflow-x-hidden min-h-0">
-            <div class="px-5 lg:px-8 pt-5 space-y-3">
+            <div class="admin-page-alerts px-5 lg:px-8 pt-5 space-y-3">
                 @if(session('success'))
                     <div class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-800 animate-fade-in" role="alert">
                         <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-emerald-600 text-xs"></i></div>
@@ -779,7 +855,7 @@
                 @endif
             </div>
 
-            <div class="px-5 lg:px-8 py-6">
+            <div class="admin-page-shell px-5 lg:px-8 py-6">
                 @yield('content')
             </div>
         </main>

@@ -22,14 +22,14 @@ final class PublicLegalInfo
     public static function payload(): array
     {
         $domain = PublicContactInfo::domain();
-        $privacyEmail = trim((string) config('legal.privacy_email', 'privacy@'.$domain));
+        $privacyEmail = trim((string) config('legal.privacy_email', PublicContactInfo::officialEmail()));
         if ($privacyEmail === '' || ! str_contains($privacyEmail, '@')) {
-            $privacyEmail = 'privacy@'.$domain;
+            $privacyEmail = PublicContactInfo::officialEmail();
         }
 
         return [
-            'entity_name' => trim((string) config('legal.entity_name', config('app.name', 'Sana'))),
-            'entity_name_en' => trim((string) config('legal.entity_name_en', 'Sana Educational')),
+            'entity_name' => trim((string) config('legal.entity_name', config('app.name', 'math2go'))),
+            'entity_name_en' => trim((string) config('legal.entity_name_en', 'math2go Educational')),
             'privacy_email' => $privacyEmail,
             'jurisdiction' => trim((string) config('legal.jurisdiction', 'المملكة العربية السعودية')),
             'law_framework' => trim((string) config('legal.law_framework', '')),

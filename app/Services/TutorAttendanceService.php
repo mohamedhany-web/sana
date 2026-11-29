@@ -13,7 +13,8 @@ use Illuminate\Support\Str;
 
 class TutorAttendanceService
 {
-    public const PRESENCE_GRACE_SECONDS = 70;
+    // 300 ثانية: التبويب الخلفي/قفل الشاشة بيبطّئ التايمرات بشدة؛ 180 كانت بتعمل left_at وهمي والطالب «يخرج ويدخل» في الحضور
+    public const PRESENCE_GRACE_SECONDS = 300;
 
     /** مهلة قصيرة بعد آخر نبضة حتى لا يُحسب وقت بعد ما الشخص يقفل الصفحة. */
     public const BILLING_TAIL_SECONDS = 15;
@@ -311,6 +312,17 @@ class TutorAttendanceService
             'active_participants' => count($people),
             'participants' => $people,
         ];
+    }
+
+    /**
+     * هل المشارك اتعلّم "خرج" بسبب تأخر النبضة (مش بخروج مقصود)؟
+     * الانتهاء بالتأخر بيسجّل left_at = last_seen_at وده أقدم من مهلة الحضور دايماً،
+     * أما الخروج المقصود فبيسجّل left_at = الآن.
+     */
+    public static function wasExpiredAsStale(ClassroomMeetingParticipant $participant): bool
+    {
+        return $participant->left_at !== null
+            && $participant->left_at->lt(now()->subSeconds(self::PRESENCE_GRACE_SECONDS));
     }
 
     public function expireStaleParticipants(ClassroomMeeting $meeting): void

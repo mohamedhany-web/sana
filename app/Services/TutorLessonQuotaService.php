@@ -96,18 +96,49 @@ class TutorLessonQuotaService
         return self::syncProfileForUser($user->fresh());
     }
 
-    public static function approvePurchase(TutorHourPurchase $purchase, User $admin, ?string $adminNotes = null): TutorHourPurchase
+    public static function approvePurchase(TutorHourPurchase $purchase, User $admin, ?string $adminNotes = null, ?int $walletId = null): TutorHourPurchase
     {
         if (! $purchase->isPending()) {
             return $purchase;
         }
 
-        return DB::transaction(function () use ($purchase, $admin, $adminNotes) {
+        return DB::transaction(function () use ($purchase, $admin, $adminNotes, $walletId) {
+            if ($walletId) {
+                $purchase->wallet_id = $walletId;
+            }
+
+            $paymentMethod = (string) ($purchase->payment_method ?: 'bank_transfer');
+            $requiresWallet = in_array($paymentMethod, ['bank_transfer', 'wallet'], true);
+
+            ManualInboundPaymentRecorder::record([
+                'user_id' => (int) $purchase->user_id,
+                'amount' => (float) $purchase->price,
+                'original_amount' => (float) $purchase->price,
+                'discount_amount' => 0,
+                'invoice_type' => 'subscription',
+                'invoice_description' => 'فاتورة شراء ساعات: '.$purchase->plan_name,
+                'item_description' => 'شراء '.$purchase->hours.' ساعة — '.$purchase->plan_name,
+                'payment_method' => $paymentMethod,
+                'wallet_id' => $purchase->wallet_id,
+                'require_wallet' => $requiresWallet && (float) $purchase->price > 0,
+                'transaction_category' => 'subscription',
+                'transaction_description' => 'شراء ساعات حصص — طلب #'.$purchase->id,
+                'notes' => 'موافقة يدوية على شراء ساعات #'.$purchase->id.($purchase->payment_proof ? ' — مع إيصال تحويل' : ''),
+                'metadata' => [
+                    'tutor_hour_purchase_id' => $purchase->id,
+                    'plan_key' => $purchase->plan_key,
+                    'hours' => $purchase->hours,
+                    'payment_proof' => $purchase->payment_proof,
+                ],
+                'processed_by' => $admin->id,
+            ]);
+
             $purchase->update([
                 'status' => TutorHourPurchase::STATUS_APPROVED,
                 'approved_at' => now(),
                 'approved_by' => $admin->id,
                 'admin_notes' => $adminNotes,
+                'wallet_id' => $purchase->wallet_id,
             ]);
 
             self::addBonusHours($purchase->user, (int) $purchase->hours);

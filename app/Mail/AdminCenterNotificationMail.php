@@ -23,11 +23,11 @@ class AdminCenterNotificationMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $fromAddress = (string) config('mail.from.address', 'info@sanaedu.com');
-        $fromName = (string) config('mail.from.name', config('app.name', 'Sana'));
+        $fromAddress = (string) config('mail.from.address', 'info@math2goedu.com');
+        $fromName = (string) config('mail.from.name', config('app.name', 'math2go'));
 
         return new Envelope(
-            subject: $this->subjectLine.' — '.config('app.name', 'Sana'),
+            subject: $this->subjectLine.' — '.config('app.name', 'math2go'),
             from: new Address($fromAddress, $fromName),
             replyTo: [new Address($fromAddress, $fromName)],
         );

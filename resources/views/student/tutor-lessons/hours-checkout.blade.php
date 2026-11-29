@@ -8,11 +8,6 @@
 @section('content')
 @php
     $currency = __('public.currency');
-    $walletTypeLabels = [
-        'vodafone_cash' => 'فودافون كاش',
-        'instapay' => 'إنستاباي',
-        'bank_transfer' => 'تحويل بنكي',
-    ];
 @endphp
 
 <div class="sd-page space-y-6 pb-8 w-full">
@@ -23,7 +18,8 @@
                 {{ $plan['label'] ?? __('باقة الساعات') }}
             </h1>
             <p class="text-slate-600 text-sm mt-2 max-w-2xl">
-                {{ __('حوّل المبلغ ثم ارفع صورة الإيصال. بعد موافقة الأدمن تُضاف') }} <strong>{{ $hours }}</strong> {{ __('ساعة إلى رصيدك.') }}
+                {{ __('اختر حساب التحويل، حوّل المبلغ، وارفع صورة الإيصال. بعد موافقة الأدمن تُنشأ الفاتورة وتُضاف') }}
+                <strong>{{ $hours }}</strong> {{ __('ساعة إلى رصيدك فوراً.') }}
             </p>
             <div class="flex flex-wrap gap-2 mt-4">
                 <a href="{{ route('student.tutor-lessons.hours') }}" class="sd-btn-outline">
@@ -55,13 +51,19 @@
                     <div class="sd-panel-body space-y-3">
                         @foreach($wallets as $wallet)
                             <div class="rounded-xl border border-slate-200 p-3 text-sm">
-                                <p class="font-bold text-slate-800 m-0">{{ $wallet->name ?: ($walletTypeLabels[$wallet->type] ?? $wallet->type) }}</p>
-                                <p class="text-xs text-slate-500 m-0 mt-1">{{ $walletTypeLabels[$wallet->type] ?? $wallet->type }}</p>
+                                <p class="text-xs font-bold text-sky-700 m-0">{{ \App\Models\Wallet::typeLabel($wallet->type) }}</p>
+                                <p class="font-bold text-slate-800 m-0 mt-1">{{ $wallet->name ?: \App\Models\Wallet::typeLabel($wallet->type) }}</p>
                                 @if($wallet->account_number)
                                     <p class="font-mono text-sm font-bold text-slate-900 mt-2 m-0 dir-ltr text-left">{{ $wallet->account_number }}</p>
                                 @endif
-                                @if($wallet->instructions)
-                                    <p class="text-xs text-slate-600 mt-2 m-0">{{ $wallet->instructions }}</p>
+                                @if($wallet->bank_name)
+                                    <p class="text-xs text-slate-600 mt-1 m-0">{{ $wallet->bank_name }}</p>
+                                @endif
+                                @if($wallet->account_holder)
+                                    <p class="text-xs text-slate-500 mt-1 m-0">{{ __('باسم:') }} {{ $wallet->account_holder }}</p>
+                                @endif
+                                @if($wallet->notes)
+                                    <p class="text-xs text-slate-600 mt-2 m-0">{{ $wallet->notes }}</p>
                                 @endif
                             </div>
                         @endforeach
@@ -88,20 +90,18 @@
 
                     <div>
                         <label class="mb-2">{{ __('طريقة الدفع *') }}</label>
-                        <select name="payment_method" id="payment_method" required class="w-full">
-                            <option value="bank_transfer" @selected(old('payment_method') === 'bank_transfer')>{{ __('تحويل بنكي') }}</option>
-                            <option value="wallet" @selected(old('payment_method', $wallets->isNotEmpty() ? 'wallet' : 'bank_transfer') === 'wallet')>{{ __('محفظة / إنستاباي') }}</option>
+                        <select name="payment_method" required class="w-full">
+                            <option value="bank_transfer" @selected(old('payment_method', 'bank_transfer') === 'bank_transfer')>{{ __('تحويل بنكي / محفظة') }}</option>
                         </select>
                     </div>
 
-                    <div id="wallet_id_wrap" class="{{ old('payment_method', $wallets->isNotEmpty() ? 'wallet' : 'bank_transfer') === 'wallet' ? '' : 'hidden' }}">
-                        <label class="mb-2">{{ __('المحفظة التي حوّلت إليها *') }}</label>
-                        <select name="wallet_id" id="wallet_id" class="w-full">
+                    <div>
+                        <label class="mb-2">{{ __('الحساب الذي حوّلت إليه *') }}</label>
+                        <select name="wallet_id" required class="w-full" @disabled($wallets->isEmpty())>
                             <option value="">{{ __('— اختر —') }}</option>
                             @foreach($wallets as $wallet)
                                 <option value="{{ $wallet->id }}" @selected((string) old('wallet_id') === (string) $wallet->id)>
-                                    {{ $wallet->name ?: ($walletTypeLabels[$wallet->type] ?? $wallet->type) }}
-                                    @if($wallet->account_number) — {{ $wallet->account_number }} @endif
+                                    {{ $wallet->displayLabel() }}
                                 </option>
                             @endforeach
                         </select>
@@ -118,7 +118,7 @@
                         <textarea name="notes" rows="3" maxlength="1000" class="w-full">{{ old('notes') }}</textarea>
                     </div>
 
-                    <button type="submit" class="sd-btn-primary w-full justify-center">
+                    <button type="submit" class="sd-btn-primary w-full justify-center" @disabled($wallets->isEmpty())>
                         <i class="fas fa-paper-plane"></i>
                         {{ __('إرسال الطلب للمراجعة') }}
                     </button>
@@ -127,24 +127,4 @@
         </div>
     </div>
 </div>
-
-@push('scripts')
-<script>
-(function () {
-    var method = document.getElementById('payment_method');
-    var wrap = document.getElementById('wallet_id_wrap');
-    var walletSelect = document.getElementById('wallet_id');
-    function sync() {
-        if (!method || !wrap) return;
-        var isWallet = method.value === 'wallet';
-        wrap.classList.toggle('hidden', !isWallet);
-        if (walletSelect) walletSelect.required = isWallet;
-    }
-    if (method) {
-        method.addEventListener('change', sync);
-        sync();
-    }
-})();
-</script>
-@endpush
 @endsection

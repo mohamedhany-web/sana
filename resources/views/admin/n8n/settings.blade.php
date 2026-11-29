@@ -12,7 +12,7 @@
                 </div>
                 <div>
                     <h1 class="text-2xl font-bold text-slate-800">
-                        إعداد تكامل n8n مع Sana
+                        إعداد تكامل n8n مع math2go
                     </h1>
                     <p class="text-sm text-slate-500 mt-1">
                         القيم التي تحفظها في النموذج أدناه تُخزَّن في قاعدة البيانات وتُستخدم أولاً عند الاتصال بـ n8n؛ إن تركتها فارغة تُستخدم قيم <code>.env</code> (<code>N8N_WEBHOOK_TOKEN</code> و<code>N8N_LIVE_SESSION_REPORT_WEBHOOK</code>) كاحتياطي.
@@ -102,7 +102,7 @@
                 </div>
                 <div>
                     <h2 class="text-sm font-semibold text-slate-800">
-                        2) Webhook من Sana إلى n8n (إنشاء التقرير)
+                        2) Webhook من math2go إلى n8n (إنشاء التقرير)
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">
                         هذا هو الـ URL الذي يستدعيه Laravel داخل `generateAiReport` لتشغيل الـ Workflow في n8n.
@@ -174,7 +174,7 @@ Body (JSON):
                 </div>
                 <div>
                     <h2 class="text-sm font-semibold text-slate-800">
-                        2) Webhook من n8n إلى Sana (تحديث التقرير)
+                        2) Webhook من n8n إلى math2go (تحديث التقرير)
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">
                         هذا هو الـ Endpoint الذي تستدعيه n8n بعد انتهاء التحليل والذكاء الاصطناعي لتحديث التقرير في المنصة.
@@ -190,7 +190,7 @@ Body (JSON):
                     <p class="mt-1 text-[11px] text-slate-500">
                         استبدل <code>{report_id}</code> بـ <code>report_id</code> القادم من المنصة (القيمة التي أرسلناها لـ n8n في الخطوة الأولى).
                     </p>
-                    <p class="mt-3 text-xs font-semibold text-slate-600">تقارير اجتماعات Sana Classroom (نفس الـ Webhook، callback مختلف):</p>
+                    <p class="mt-3 text-xs font-semibold text-slate-600">تقارير اجتماعات math2go Classroom (نفس الـ Webhook، callback مختلف):</p>
                     <div class="mt-1 rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 font-mono text-xs break-all">
                         PATCH {{ $classroomPlatformCallback }}
                     </div>

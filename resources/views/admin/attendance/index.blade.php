@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', __('الحضور والغياب - ') . config('app.name', 'Sana'))
+@section('title', __('الحضور والغياب - ') . config('app.name', 'math2go'))
 @section('header', __('الحضور والغياب'))
 
 @section('content')

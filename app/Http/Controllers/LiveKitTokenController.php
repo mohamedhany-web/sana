@@ -100,11 +100,20 @@ class LiveKitTokenController extends Controller
 
         $participant = ClassroomMeetingParticipant::where('classroom_meeting_id', $meeting->id)
             ->where('token', $participantToken)
-            ->whereNull('left_at')
             ->first();
 
         if (! $participant) {
             return response()->json(['ok' => false, 'message' => __('مشارك غير مصرح.')], 403);
+        }
+
+        // إعادة الاتصال بعد انقطاع: المشارك ممكن يكون اتعلّم "خرج" بسبب تأخر النبضة — نرجّعه (الاجتماع لسه شغال).
+        // الخروج المقصود (/leave) ما بيترجّعش.
+        if ($participant->left_at) {
+            if (! \App\Services\TutorAttendanceService::wasExpiredAsStale($participant)) {
+                return response()->json(['ok' => false, 'message' => __('مشارك غير مصرح.')], 403);
+            }
+            $participant->update(['left_at' => null, 'last_seen_at' => now()]);
+            app(\App\Services\TutorAttendanceService::class)->handleParticipantJoined($meeting, $participant->fresh());
         }
 
         $authUser = $request->user();

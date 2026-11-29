@@ -1,5 +1,5 @@
 @include('emails.partials.layout-start', [
-    'preheader' => 'تم استلام ملف تقديمك وهو قيد مراجعة أكاديمية '.config('app.name', 'Sana'),
+    'preheader' => 'تم استلام ملف تقديمك وهو قيد مراجعة أكاديمية '.config('app.name', 'math2go'),
     'title' => 'تم استلام بياناتك',
 ])
 
@@ -13,7 +13,7 @@
         مرحباً {{ $user->name }}،
         <br>
         شكراً لإكمال ملف التقديم. استلمنا بياناتك في
-        <strong style="color:#0f172a;">{{ config('app.name', 'Sana') }}</strong>
+        <strong style="color:#0f172a;">{{ config('app.name', 'math2go') }}</strong>
         وسيقوم فريق الإدارة بمراجعتها قريباً.
     </td>
 </tr>

@@ -2,12 +2,12 @@
 
 /**
  * بيانات التواصل العامة — مصدر واحد للفوتر وصفحة «تواصل معنا».
- * يُفضّل البريد على نطاق الموقع (مثل info@sanaedu.com) ورقم سعودي بصيغة +966.
+ * يُفضّل البريد على نطاق الموقع (مثل info@math2goedu.com) ورقم سعودي بصيغة +966.
  */
 return [
-    'domain' => env('CONTACT_DOMAIN', 'sanaedu.com'),
+    'domain' => env('CONTACT_DOMAIN', 'math2goedu.com'),
 
-    'email' => env('CONTACT_EMAIL', 'info@sanaedu.com'),
+    'email' => env('CONTACT_EMAIL', 'info@math2goedu.com'),
 
     /** رقم سعودي بصيغة دولية — اتركه فارغاً حتى يُضبط من .env أو لوحة الإدارة */
     'phone' => env('CONTACT_PHONE'),

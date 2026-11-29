@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', __('تفاصيل الطلب') . ' #' . $order->id . ' - ' . config('app.name', 'Sana'))
+@section('title', __('تفاصيل الطلب') . ' #' . $order->id . ' - ' . config('app.name', 'math2go'))
 @section('header', __('تفاصيل الطلب') . ' #' . $order->id)
 
 @section('content')

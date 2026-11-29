@@ -114,6 +114,16 @@ class LiveKitModerationAndThrottleTest extends TestCase
         $this->actingAs($this->host)
             ->postJson(route('livekit.classroom.moderate', $this->meeting), ['action' => 'remove'])
             ->assertStatus(422);
+
+        // unmute_all_audio لا يحتاج identity
+        $this->actingAs($this->host)
+            ->postJson(route('livekit.classroom.moderate', $this->meeting), ['action' => 'unmute_all_audio'])
+            ->assertStatus(502); // السيرفر التجريبي لـ LiveKit مش متصل — بس الـ validation عدّى
+
+        // unmute_audio يحتاج identity
+        $this->actingAs($this->host)
+            ->postJson(route('livekit.classroom.moderate', $this->meeting), ['action' => 'unmute_audio'])
+            ->assertStatus(422);
     }
 
     public function test_host_cannot_target_self_or_hidden_observer(): void
@@ -157,7 +167,7 @@ class LiveKitModerationAndThrottleTest extends TestCase
     public function test_heartbeat_is_rate_limited_per_participant_token(): void
     {
         $url = route('classroom.join.heartbeat', 'NOPE0000');
-        for ($i = 0; $i < 20; $i++) {
+        for ($i = 0; $i < 40; $i++) {
             $this->postJson($url, ['token' => 'tok-a'])->assertStatus(404);
         }
         $this->postJson($url, ['token' => 'tok-a'])->assertStatus(429);

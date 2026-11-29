@@ -1,41 +1,41 @@
-{{-- SANUA Student Shell — grid: main (fluid) | rail (right) --}}
+{{-- MATH2GO Student Shell — grid: main (fluid) | rail (right) --}}
 @once
 <style>
     .app-shell-student {
-        --sanua-rail-w: 96px;
-        --sanua-gap: 16px;
-        --sanua-content-pad: 32px;
-        --sanua-radius: 24px;
-        --sanua-canvas: #F8F7FC;
-        --sanua-gradient: linear-gradient(180deg, #5B21B6 0%, #7C3AED 55%, #8B5CF6 100%);
+        --m2g-app-rail-w: 96px;
+        --m2g-app-gap: 16px;
+        --m2g-app-content-pad: 32px;
+        --m2g-app-radius: 24px;
+        --m2g-app-canvas: #F8F7FC;
+        --m2g-app-gradient: linear-gradient(180deg, #5B21B6 0%, #7C3AED 55%, #8B5CF6 100%);
         display: grid;
-        grid-template-columns: minmax(0, 1fr) calc(var(--sanua-rail-w) + var(--sanua-gap));
+        grid-template-columns: minmax(0, 1fr) calc(var(--m2g-app-rail-w) + var(--m2g-app-gap));
         grid-template-rows: minmax(0, 1fr);
         direction: ltr;
-        gap: var(--sanua-gap);
-        padding: var(--sanua-gap);
+        gap: var(--m2g-app-gap);
+        padding: var(--m2g-app-gap);
         width: 100%;
         min-height: 100dvh;
         box-sizing: border-box;
         overflow-x: hidden;
-        background: var(--sanua-canvas);
+        background: var(--m2g-app-canvas);
     }
 
-    body:has(.app-shell-student) { background: var(--sanua-canvas); overflow-x: hidden; }
+    body:has(.app-shell-student) { background: var(--m2g-app-canvas); overflow-x: hidden; }
 
     /* Main column — لوحة بيضاء عائمة */
-    .app-shell-student .sanua-main-wrap {
+    .app-shell-student .m2g-app-main-wrap {
         grid-column: 1;
         grid-row: 1;
         direction: rtl;
         width: 100%;
         max-width: none;
         min-width: 0;
-        min-height: calc(100dvh - var(--sanua-gap) * 2);
+        min-height: calc(100dvh - var(--m2g-app-gap) * 2);
         display: flex;
         flex-direction: column;
         background: #fff;
-        border-radius: var(--sanua-radius);
+        border-radius: var(--m2g-app-radius);
         box-shadow: 0 4px 24px -8px rgba(91, 33, 182, 0.12);
         overflow: hidden;
         position: relative;
@@ -43,22 +43,22 @@
     }
 
     /* سايدبار عائم — fixed يمين مع حواف دائرية وظل */
-    .app-shell-student > aside.app-sidebar.sanua-rail {
+    .app-shell-student > aside.app-sidebar.m2g-app-rail {
         grid-column: 2;
         grid-row: 1;
         direction: rtl;
         position: fixed !important;
-        top: var(--sanua-gap) !important;
-        right: var(--sanua-gap) !important;
+        top: var(--m2g-app-gap) !important;
+        right: var(--m2g-app-gap) !important;
         left: auto !important;
         bottom: auto !important;
-        width: var(--sanua-rail-w) !important;
-        min-width: var(--sanua-rail-w) !important;
-        max-width: var(--sanua-rail-w) !important;
-        height: calc(100dvh - var(--sanua-gap) * 2) !important;
-        background: var(--sanua-gradient) !important;
+        width: var(--m2g-app-rail-w) !important;
+        min-width: var(--m2g-app-rail-w) !important;
+        max-width: var(--m2g-app-rail-w) !important;
+        height: calc(100dvh - var(--m2g-app-gap) * 2) !important;
+        background: var(--m2g-app-gradient) !important;
         border: none !important;
-        border-radius: var(--sanua-radius) !important;
+        border-radius: var(--m2g-app-radius) !important;
         box-shadow: 0 12px 40px -12px rgba(91, 33, 182, 0.4);
         overflow: hidden !important;
         z-index: 100;
@@ -67,7 +67,7 @@
         min-height: 0;
     }
 
-    .app-shell-student .sanua-rail-nav {
+    .app-shell-student .m2g-app-rail-nav {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -82,14 +82,14 @@
         scrollbar-width: thin;
         scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
     }
-    .app-shell-student .sanua-rail-nav::-webkit-scrollbar { width: 4px; }
-    .app-shell-student .sanua-rail-nav::-webkit-scrollbar-thumb {
+    .app-shell-student .m2g-app-rail-nav::-webkit-scrollbar { width: 4px; }
+    .app-shell-student .m2g-app-rail-nav::-webkit-scrollbar-thumb {
         background: rgba(255, 255, 255, 0.35);
         border-radius: 999px;
     }
-    .app-shell-student .sanua-rail-nav::-webkit-scrollbar-track { background: transparent; }
+    .app-shell-student .m2g-app-rail-nav::-webkit-scrollbar-track { background: transparent; }
 
-    .app-shell-student .sanua-rail-link {
+    .app-shell-student .m2g-app-rail-link {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -105,23 +105,23 @@
         border: 1px solid transparent;
         transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.22s, box-shadow 0.22s, border-color 0.22s;
     }
-    .app-shell-student .sanua-rail-link:hover {
+    .app-shell-student .m2g-app-rail-link:hover {
         transform: scale(1.05);
         background: rgba(255, 255, 255, 0.12);
         box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
     }
-    .app-shell-student .sanua-rail-link.is-active {
+    .app-shell-student .m2g-app-rail-link.is-active {
         background: rgba(255, 255, 255, 0.92);
         color: #5B21B6;
         box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.25), 0 0 24px rgba(251, 191, 36, 0.3);
         transform: scale(1.05);
     }
-    .app-shell-student .sanua-rail-link.is-active .sanua-rail-icon {
+    .app-shell-student .m2g-app-rail-link.is-active .m2g-app-rail-icon {
         background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
         color: #6D28D9;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
-    .app-shell-student .sanua-rail-icon {
+    .app-shell-student .m2g-app-rail-icon {
         width: 32px;
         height: 32px;
         border-radius: 12px;
@@ -132,15 +132,15 @@
         background: rgba(255, 255, 255, 0.14);
         transition: background 0.2s, transform 0.2s;
     }
-    .app-shell-student .sanua-rail-link:hover .sanua-rail-icon { transform: scale(1.08); }
-    .app-shell-student .sanua-rail-label {
+    .app-shell-student .m2g-app-rail-link:hover .m2g-app-rail-icon { transform: scale(1.08); }
+    .app-shell-student .m2g-app-rail-label {
         font-size: 0.55rem;
         font-weight: 800;
         line-height: 1.15;
         text-align: center;
     }
 
-    .app-shell-student .sanua-rail-icon i {
+    .app-shell-student .m2g-app-rail-icon i {
         color: inherit;
         font-size: inherit;
         line-height: 1;
@@ -154,7 +154,7 @@
         align-items: center;
         gap: 16px;
         height: 64px;
-        padding: 0 var(--sanua-content-pad);
+        padding: 0 var(--m2g-app-content-pad);
         border-bottom: 1px solid #F0EEF8;
         background: #fff;
         flex-shrink: 0;
@@ -274,7 +274,7 @@
     }
 
     /* Scrollable page content — below navbar */
-    .app-shell-student .sanua-main {
+    .app-shell-student .m2g-app-main {
         flex: 1;
         overflow-y: auto;
         overflow-x: hidden;
@@ -282,51 +282,51 @@
         width: 100%;
         min-height: 0;
     }
-    .app-shell-student .sanua-main-inner {
+    .app-shell-student .m2g-app-main-inner {
         width: 100%;
         max-width: none;
         margin: 0;
-        padding: var(--sanua-content-pad);
+        padding: var(--m2g-app-content-pad);
         box-sizing: border-box;
     }
 
     /* Laptop 1024–1400 */
     @media (max-width: 1400px) {
-        .app-shell-student { --sanua-rail-w: 90px; }
-        .app-shell-student .sanua-rail-link { width: 66px; height: 66px; }
+        .app-shell-student { --m2g-app-rail-w: 90px; }
+        .app-shell-student .m2g-app-rail-link { width: 66px; height: 66px; }
     }
 
     /* Tablet — icon rail */
     @media (max-width: 1023px) {
         .app-shell-student {
-            --sanua-rail-w: 72px;
-            --sanua-content-pad: 24px;
-            --sanua-gap: 0;
+            --m2g-app-rail-w: 72px;
+            --m2g-app-content-pad: 24px;
+            --m2g-app-gap: 0;
             gap: 0;
             padding: 0;
-            grid-template-columns: minmax(0, 1fr) var(--sanua-rail-w);
+            grid-template-columns: minmax(0, 1fr) var(--m2g-app-rail-w);
         }
 
-        .app-shell-student .sanua-main-wrap {
+        .app-shell-student .m2g-app-main-wrap {
             min-height: 100dvh;
             border-radius: 0;
         }
 
-        .app-shell-student > aside.app-sidebar.sanua-rail {
+        .app-shell-student > aside.app-sidebar.m2g-app-rail {
             top: 0 !important;
             right: 0 !important;
             height: 100dvh !important;
-            border-radius: var(--sanua-radius) 0 0 var(--sanua-radius) !important;
+            border-radius: var(--m2g-app-radius) 0 0 var(--m2g-app-radius) !important;
         }
 
-        .app-shell-student .sanua-rail-link {
+        .app-shell-student .m2g-app-rail-link {
             width: 52px;
             height: 52px;
             border-radius: 16px;
         }
-        .app-shell-student .sanua-rail-label { display: none; }
-        .app-shell-student .sanua-rail-icon { width: 26px; height: 26px; font-size: 0.75rem; }
-        .app-shell-student .sanua-rail-nav { padding: 12px 6px 12px; gap: 8px; }
+        .app-shell-student .m2g-app-rail-label { display: none; }
+        .app-shell-student .m2g-app-rail-icon { width: 26px; height: 26px; font-size: 0.75rem; }
+        .app-shell-student .m2g-app-rail-nav { padding: 12px 6px 12px; gap: 8px; }
         .app-shell-student .stu-topbar {
             grid-template-columns: 1fr auto;
             padding: 0 20px;
@@ -336,14 +336,14 @@
     /* Mobile — bottom nav */
     @media (max-width: 767px) {
         .app-shell-student {
-            --sanua-content-pad: 16px;
+            --m2g-app-content-pad: 16px;
             grid-template-columns: 1fr;
             grid-template-rows: 1fr auto;
             padding: 0;
             gap: 0;
         }
 
-        .app-shell-student .sanua-main-wrap {
+        .app-shell-student .m2g-app-main-wrap {
             grid-column: 1;
             grid-row: 1;
             min-height: 100dvh;
@@ -351,7 +351,7 @@
             border-radius: 0;
         }
 
-        .app-shell-student > aside.app-sidebar.sanua-rail {
+        .app-shell-student > aside.app-sidebar.m2g-app-rail {
             grid-column: 1;
             grid-row: 2;
             top: auto !important;
@@ -368,7 +368,7 @@
             box-shadow: 0 -4px 24px -4px rgba(91, 33, 182, 0.35);
         }
 
-        .app-shell-student .sanua-rail-nav {
+        .app-shell-student .m2g-app-rail-nav {
             flex-direction: row;
             justify-content: space-around;
             width: 100%;
@@ -377,14 +377,14 @@
             overflow-x: auto;
         }
 
-        .app-shell-student .sanua-rail-link {
+        .app-shell-student .m2g-app-rail-link {
             width: 48px;
             height: 48px;
             flex-shrink: 0;
         }
     }
 
-    .app-shell-student, .app-shell-student .sanua-main-inner {
+    .app-shell-student, .app-shell-student .m2g-app-main-inner {
         font-family: 'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
     }
 </style>

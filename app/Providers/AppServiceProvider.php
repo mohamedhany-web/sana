@@ -117,7 +117,8 @@ class AppServiceProvider extends ServiceProvider
             $token = (string) $request->input('token', '');
             $key = $token !== '' ? substr(hash('sha256', $token), 0, 32) : $request->ip();
 
-            return Limit::perMinute(20)->by('classroom-presence:'.$code.'|'.$key);
+            // 40/د: نبضات visibility + online + interval ممكن تتكدس بعد رجوع التبويب
+            return Limit::perMinute(40)->by('classroom-presence:'.$code.'|'.$key);
         });
 
         // تحميل دوال المساعدة (تُحمّل من هنا لضمان توفرها حتى قبل composer dump-autoload)
@@ -193,7 +194,7 @@ class AppServiceProvider extends ServiceProvider
 
         // نسخ الصور الثابتة وربط storage عند كل تشغيل (مرة كل 5 دقائق)
         try {
-            Cache::remember('sana:public_static_sync', 300, static function (): bool {
+            Cache::remember('m2g:public_static_sync', 300, static function (): bool {
                 PublicStorageLink::establish(true);
                 PublicStorageLink::publishBundledStaticImages();
                 AdminPanelBranding::publishWebLogo();
@@ -371,8 +372,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         View::composer([
-            'landing.sana.navbar',
-            'landing.sana.footer',
+            'landing.m2g.navbar',
+            'landing.m2g.footer',
             'welcome',
             'courses',
             'course-show',

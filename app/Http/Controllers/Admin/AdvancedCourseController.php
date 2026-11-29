@@ -536,7 +536,10 @@ class AdvancedCourseController extends Controller
         $advancedCourse->enrollments()->create([
             'user_id' => $request->user_id,
             'enrolled_at' => now(),
-            'is_active' => true,
+            'activated_at' => now(),
+            'activated_by' => auth()->id(),
+            'status' => 'active',
+            'progress' => 0,
         ]);
 
         return back()->with('success', __('تم تفعيل الطالب في الكورس بنجاح'));

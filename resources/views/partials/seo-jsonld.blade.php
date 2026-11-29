@@ -1,12 +1,12 @@
 @php
 /*
- * Sana — JSON-LD Structured Data
+ * math2go — JSON-LD Structured Data
  * Usage: @include('partials.seo-jsonld', ['jsonldType' => 'website|course|instructor|about'])
  */
 $_jldType    = $jsonldType ?? 'website';
 $_siteUrl    = url('/');
 $_logoUrl    = public_static_url('images/og-image.jpg');
-$_siteName   = config('app.name', 'Sana');
+$_siteName   = config('app.name', 'math2go');
 
 // ── Base: WebSite + EducationalOrganization ──────────────────────────────
 $_baseGraph = [
@@ -32,10 +32,8 @@ $_baseGraph = [
             'url'    => $_siteUrl,
             'logo'   => ['@type' => 'ImageObject', 'url' => $_logoUrl, 'width' => 1200, 'height' => 630],
             'sameAs' => [
-                'https://twitter.com/Sana',
-                'https://www.facebook.com/Sana',
-                'https://www.linkedin.com/company/sana',
-                'https://www.youtube.com/@Sana',
+                'https://twitter.com/math2go',
+                'https://www.facebook.com/math2go',
             ],
             'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer support', 'availableLanguage' => ['Arabic', 'English']],
         ],

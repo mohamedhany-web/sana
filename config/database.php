@@ -57,12 +57,13 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            'options' => extension_loaded('pdo_mysql') ? array_filter(array_merge([
                 // تحسينات للأداء وقابلية التوسع
                 PDO::ATTR_PERSISTENT => false, // تعطيل الاتصالات الدائمة لتقليل الضغط
                 PDO::ATTR_EMULATE_PREPARES => false, // استخدام prepared statements الحقيقية
-            ]) : [],
+            ], env('MYSQL_ATTR_SSL_CA') ? [
+                (class_exists(\Pdo\Mysql::class) ? \Pdo\Mysql::ATTR_SSL_CA : 1009) => env('MYSQL_ATTR_SSL_CA'),
+            ] : [])) : [],
             // إعدادات Connection Pooling
             'pool' => [
                 'min' => env('DB_POOL_MIN', 5), // الحد الأدنى للاتصالات
@@ -85,9 +86,9 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => extension_loaded('pdo_mysql') ? array_filter(env('MYSQL_ATTR_SSL_CA') ? [
+                (class_exists(\Pdo\Mysql::class) ? \Pdo\Mysql::ATTR_SSL_CA : 1009) => env('MYSQL_ATTR_SSL_CA'),
+            ] : []) : [],
         ],
 
         'pgsql' => [

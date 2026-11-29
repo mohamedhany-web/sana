@@ -13,7 +13,7 @@
         مرحباً {{ $user->name ?? '' }}،
         <br>
         تلقينا طلباً لإعادة تعيين كلمة المرور لحسابك في
-        <strong style="color:#0f172a;">{{ config('app.name', 'Sana') }}</strong>.
+        <strong style="color:#0f172a;">{{ config('app.name', 'math2go') }}</strong>.
         اضغط الزر أدناه لاختيار كلمة مرور جديدة.
     </td>
 </tr>

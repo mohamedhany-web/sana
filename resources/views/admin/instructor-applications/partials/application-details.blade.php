@@ -230,7 +230,7 @@
             <h4 class="text-xs font-black uppercase tracking-widest text-violet-700 mb-3">{{ __('١٠. أسئلة تقييم مبدئية') }}</h4>
             <div class="space-y-4">
                 @foreach([
-                    'why_sana' => __('لماذا ترغب في العمل مع أكاديمية سنا؟'),
+                    'why_sana' => __('لماذا ترغب في العمل مع منصة math2go؟'),
                     'weak_student_approach' => __('كيف تتعامل مع طالب ضعيف في الأساسيات؟'),
                     'online_interactivity' => __('كيف تجعل الحصة الأونلاين تفاعلية؟'),
                     'teaching_tools' => __('ما الأدوات التي تستخدمها في الشرح؟'),

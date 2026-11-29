@@ -18,13 +18,13 @@ class TutorApplicationReceivedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $from = config('mail.from.address', 'info@sanaedu.com');
-        $name = config('mail.from.name', config('app.name', 'Sana'));
+        $from = config('mail.from.address', 'info@math2goedu.com');
+        $name = config('mail.from.name', config('app.name', 'math2go'));
 
         return new Envelope(
             from: new Address($from, $name),
             replyTo: [new Address($from, $name)],
-            subject: 'تم استلام بياناتك — '.config('app.name', 'Sana'),
+            subject: 'تم استلام بياناتك — '.config('app.name', 'math2go'),
         );
     }
 

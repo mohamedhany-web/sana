@@ -1,6 +1,6 @@
 @php
-    $brand = config('app.name', 'Sana');
-    $tr = fn (string $key) => str_replace(':brand', $brand, __('sana_home.'.$key));
+    $brand = config('app.name', 'math2go');
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
     $hasProfiles = ($allProfilesCount ?? $profiles->count()) > 0;
     $bookableCount = (int) (($filterOptions['bookable_count'] ?? 0));
     $withCourses = (int) (($filterOptions['courses_count'] ?? 0));
@@ -11,6 +11,20 @@
         request()->boolean('tutors') ? 'tutors' : null,
         request('mode') === 'pick_teacher' ? 'mode' : null,
     ]));
+    $sessionType = (string) request('session_type', '');
+    $livePathActive = match ($sessionType) {
+        'one_to_one' => 'live_1to1',
+        'small_group' => 'live_group',
+        default => (request('availability') === 'bookable' ? 'live_1to1' : 'live_1to1'),
+    };
+    $liveHeroTitle = match ($livePathActive) {
+        'live_group' => __('public.catalog_live_group_title'),
+        default => __('public.catalog_live_1to1_title'),
+    };
+    $liveHeroSub = match ($livePathActive) {
+        'live_group' => __('public.catalog_live_group_sub'),
+        default => __('public.catalog_live_1to1_sub'),
+    };
 @endphp
 <!DOCTYPE html>
 @php
@@ -23,57 +37,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
     <title>{{ __('public.instructors_page_title') }} — {{ $brand }}</title>
     <meta name="description" content="{{ __('public.instructors_subtitle') }}">
-    <meta name="theme-color" content="#5B21B6">
+    <meta name="theme-color" content="#2A1050">
     <link rel="canonical" href="{{ url('/instructors') }}">
     @include('partials.favicon-links')
     @include('partials.seo-jsonld', ['jsonldType' => 'website'])
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     @include('partials.rtl-base')
-    @include('landing.sana.theme')
-    @include('landing.sana.courses-catalog-theme')
-    @include('landing.sana.instructors-catalog-theme')
+    @include('landing.m2g.theme')
+    @include('landing.m2g.courses-catalog-theme')
+    @include('landing.m2g.instructors-catalog-theme')
     <style>[x-cloak]{display:none!important}</style>
 </head>
-<body class="sana-home sana-courses-page sana-instructors-page" x-data="{ filtersOpen: false }">
+<body class="m2g-pub-home m2g-pub-courses-page m2g-pub-instructors-page m2g-catalog--live" x-data="{ filtersOpen: false }">
 
-<div id="sana-scroll-progress"></div>
-@include('landing.sana.navbar')
+<div id="m2g-pub-scroll-progress"></div>
+@include('landing.m2g.navbar')
 
-<main class="sana-cat-page">
+<main class="m2g-pub-cat-page">
 
-<section class="sana-cat-hero" id="inst-hero">
-    <div class="sana-cat-hero__dots"></div>
-    <div class="sana-container sana-cat-hero__inner">
-        <nav class="sana-cat-hero__breadcrumb" aria-label="{{ __('public.breadcrumb_aria') }}">
+<section class="m2g-pub-cat-hero" id="inst-hero">
+    <div class="m2g-pub-cat-hero__dots"></div>
+    <div class="m2g-pub-container m2g-pub-cat-hero__inner">
+        <nav class="m2g-pub-cat-hero__breadcrumb" aria-label="{{ __('public.breadcrumb_aria') }}">
             <a href="{{ route('home') }}">{{ __('public.home') }}</a>
-            <i class="fas fa-chevron-left" style="font-size:0.6rem;opacity:0.5"></i>
+            <i class="fas fa-chevron-{{ $htmlLang === 'en' ? 'right' : 'left' }}" style="font-size:0.6rem;opacity:0.5"></i>
             <span>{{ __('public.instructors_page_title') }}</span>
         </nav>
 
-        <span class="sana-inst-hero__eyebrow"><i class="fas fa-chalkboard-user"></i> {{ $tr('instructors.badge') }}</span>
+        @include('landing.m2g.partials.catalog-path-switcher', ['active' => $livePathActive])
 
-        <h1 class="sana-cat-hero__title">
-            {{ $tr('instructors.title') }} <span class="hl">{{ $tr('instructors.title_highlight') }}</span>
+        <span class="m2g-cat-badge m2g-cat-badge--live">
+            <i class="fas fa-{{ $livePathActive === 'live_group' ? 'users' : 'video' }}"></i>
+            {{ __('public.catalog_live_badge') }}
+        </span>
+
+        <h1 class="m2g-pub-cat-hero__title">
+            {{ $liveHeroTitle }}
         </h1>
-        <p class="sana-cat-hero__desc">{{ __('public.instructors_subtitle') }}</p>
+        <p class="m2g-pub-cat-hero__desc">{{ $liveHeroSub }}</p>
+        @auth
+            @if(method_exists(auth()->user(), 'isAdmin') ? auth()->user()->isAdmin() : false)
+                <p class="m2g-cat-admin-hint"><i class="fas fa-screwdriver-wrench"></i> {{ __('public.catalog_admin_hint_live') }}</p>
+            @endif
+        @endauth
 
         @if($hasProfiles)
             @if($bookableCount > 0 || $withCourses > 0)
-            <div class="sana-cat-hero__stats sana-reveal">
+            <div class="m2g-pub-cat-hero__stats m2g-pub-reveal">
                 @if($bookableCount > 0)
-                <span class="sana-cat-hero__stat"><i class="fas fa-calendar-check"></i> {{ $bookableCount }} {{ __('public.instructor_stat_bookable') }}</span>
+                <span class="m2g-pub-cat-hero__stat"><i class="fas fa-calendar-check"></i> {{ $bookableCount }} {{ __('public.instructor_stat_bookable') }}</span>
                 @endif
                 @if($withCourses > 0)
-                <span class="sana-cat-hero__stat"><i class="fas fa-book-open"></i> {{ $withCourses }} {{ $tr('instructors.courses') }}</span>
+                <span class="m2g-pub-cat-hero__stat"><i class="fas fa-book-open"></i> {{ $withCourses }} {{ $tr('instructors.courses') }}</span>
                 @endif
             </div>
             @endif
 
-            <form method="GET" action="{{ route('public.instructors.index') }}" class="sana-inst-hero-search sana-reveal">
+            <form method="GET" action="{{ route('public.instructors.index') }}" class="m2g-pub-inst-hero-search m2g-pub-reveal">
                 @foreach($queryBase as $k => $v)
                     <input type="hidden" name="{{ $k }}" value="{{ $v }}">
                 @endforeach
@@ -90,49 +111,28 @@
                        aria-label="{{ __('public.instructors_search_placeholder') }}">
             </form>
         @else
-            <div class="sana-cat-hero__soon sana-reveal">
-                <span class="sana-cat-hero__soon-badge"><i class="fas fa-hourglass-half"></i> {{ __('public.instructors_coming_soon_title') }}</span>
+            <div class="m2g-pub-cat-hero__soon m2g-pub-reveal">
+                <span class="m2g-pub-cat-hero__soon-badge"><i class="fas fa-hourglass-half"></i> {{ __('public.instructors_coming_soon_title') }}</span>
                 <p>{{ __('public.instructors_coming_soon_sub') }}</p>
-                <div class="sana-cat-hero__soon-actions">
-                    @include('landing.sana.partials.site-cta-buttons', ['hero' => true])
+                <div class="m2g-pub-cat-hero__soon-actions">
+                    @include('landing.m2g.partials.site-cta-buttons', ['hero' => true])
                 </div>
             </div>
         @endif
 
-        <div class="sana-inst-hero__actions sana-reveal">
+        <div class="m2g-pub-inst-hero__actions m2g-pub-reveal">
             @if($hasPublishedCourses ?? false)
-                <a href="{{ route('public.courses') }}" class="sana-btn sana-btn--white-outline sana-btn--sm"><i class="fas fa-book-open"></i> {{ $tr('hero.cta_courses') }}</a>
+                <a href="{{ route('public.courses') }}" class="m2g-pub-btn m2g-pub-btn--white-outline m2g-pub-btn--sm"><i class="fas fa-book-open"></i> {{ $tr('hero.cta_courses') }}</a>
             @endif
-            <a href="{{ route('tutor.apply') }}" class="sana-btn sana-btn--white-outline sana-btn--sm"><i class="fas fa-chalkboard-teacher"></i> {{ __('public.instructors_cta_register') }}</a>
+            <a href="{{ route('tutor.apply') }}" class="m2g-pub-btn m2g-pub-btn--white-outline m2g-pub-btn--sm"><i class="fas fa-chalkboard-teacher"></i> {{ __('public.instructors_cta_register') }}</a>
         </div>
     </div>
 </section>
 
-<section class="sana-section {{ $hasProfiles ? 'sana-section--white' : 'sana-section--soft' }}">
-    <div class="sana-container">
+<section class="m2g-pub-cat-catalog {{ $hasProfiles ? '' : 'm2g-pub-section--soft' }}">
+    <div class="m2g-pub-container">
         @if($hasProfiles)
-            <div class="sana-head-row sana-reveal" style="margin-bottom:20px">
-                <div class="sana-head">
-                    <h2 class="sana-head__title">{{ __('public.instructors_bookable_heading_prefix') }} <span class="hl">{{ __('public.instructors_bookable_heading_hl') }}</span></h2>
-                    <span class="sana-head__line"></span>
-                </div>
-                <div class="sana-inst-toolbar">
-                    <p class="sana-inst-toolbar-note">
-                        {{ $profiles->count() }}
-                        @if($hasActiveFilters)
-                            {{ __('public.instructors_filtered_of', ['total' => $allProfilesCount ?? $profiles->count()]) }}
-                        @else
-                            {{ __('public.stat_instructors') }}
-                        @endif
-                    </p>
-                    <button type="button" class="sana-cat-filter-mobile-btn sana-btn sana-btn--outline-purple sana-btn--sm" @click="filtersOpen = true">
-                        <i class="fas fa-sliders"></i> {{ __('public.instructors_filters_title') }}
-                        @if($hasActiveFilters)<span class="sana-inst-filter-badge">{{ count($activeFilters) }}</span>@endif
-                    </button>
-                </div>
-            </div>
-
-            <div class="sana-cat-layout sana-inst-layout">
+            <div class="m2g-pub-cat-layout m2g-pub-inst-layout">
                 @include('instructors.partials.filters', [
                     'filterOptions' => $filterOptions,
                     'queryBase' => $queryBase,
@@ -141,8 +141,26 @@
                 ])
 
                 <div>
+                    <div class="m2g-pub-cat-results__toolbar m2g-pub-reveal">
+                        <div>
+                            <h2 class="m2g-pub-cat-results__heading">{{ __('public.instructors_bookable_heading_prefix') }} <span class="hl">{{ __('public.instructors_bookable_heading_hl') }}</span></h2>
+                            <p class="m2g-pub-cat-results__count m2g-pub-inst-toolbar-note">
+                                {{ $profiles->count() }}
+                                @if($hasActiveFilters)
+                                    {{ __('public.instructors_filtered_of', ['total' => $allProfilesCount ?? $profiles->count()]) }}
+                                @else
+                                    {{ __('public.stat_instructors') }}
+                                @endif
+                            </p>
+                        </div>
+                        <button type="button" class="m2g-pub-cat-filter-mobile-btn m2g-pub-btn m2g-pub-btn--outline-purple m2g-pub-btn--sm" @click="filtersOpen = true">
+                            <i class="fas fa-sliders"></i> {{ __('public.instructors_filters_title') }}
+                            @if($hasActiveFilters)<span class="m2g-pub-inst-filter-badge">{{ count($activeFilters) }}</span>@endif
+                        </button>
+                    </div>
+
                     @if($profiles->isNotEmpty())
-                        <div class="sana-inst-grid-v2">
+                        <div class="m2g-pub-inst-grid-v2">
                             @foreach($profiles as $p)
                             @php
                                 $photo = $p->photo_url;
@@ -151,9 +169,9 @@
                                 $subjects = array_slice($p->public_subject_labels ?? [], 0, 3);
                                 $bookUrl = $p->public_book_url ?? route('register');
                             @endphp
-                            <article class="sana-inst-card-v2 sana-reveal">
-                                <a href="{{ route('public.instructors.show', $p->user) }}" class="sana-inst-card-v2__main">
-                                    <div class="sana-inst-card-v2__ring">
+                            <article class="m2g-pub-inst-card-v2 m2g-pub-reveal">
+                                <a href="{{ route('public.instructors.show', $p->user) }}" class="m2g-pub-inst-card-v2__main">
+                                    <div class="m2g-pub-inst-card-v2__ring">
                                         @if($photo)
                                             <img src="{{ $photo }}" alt="{{ $name }}" loading="lazy">
                                         @else
@@ -161,13 +179,13 @@
                                         @endif
                                     </div>
                                     <h3>{{ $name }}</h3>
-                                    <p class="sana-inst-card-v2__role">{{ Str::limit($headline, 42) }}</p>
+                                    <p class="m2g-pub-inst-card-v2__role">{{ Str::limit($headline, 42) }}</p>
                                     @if(count($subjects) > 0)
-                                    <div class="sana-inst-card-v2__tags">
+                                    <div class="m2g-pub-inst-card-v2__tags">
                                         @foreach($subjects as $subject)<span>{{ $subject }}</span>@endforeach
                                     </div>
                                     @endif
-                                    <div class="sana-inst-card-v2__badges">
+                                    <div class="m2g-pub-inst-card-v2__badges">
                                         @if(($p->courses_count ?? 0) > 0)
                                             <span><i class="fas fa-book-open"></i> {{ (int) $p->courses_count }} {{ $tr('instructors.courses') }}</span>
                                         @elseif(!empty($p->is_bookable))
@@ -180,10 +198,10 @@
                                             <span><i class="fas fa-play"></i> {{ __('public.instructors_filter_has_video_short') }}</span>
                                         @endif
                                     </div>
-                                    <span class="sana-inst-card-v2__link">{{ __('public.view_instructor_profile') }} <i class="fas fa-arrow-left"></i></span>
+                                    <span class="m2g-pub-inst-card-v2__link">{{ __('public.view_instructor_profile') }} <i class="fas fa-arrow-left"></i></span>
                                 </a>
                                 @if(!empty($p->is_bookable))
-                                <a href="{{ $bookUrl }}" class="sana-btn sana-btn--yellow sana-btn--sm sana-inst-card-v2__book">
+                                <a href="{{ $bookUrl }}" class="m2g-pub-btn m2g-pub-btn--yellow m2g-pub-btn--sm m2g-pub-inst-card-v2__book">
                                     <i class="fas fa-calendar-plus"></i> {{ __('public.instructor_book_with') }}
                                 </a>
                                 @endif
@@ -191,11 +209,11 @@
                             @endforeach
                         </div>
                     @else
-                        <div class="sana-sub-empty sana-reveal" style="margin-top:8px">
-                            <div class="sana-sub-empty__icon"><i class="fas fa-magnifying-glass"></i></div>
+                        <div class="m2g-pub-sub-empty m2g-pub-reveal" style="margin-top:8px">
+                            <div class="m2g-pub-sub-empty__icon"><i class="fas fa-magnifying-glass"></i></div>
                             <h3 style="font-weight:900;margin:0 0 8px">{{ __('public.no_results') }}</h3>
                             <p style="color:var(--muted);font-size:0.88rem;margin:0 0 16px">{{ __('public.instructors_no_filter_results') }}</p>
-                            <a href="{{ route('public.instructors.index', $queryBase) }}" class="sana-btn sana-btn--outline-purple sana-btn--sm">
+                            <a href="{{ route('public.instructors.index', $queryBase) }}" class="m2g-pub-btn m2g-pub-btn--outline-purple m2g-pub-btn--sm">
                                 <i class="fas fa-undo"></i> {{ __('public.filter_reset') }}
                             </a>
                         </div>
@@ -204,12 +222,12 @@
             </div>
 
             {{-- Mobile filters drawer --}}
-            <div class="sana-inst-filters-drawer" x-show="filtersOpen" x-cloak>
-                <div class="sana-inst-filters-drawer__backdrop" @click="filtersOpen = false"></div>
-                <div class="sana-inst-filters-drawer__panel" @click.stop>
-                    <div class="sana-inst-filters-drawer__head">
+            <div class="m2g-pub-inst-filters-drawer" x-show="filtersOpen" x-cloak>
+                <div class="m2g-pub-inst-filters-drawer__backdrop" @click="filtersOpen = false"></div>
+                <div class="m2g-pub-inst-filters-drawer__panel" @click.stop>
+                    <div class="m2g-pub-inst-filters-drawer__head">
                         <strong>{{ __('public.instructors_filters_title') }}</strong>
-                        <button type="button" class="sana-inst-filters-drawer__close" @click="filtersOpen = false" aria-label="{{ __('public.filter_reset') }}">
+                        <button type="button" class="m2g-pub-inst-filters-drawer__close" @click="filtersOpen = false" aria-label="{{ __('public.filter_reset') }}">
                             <i class="fas fa-times"></i>
                         </button>
                     </div>
@@ -222,29 +240,29 @@
                 </div>
             </div>
         @else
-            <div class="sana-inst-empty-panel sana-reveal">
-                <div class="sana-inst-empty-panel__icon"><i class="fas fa-users"></i></div>
+            <div class="m2g-pub-inst-empty-panel m2g-pub-reveal">
+                <div class="m2g-pub-inst-empty-panel__icon"><i class="fas fa-users"></i></div>
                 <h2>{{ __('public.instructors_coming_soon_title') }}</h2>
                 <p>{{ __('public.instructors_coming_soon_sub') }}</p>
-                <div class="sana-inst-empty-panel__actions">
-                    @include('landing.sana.partials.site-cta-buttons')
-                    <a href="{{ route('tutor.apply') }}" class="sana-btn sana-btn--outline-purple"><i class="fas fa-chalkboard-teacher"></i> {{ __('public.instructors_cta_register') }}</a>
+                <div class="m2g-pub-inst-empty-panel__actions">
+                    @include('landing.m2g.partials.site-cta-buttons')
+                    <a href="{{ route('tutor.apply') }}" class="m2g-pub-btn m2g-pub-btn--outline-purple"><i class="fas fa-chalkboard-teacher"></i> {{ __('public.instructors_cta_register') }}</a>
                 </div>
             </div>
         @endif
     </div>
 </section>
 
-<section class="sana-cat-cta">
-    <div class="sana-container">
-        <div class="sana-cat-cta__inner sana-inst-cta">
+<section class="m2g-pub-cat-cta">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-cat-cta__inner m2g-pub-inst-cta">
             <div>
                 <h2>{{ __('public.instructors_cta_title') }}</h2>
                 <p>{{ __('public.instructors_cta_subtitle') }}</p>
             </div>
-            <div class="sana-cat-cta__actions">
-                @include('landing.sana.partials.site-cta-buttons', ['hero' => true])
-                <a href="{{ route('tutor.apply') }}" class="sana-btn sana-btn--purple-outline"><i class="fas fa-chalkboard-teacher"></i> {{ __('public.audience_teacher_cta') }}</a>
+            <div class="m2g-pub-cat-cta__actions">
+                @include('landing.m2g.partials.site-cta-buttons', ['hero' => true])
+                <a href="{{ route('tutor.apply') }}" class="m2g-pub-btn m2g-pub-btn--purple-outline"><i class="fas fa-chalkboard-teacher"></i> {{ __('public.audience_teacher_cta') }}</a>
             </div>
         </div>
     </div>
@@ -252,8 +270,8 @@
 
 </main>
 
-@include('landing.sana.footer')
-@include('landing.sana.scripts')
+@include('landing.m2g.footer')
+@include('landing.m2g.scripts')
 @include('partials.pwa-service-worker')
 </body>
 </html>

@@ -1,93 +1,177 @@
+@php
+    $brand = config('app.name', 'math2go');
+    $logoHeader = \App\Support\Math2goBrand::picture('logo_header_webp', 'logo_header_png');
+    $htmlLang = $htmlLang ?? (str_starts_with((string) app()->getLocale(), 'en') ? 'en' : 'ar');
+    $htmlDir = $htmlDir ?? ($htmlLang === 'en' ? 'ltr' : 'rtl');
+@endphp
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ __('auth.forgot_password') }} — {{ config('app.name') }}</title>
-    <meta name="theme-color" content="{{ config('brand.colors.blue') }}">
+    <title>{{ __('auth.forgot_password') }} — {{ $brand }}</title>
+    <meta name="theme-color" content="#2A1050">
     @include('partials.favicon-links')
-    @include('auth.partials.geometric-styles')
+    @include('partials.thmanyah-fonts')
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    @include('auth.partials.geometric-engine')
+    <style>
+        :root {
+            --ink: #2A1050;
+            --go: #3EC4FF;
+            --live: #EF5DA8;
+            --gold: #FFD233;
+            --teal: #0F766E;
+            --line: #E8E8EE;
+            --muted: #6B5B80;
+            --soft: #F7F7F9;
+            --font: var(--font-thmanyah-sans), "Thmanyah Sans", sans-serif;
+            --font-display: var(--font-thmanyah-display), "Thmanyah Display", serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body.m2g-login {
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            font-family: var(--font);
+            color: var(--ink);
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+        [x-cloak] { display: none !important; }
+        .m2g-login-shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #fff; }
+        .m2g-login-nav {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 18px clamp(18px, 4vw, 36px); border-bottom: 1px solid var(--line);
+        }
+        .m2g-login-nav__brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--ink);
+            font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
+        }
+        .m2g-login-nav__brand img { height: 36px; width: auto; object-fit: contain; }
+        .m2g-login-nav__brand span { color: var(--go); }
+        .m2g-login-nav__link {
+            font-size: .88rem; font-weight: 800; color: var(--ink);
+            text-decoration: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+        }
+        .m2g-login-nav__link:hover { border-color: var(--ink); }
+        .m2g-login-card-wrap {
+            flex: 1; display: grid; place-items: center;
+            padding: clamp(24px, 5vw, 48px) clamp(18px, 4vw, 36px);
+        }
+        .m2g-login-card { width: min(100%, 420px); animation: m2gLoginIn .55s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes m2gLoginIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .m2g-login-card__eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 11px; border-radius: 999px; margin-bottom: 14px;
+            background: #EEF8FF; border: 1px solid #D7EEF9;
+            font-size: .74rem; font-weight: 800; color: #0B6E99;
+        }
+        .m2g-login-card h1 {
+            margin: 0 0 8px; font-family: var(--font-display);
+            font-size: clamp(1.55rem, 3.5vw, 1.95rem); font-weight: 800; line-height: 1.25; color: var(--ink);
+        }
+        .m2g-login-card__lead { margin: 0 0 22px; color: var(--muted); line-height: 1.65; font-weight: 600; font-size: .92rem; }
+        .m2g-login-alert {
+            display: flex; gap: 10px; align-items: flex-start;
+            padding: 12px 14px; border-radius: 12px; margin-bottom: 16px;
+            font-size: .84rem; font-weight: 700; line-height: 1.55;
+        }
+        .m2g-login-alert--ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+        .m2g-login-alert--err { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; }
+        .m2g-login-field { margin-bottom: 14px; }
+        .m2g-login-field label { display: block; margin-bottom: 6px; font-size: .78rem; font-weight: 800; color: var(--ink); }
+        .m2g-login-field input {
+            width: 100%; height: 48px; padding: 0 14px;
+            border: 1px solid var(--line); border-radius: 12px;
+            background: #fff; font: inherit; font-size: .92rem; font-weight: 600;
+            color: var(--ink); outline: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .m2g-login-field input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,118,110,.12); }
+        .m2g-login-field input.is-error { border-color: #EF4444; }
+        .m2g-login-submit {
+            width: 100%; height: 50px; border: 0; border-radius: 12px;
+            background: var(--ink); color: #fff;
+            font: inherit; font-size: .95rem; font-weight: 800;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            transition: transform .15s, background .15s;
+        }
+        .m2g-login-submit:hover:not(:disabled) { background: #3A1A6E; transform: translateY(-1px); }
+        .m2g-login-submit:disabled { opacity: .7; cursor: wait; }
+        .m2g-login-foot { margin-top: 22px; text-align: center; font-size: .88rem; color: var(--muted); font-weight: 600; }
+        .m2g-login-foot a { color: var(--ink); font-weight: 800; text-decoration: none; }
+        .m2g-login-foot a:hover { color: var(--teal); }
+    </style>
 </head>
-<body class="geo-page" x-data="forgotPasswordExperience()" x-init="init()">
-    <canvas id="geo-canvas" aria-hidden="true"></canvas>
-
-    <div class="geo-layer">
-        <nav class="geo-nav">
-            @include('auth.partials.geo-brand-logo', ['geoBrandSize' => 'nav'])
-            <a href="{{ route('login') }}" class="geo-nav-link">{{ __('auth.login') }}</a>
+<body class="m2g-login" x-data="forgotPasswordExperience()">
+    <div class="m2g-login-shell">
+        <nav class="m2g-login-nav">
+            <a href="{{ route('home') }}" class="m2g-login-nav__brand" aria-label="{{ $brand }}">
+                @if(!empty($logoHeader['png']) || !empty($logoHeader['webp']))
+                    <picture>
+                        @if(!empty($logoHeader['webp']))
+                            <source type="image/webp" srcset="{{ $logoHeader['webp'] }}">
+                        @endif
+                        <img src="{{ $logoHeader['png'] ?? $logoHeader['webp'] }}" alt="{{ $brand }}">
+                    </picture>
+                @endif
+                <span class="m2g-login-nav__word">{!! preg_replace('/2/u', '<span>2</span>', e($brand), 1) !!}</span>
+            </a>
+            <a href="{{ route('login') }}" class="m2g-login-nav__link">{{ __('auth.login') }}</a>
         </nav>
 
-        <main class="geo-stage">
-            <div class="geo-panel geo-login-panel">
-                @include('auth.partials.geo-brand-logo', ['geoBrandSize' => 'mark'])
-
-                <h1 class="geo-headline">استعادة<br><em>الوصول</em></h1>
-                <p class="geo-lead">{{ __('auth.forgot_password_help') }}</p>
+        <div class="m2g-login-card-wrap">
+            <div class="m2g-login-card">
+                <span class="m2g-login-card__eyebrow"><i class="fas fa-key"></i> {{ __('auth.forgot_password') }}</span>
+                <h1>{{ __('auth.forgot_password') }}</h1>
+                <p class="m2g-login-card__lead">{{ __('auth.forgot_password_help') }}</p>
 
                 @if (session('status'))
-                <div class="geo-alert geo-alert--ok">{{ session('status') }}</div>
+                    <div class="m2g-login-alert m2g-login-alert--ok" role="status">{{ session('status') }}</div>
                 @endif
                 @if ($errors->any())
-                <div class="geo-alert geo-alert--err">
-                    @foreach($errors->all() as $err){{ $err }}@if(!$loop->last)<br>@endif @endforeach
-                </div>
+                    <div class="m2g-login-alert m2g-login-alert--err" role="alert">
+                        @foreach($errors->all() as $err){{ $err }}@if(!$loop->last)<br>@endif @endforeach
+                    </div>
                 @endif
 
                 <form method="POST" action="{{ route('password.email') }}" @submit="onSubmit" x-ref="forgotForm">
                     @csrf
-
-                    <div class="geo-field-wrap">
+                    <div class="m2g-login-field">
+                        <label for="email">{{ __('auth.email') }}</label>
                         <input type="email" name="email" id="email" value="{{ old('email') }}"
-                               required autocomplete="email" autofocus
-                               class="geo-field @error('email') is-error @enderror"
-                               placeholder="{{ __('auth.email') }}" dir="ltr"
-                               @focus="onEmailFocus()" @input="onEmailInput()">
-                        <span class="geo-field-line"></span>
+                               required autocomplete="email" autofocus dir="ltr"
+                               class="@error('email') is-error @enderror"
+                               placeholder="{{ __('auth.email') }}">
                     </div>
-
-                    <button type="submit" class="geo-cta magnetic" x-ref="submitBtn" :disabled="submitting">
-                        <span x-text="submitting ? 'جاري الإرسال...' : @json(__('auth.send_reset_link'))"></span>
-                        <span x-show="!submitting">→</span>
+                    <button type="submit" class="m2g-login-submit" :disabled="submitting">
+                        <span x-show="!submitting" x-cloak>{{ __('auth.send_reset_link') }}</span>
+                        <span x-show="submitting" x-cloak><i class="fas fa-spinner fa-spin"></i></span>
                     </button>
                 </form>
 
-                <p style="margin-top:2rem;font-size:.85rem;color:var(--edu-muted)">
-                    تذكرت كلمة المرور؟ <a href="{{ route('login') }}" class="geo-link">{{ __('auth.go_to_login') }}</a>
-                </p>
-                <p style="margin-top:.75rem;font-size:.8rem;color:var(--edu-muted)">
-                    <a href="{{ route('home') }}" class="geo-link">العودة للرئيسية</a>
+                <p class="m2g-login-foot">
+                    <a href="{{ route('login') }}">{{ __('auth.go_to_login') }}</a>
+                    ·
+                    <a href="{{ route('home') }}">{{ __('auth.home') }}</a>
                 </p>
             </div>
-        </main>
+        </div>
     </div>
-
 <script>
 function forgotPasswordExperience() {
     return {
         submitting: false,
-        geo: null,
-
-        init() {
-            this.geo = window.createGeoEngine(document.getElementById('geo-canvas'));
-            this.geo.setPhase('idle');
-            this.$nextTick(() => {
-                window.initMagnetic(this.$refs.submitBtn);
-            });
-        },
-
-        onEmailFocus() { this.geo?.setPhase('email'); this.geo?.setEmailPulse(0.3); },
-        onEmailInput() { this.geo?.setEmailPulse(0.6); },
-
-        async onSubmit(e) {
+        onSubmit(e) {
             if (this.submitting) { e.preventDefault(); return; }
             const form = this.$refs.forgotForm;
             if (!form.checkValidity()) return;
             e.preventDefault();
             this.submitting = true;
-            if (this.geo) await this.geo.waitConverge(650);
             form.submit();
         },
     };

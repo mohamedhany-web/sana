@@ -34,6 +34,7 @@
     <title>{{ $formPreview ? 'معاينة — ' : '' }}{{ !empty($completeMode) ? __('tutor.complete_application_title') : __('tutor.apply_title') }} — {{ $brand }}</title>
     <meta name="theme-color" content="{{ config('brand.colors.blue') }}">
     @include('partials.favicon-links')
+    @include('partials.thmanyah-fonts')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,6 +44,27 @@
     @include('landing.eduvalt.theme')
     @include('tutor.partials.interactive-ui')
     @include('tutor.partials.home-hero-styles')
+    {{-- ألوان وخطوط منصة math2go بدل الأزرق القديم (تحديث مظهر فقط، بدون تغيير الحقول أو المنطق) --}}
+    <style>
+        .ta-page {
+            --edu-primary: #2A1050;
+            --edu-primary-dark: #1A0B2E;
+            --edu-primary-light: #F3EEFA;
+            --edu-primary-rgb: 42, 16, 80;
+            --edu-accent: #FFD233;
+            --edu-accent-dark: #7A5C00;
+            --edu-accent-light: #FFF7D1;
+            font-family: var(--font-thmanyah-sans), "Thmanyah Sans", sans-serif;
+        }
+        .ta-page .ta-headline { font-family: var(--font-thmanyah-display), "Thmanyah Display", serif; }
+        .ta-page .ta-btn-primary,
+        .ta-page .edu-btn-primary { background: #2A1050; color: #fff; border-radius: 999px; }
+        .ta-page .ta-btn-primary:hover,
+        .ta-page .edu-btn-primary:hover { background: #3A1A6E; filter: none; }
+        .ta-page .ta-field:focus { border-color: #2A1050; box-shadow: 0 0 0 3px rgba(42,16,80,.12); }
+        .ta-page .edu-badge { background: #F3EEFA; color: #2A1050; }
+        .ta-page .ta-visual { background: #F7F7F9 !important; }
+    </style>
     <style>
         .ta-page { min-height: 100vh; min-height: 100dvh; background: #fff; }
         .ta-nav {
@@ -221,6 +243,12 @@
             background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: .88rem;
         }
     </style>
+
+    <style>
+      body { background:#fff !important; font-family: var(--font-thmanyah-sans), "Thmanyah Sans", sans-serif !important; }
+      :root { --ink:#2A1050; --line:#E8E8EE; }
+    </style>
+
 </head>
 <body class="ta-page" @unless($completeMode) x-data="tutorApplyWizard()" x-init="init()" @endunless>
 
@@ -451,7 +479,7 @@ function tutorVideoStep(maxMb, useExternalLinkInitial) {
 
 @unless($completeMode)
 function tutorApplyWizard() {
-    const DRAFT_KEY = {{ $completeMode ? "'sana_tutor_apply_complete_draft_v1'" : "'sana_tutor_apply_draft_v1'" }};
+    const DRAFT_KEY = {{ $completeMode ? "'m2g_tutor_apply_complete_draft_v1'" : "'m2g_tutor_apply_draft_v1'" }};
     const serverResumeStep = {{ (int) $resumeStep }};
     const hasServerErrors = {{ $applyStepErrors->isNotEmpty() ? 'true' : 'false' }};
     const skipSteps = {{ $completeMode && empty($useDynamicForm) ? '[1,2,3]' : '[]' }};

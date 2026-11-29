@@ -1,55 +1,106 @@
-@extends('layouts.public')
+@php
+    $brand = config('app.name', 'math2go');
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
+    $pub = fn (string $key) => str_replace(':brand', $brand, __('public.'.$key));
+    $instructors = __('m2g_about.instructors');
+    $members = __('m2g_about.values.items');
+    $htmlLang = $htmlLang ?? (str_starts_with((string) app()->getLocale(), 'en') ? 'en' : 'ar');
+    $htmlDir = $htmlDir ?? ($htmlLang === 'en' ? 'ltr' : 'rtl');
+@endphp
+<!DOCTYPE html>
+<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+    <title>{{ __('public.team_page_title') }} — {{ $brand }}</title>
+    <meta name="description" content="{{ $instructors['sub'] }}">
+    <meta name="theme-color" content="#2A1050">
+    <link rel="canonical" href="{{ url('/team') }}">
+    @include('partials.favicon-links')
+    @include('partials.seo-jsonld', ['jsonldType' => 'website'])
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    @include('partials.rtl-base')
+    @include('landing.m2g.theme')
+    @include('landing.m2g.courses-catalog-theme')
+    @include('landing.m2g.subpages-theme')
+</head>
+<body class="m2g-sub m2g-pub-home m2g-pub-courses-page">
 
-@section('title', __('public.team_page_title') . ' - ' . __('public.site_suffix'))
-@section('meta_description', '???? ??? ???? Sana ??????? ???? ???? ??? ????? ???? ????? ???????? ?????.')
-@section('meta_keywords', '???? ?????, Sana, ???? ??????, ?? ???')
-@section('canonical_url', url('/team'))
+<div id="m2g-pub-scroll-progress"></div>
+@include('landing.m2g.navbar')
 
-@section('content')
-<!-- Hero Section -->
-<section class="hero-gradient min-h-[50vh] flex items-center relative overflow-hidden pt-28" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.85) 25%, rgba(14, 165, 233, 0.7) 50%, rgba(14, 165, 233, 0.75) 75%, rgba(2, 132, 199, 0.8) 100%);">
-    <div class="container mx-auto px-4 text-center relative z-10">
-        <h1 class="text-5xl md:text-6xl font-black text-white leading-tight mb-6 fade-in" style="text-shadow: 0 4px 16px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.6), 0 0 12px rgba(14, 165, 233, 0.4);">
-            ??????
-        </h1>
-        <p class="text-xl md:text-2xl text-white mb-10 fade-in font-semibold" style="text-shadow: 0 3px 12px rgba(0,0,0,0.7), 0 1px 6px rgba(0,0,0,0.5), 0 0 8px rgba(14, 165, 233, 0.3);">
-            ???? ??? ?????? ??????? ???? {{ config('app.name') }}
-        </p>
-    </div>
-</section>
+<main class="m2g-pub-sub-page">
 
-<!-- Team Members -->
-<section class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            @for($i = 1; $i <= 6; $i++)
-            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-lg overflow-hidden card-hover">
-                <div class="h-64 bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 relative">
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                            <i class="fas fa-user text-white text-5xl"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-6 text-center">
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">??? ?????? {{ $i }}</h3>
-                    <p class="text-sky-600 font-semibold mb-4">???? ??????</p>
-                    <p class="text-gray-600 text-sm mb-4">
-                        ???? ??? ????? ????? ??????? ????????? ??? {{ config('app.name', 'Sana') }} ????????
-                    </p>
-                    <div class="flex justify-center space-x-4 space-x-reverse">
-                        <a href="#" class="w-10 h-10 bg-sky-100 rounded-full flex items-center justify-center text-sky-600 hover:bg-sky-600 hover:text-white transition-colors">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white transition-colors">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                    </div>
+<section class="m2g-pub-sub-hero">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-sub-hero__grid m2g-pub-reveal">
+            <div class="m2g-pub-sub-hero__content">
+                <nav class="m2g-pub-sub-hero__breadcrumb" aria-label="{{ __('public.breadcrumb_aria') }}">
+                    <a href="{{ route('home') }}">{{ $tr('nav.home') }}</a>
+                    <i class="fas fa-chevron-left" style="font-size:10px;opacity:.5"></i>
+                    <span>{{ __('public.team_page_title') }}</span>
+                </nav>
+                <span class="m2g-pub-sub-hero__eyebrow"><i class="fas fa-people-group"></i> {{ $instructors['eyebrow'] }}</span>
+                <h1 class="m2g-pub-sub-hero__title">
+                    {{ __('public.team_page_title') }}
+                    <span class="hl">{{ $brand }}</span>
+                </h1>
+                <p class="m2g-pub-sub-hero__sub">{{ str_replace(':brand', $brand, $instructors['sub']) }}</p>
+                <div class="m2g-pub-sub-hero__actions">
+                    <a href="{{ route('public.instructors.index') }}" class="m2g-pub-btn m2g-pub-btn--yellow">
+                        <i class="fas fa-chalkboard-user"></i> {{ $instructors['view_all'] }}
+                    </a>
+                    <a href="{{ route('public.contact') }}" class="m2g-pub-btn m2g-pub-btn--white-outline">
+                        <i class="fas fa-envelope"></i> {{ __('public.contact_page_title') }}
+                    </a>
                 </div>
             </div>
-            @endfor
         </div>
     </div>
 </section>
-@endsection
 
+<section class="m2g-pub-section m2g-pub-section--soft">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-head m2g-pub-head--center m2g-pub-reveal" style="margin-bottom:28px">
+            <span class="m2g-pub-head__eyebrow"><i class="fas fa-gem"></i> {{ __('m2g_about.values.eyebrow') }}</span>
+            <h2 class="m2g-pub-head__title">{{ __('m2g_about.values.title') }} <span class="hl">{{ __('m2g_about.values.highlight') }}</span></h2>
+            <span class="m2g-pub-head__line"></span>
+            <p class="m2g-pub-head__sub">{{ __('m2g_about.values.sub') }}</p>
+        </div>
+        <div class="m2g-pub-inst-grid m2g-pub-reveal">
+            @foreach(collect($members)->take(6) as $member)
+            <article class="m2g-pub-inst-card">
+                <div class="m2g-pub-inst-card__photo" aria-hidden="true">
+                    <span class="av"><i class="fas {{ $member['icon'] ?? 'fa-user' }}"></i></span>
+                </div>
+                <div class="m2g-pub-inst-card__body">
+                    <strong>{{ $member['title'] }}</strong>
+                    <p class="m2g-pub-inst-card__headline">{{ __('public.contact_trust_team') }}</p>
+                    <p class="m2g-pub-inst-card__bio">{{ $member['desc'] }}</p>
+                </div>
+            </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="m2g-pub-sub-final">
+    <div class="m2g-pub-container m2g-pub-reveal">
+        <div class="m2g-pub-sub-final__box">
+            <h2>{{ __('m2g_about.final.title') }}</h2>
+            <p>{{ str_replace(':brand', $brand, __('m2g_about.final.sub')) }}</p>
+            <div class="m2g-pub-sub-final__actions">
+                <a href="{{ route('register') }}" class="m2g-pub-btn m2g-pub-btn--yellow"><i class="fas fa-user-plus"></i> {{ __('m2g_about.final.cta_primary') }}</a>
+                <a href="{{ route('public.contact') }}" class="m2g-pub-btn m2g-pub-btn--ghost-light"><i class="fas fa-paper-plane"></i> {{ __('m2g_about.final.cta_contact') }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+@include('landing.m2g.footer')
+@include('landing.m2g.scripts')
+@include('partials.pwa-service-worker')
+</body>
+</html>

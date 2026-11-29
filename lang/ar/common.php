@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'app_name' => 'Sana',
+    'app_name' => 'math2go',
     'save' => 'حفظ',
     'cancel' => 'إلغاء',
     'edit' => 'تعديل',

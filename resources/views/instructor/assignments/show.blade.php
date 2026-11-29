@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $assignment->title . ' - ' . config('app.name', 'Sana'))
+@section('title', $assignment->title . ' - ' . config('app.name', 'math2go'))
 @section('header', $assignment->title)
 
 @section('content')

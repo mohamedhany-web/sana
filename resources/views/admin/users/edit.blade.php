@@ -129,6 +129,29 @@
                                 </select>
                                 @error('is_active')<p class="mt-1.5 text-xs text-rose-600 font-medium">{{ $message }}</p>@enderror
                             </div>
+                            @if(($user->role ?? '') === 'student' || old('role', $user->role) === 'student')
+                                @php
+                                    $curricula = $educationCurricula ?? \App\Models\EducationCurriculum::query()->ordered()->get();
+                                    $currentCurriculumId = old(
+                                        'education_curriculum_id',
+                                        $user->studentLearningProfile?->education_curriculum_id
+                                    );
+                                @endphp
+                                <div class="space-y-1">
+                                    <label for="education_curriculum_id" class="block text-xs font-semibold text-slate-700 mb-2">منهج الطالب</label>
+                                    <select name="education_curriculum_id" id="education_curriculum_id"
+                                            class="w-full rounded-xl border-2 border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all cursor-pointer">
+                                        <option value="">— بدون منهج —</option>
+                                        @foreach($curricula as $c)
+                                            <option value="{{ $c->id }}" @selected((string) $currentCurriculumId === (string) $c->id)>
+                                                {{ $c->name_ar }}{{ $c->is_active ? '' : ' (مخفي)' }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <p class="text-[11px] text-slate-500 mt-1">يظهر للطالب عند التسجيل — يمكن تعديله من هنا في أي وقت.</p>
+                                    @error('education_curriculum_id')<p class="mt-1.5 text-xs text-rose-600 font-medium">{{ $message }}</p>@enderror
+                                </div>
+                            @endif
                         </div>
                     </div>
                     <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4">

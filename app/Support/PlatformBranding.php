@@ -20,7 +20,7 @@ class PlatformBranding
             return trim($brand);
         }
 
-        return (string) config('app.name', 'Sana');
+        return (string) config('app.name', 'math2go');
     }
 
     public static function displayInitial(): string
@@ -73,7 +73,7 @@ class PlatformBranding
     {
         $slug = preg_replace('/[^A-Za-z0-9]+/', '', self::displayName()) ?? '';
 
-        return $slug !== '' ? $slug : 'Sana';
+        return $slug !== '' ? $slug : 'math2go';
     }
 
     public static function classroomLabel(): string

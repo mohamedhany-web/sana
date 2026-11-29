@@ -21,7 +21,7 @@
 {{-- مراحل إكمال الملف — JS عادي؛ الحقول من منشئ النماذج عند التفعيل --}}
 <div id="tutor-complete-start" class="space-y-5" data-complete-wizard="1"
      data-initial-step="{{ max(1, min($completeTotal, $completeResumeStep)) }}"
-     data-draft-key="sana_tutor_complete_draft_v2_{{ md5((string) ($prefill['email'] ?? auth()->id() ?? 'guest')) }}"
+     data-draft-key="m2g_tutor_complete_draft_v2_{{ md5((string) ($prefill['email'] ?? auth()->id() ?? 'guest')) }}"
      data-has-server-errors="{{ ($applyStepErrors ?? null) && $applyStepErrors->isNotEmpty() ? '1' : '0' }}">
 
     <div id="tc-draft-banner" class="mb-1 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 flex flex-wrap items-center justify-between gap-3" style="display:none">
@@ -124,7 +124,7 @@
     var pctEl = document.getElementById('tc-step-pct');
     var barEl = document.getElementById('tc-step-bar');
     var form = document.getElementById('tutorApplyForm');
-    var draftKey = root.getAttribute('data-draft-key') || 'sana_tutor_complete_draft_v2';
+    var draftKey = root.getAttribute('data-draft-key') || 'm2g_tutor_complete_draft_v2';
     var hasServerErrors = root.getAttribute('data-has-server-errors') === '1';
     var draftBanner = document.getElementById('tc-draft-banner');
     var draftTimer = null;

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', __('المعاملات المالية - التقارير المحاسبية - Sana'))
+@section('title', __('المعاملات المالية - التقارير المحاسبية - math2go'))
 @section('header', __('المعاملات المالية'))
 
 @section('content')

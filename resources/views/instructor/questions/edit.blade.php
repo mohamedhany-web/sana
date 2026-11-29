@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('تعديل السؤال - ') . config('app.name', 'Sana'))
+@section('title', __('تعديل السؤال - ') . config('app.name', 'math2go'))
 @section('header', __('تعديل السؤال'))
 
 @push('styles')

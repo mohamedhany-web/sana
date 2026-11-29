@@ -30,5 +30,5 @@
             <span class="text-white font-black {{ $mText }}">M</span>
         </div>
     @endif
-    <span class="font-extrabold text-slate-800 {{ $brandText }}">{{ config('app.name', 'Sana') }}</span>
+    <span class="font-extrabold text-slate-800 {{ $brandText }}">{{ config('app.name', 'math2go') }}</span>
 </a>

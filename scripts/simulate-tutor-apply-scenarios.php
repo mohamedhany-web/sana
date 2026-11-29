@@ -138,7 +138,7 @@ function basePayload(AcademicYear $year, AcademicSubject $subject, array $overri
         'video_grade_level' => 'High',
         'demo_video_link' => null,
         'video_use_external_link' => '0',
-        'why_sana' => 'I want to join Sana academy for online tutoring.',
+        'why_sana' => 'I want to join math2go academy for online tutoring.',
         'weak_student_approach' => 'Start from foundations with gradual practice.',
         'online_interactivity' => 'Live questions and interactive board.',
         'teaching_tools' => 'Zoom Canva PowerPoint',

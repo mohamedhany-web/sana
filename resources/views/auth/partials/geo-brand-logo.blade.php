@@ -1,6 +1,6 @@
 @php
     $geoBrandLogoUrl = $adminPanelLogoUrl ?? \App\Services\AdminPanelBranding::logoPublicUrl();
-    $geoBrandName = config('app.name', 'Sana');
+    $geoBrandName = config('app.name', 'math2go');
     $geoBrandSize = $geoBrandSize ?? 'mark';
     $geoBrandLink = $geoBrandLink ?? ($geoBrandSize === 'nav');
     $geoBrandShowName = $geoBrandShowName ?? ($geoBrandSize === 'nav');
@@ -30,7 +30,7 @@
             </span>
         @endif
         @if($geoBrandShowName)
-            <span>{{ $geoBrandName }}</span>
+            <span>math<span style="color:var(--edu-accent,#FF5A36)">2</span>go</span>
         @endif
     @if($geoBrandLink)
         </a>

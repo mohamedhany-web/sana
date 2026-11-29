@@ -17,7 +17,7 @@
         @csrf
         <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1">{{ __('عنوان الاجتماع') }}</label>
-            <input type="text" name="title" value="{{ old('title', 'غرفة Sana - ' . now()->format('H:i')) }}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800">
+            <input type="text" name="title" value="{{ old('title', 'غرفة math2go - ' . now()->format('H:i')) }}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800">
             @error('title')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
         </div>
 

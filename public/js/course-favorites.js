@@ -1,5 +1,5 @@
 (function () {
-    var STORAGE_KEY = 'sana_saved_courses';
+    var STORAGE_KEY = 'm2g_saved_courses';
 
     function getCsrf() {
         var el = document.querySelector('meta[name="csrf-token"]');
@@ -34,7 +34,7 @@
         }
     }
 
-    window.SanaCourseFavorites = {
+    window.M2GCourseFavorites = {
         isAuthenticated: false,
         loginUrl: '/login',
         toggleUrlTemplate: '/saved-courses/__ID__/toggle',
@@ -58,7 +58,7 @@
 
             document.querySelectorAll('[data-course-fav]').forEach(function (btn) {
                 var id = parseInt(btn.getAttribute('data-course-id'), 10);
-                if (id) updateButton(btn, window.SanaCourseFavorites.isSaved(id));
+                if (id) updateButton(btn, window.M2GCourseFavorites.isSaved(id));
             });
         },
 

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', __('إضافة اتفاقية جديدة - ') . config('app.name', 'Sana'))
+@section('title', __('إضافة اتفاقية جديدة - ') . config('app.name', 'math2go'))
 @section('header', __('إضافة اتفاقية جديدة'))
 
 @section('content')

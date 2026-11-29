@@ -33,7 +33,7 @@ class LiveSetting extends Model
     }
 
     /**
-     * Public hostname for LiveKit (e.g. live.sanaedu.com).
+     * Public hostname for LiveKit (e.g. live.math2goedu.com).
      */
     public static function getLiveKitHost(): string
     {
@@ -55,7 +55,7 @@ class LiveSetting extends Model
             return static::normalizeJitsiDomain($server->domain);
         }
 
-        return 'live.sanaedu.com';
+        return 'live.math2goedu.com';
     }
 
     public static function getLiveKitWsUrl(): string

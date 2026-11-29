@@ -240,6 +240,15 @@
                                                 @if($user->email)
                                                     <p class="text-xs text-slate-400 truncate">{{ $user->email }}</p>
                                                 @endif
+                                                @php
+                                                    $curriculumName = $profile?->educationCurriculum?->name_ar
+                                                        ?: ($profile?->curriculum_label ?: null);
+                                                @endphp
+                                                @if($curriculumName)
+                                                    <p class="text-[11px] text-violet-700 font-semibold mt-0.5">
+                                                        <i class="fas fa-globe text-[10px]"></i> {{ $curriculumName }}
+                                                    </p>
+                                                @endif
                                             </div>
                                         </div>
                                     </td>

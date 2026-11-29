@@ -52,15 +52,7 @@ class SubscriptionCheckoutController extends Controller
             'yearly' => 'سنوي',
         ][$planConfig['billing_cycle'] ?? 'monthly'] ?? $planConfig['billing_cycle'];
 
-        $wallets = Wallet::where('is_active', true)
-            ->whereNotNull('type')
-            ->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer'])
-            ->where(function ($q) {
-                $q->whereNotNull('account_number')->orWhereNotNull('name');
-            })
-            ->orderBy('type')
-            ->orderBy('name')
-            ->get();
+        $wallets = Wallet::receivingAccountsQuery()->get();
 
         return view('public.subscription-checkout', [
             'planKey' => $plan,
@@ -92,9 +84,8 @@ class SubscriptionCheckoutController extends Controller
         $validated = $request->validate([
             'payment_method' => 'required|in:bank_transfer,wallet',
             'wallet_id' => [
-                'nullable',
-                'required_if:payment_method,wallet',
-                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer']),
+                'required',
+                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', Wallet::RECEIVING_TYPES),
             ],
             'payment_proof' => 'required|image|mimes:jpeg,png,jpg|max:'.config('upload_limits.max_upload_kb'),
             'notes' => 'nullable|string|max:1000',
@@ -107,7 +98,8 @@ class SubscriptionCheckoutController extends Controller
             'payment_proof.image' => 'يجب أن يكون الملف صورة',
             'payment_proof.mimes' => 'صيغة الصورة: jpeg, png أو jpg',
             'payment_proof.max' => 'حجم الصورة يجب ألا يتجاوز 2 ميجابايت',
-            'wallet_id.required_if' => 'يجب اختيار المحفظة التي تم التحويل إليها',
+            'wallet_id.required' => 'يجب اختيار الحساب الذي حوّلت إليه',
+            'wallet_id.exists' => 'حساب التحويل غير صالح أو غير مفعّل',
         ]);
 
         $settings = InstructorSubscriptionPlansService::getPlans();

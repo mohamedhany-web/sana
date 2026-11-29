@@ -12,7 +12,7 @@
             @csrf
             <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">عنوان الفيديو <span class="text-rose-500">*</span></label>
-                <input type="text" name="title" value="{{ old('title') }}" placeholder="{{ __('مثال: تعرف على منصة سنا') }}" required
+                <input type="text" name="title" value="{{ old('title') }}" placeholder="{{ __('مثال: تعرف على منصة math2go') }}" required
                        class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500">
                 @error('title')<p class="mt-1 text-sm text-rose-600">{{ $message }}</p>@enderror
             </div>

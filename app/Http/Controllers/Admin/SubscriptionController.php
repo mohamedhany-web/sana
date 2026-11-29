@@ -8,12 +8,15 @@ use App\Models\Subscription;
 use App\Models\SubscriptionRequest;
 use App\Models\Invoice;
 use App\Models\User;
+use App\Models\Wallet;
 use App\Models\ActivityLog;
 use App\Services\AdminSubscriptionFormService;
+use App\Services\ManualInboundPaymentRecorder;
 use App\Services\StudentSubscriptionPlansService;
 use App\Services\SubscriptionLimitService;
 use App\Services\TeacherSubscriptionActivationService;
 use App\Services\TutorLessonQuotaService;
+use Illuminate\Validation\Rule;
 use App\Models\LessonBooking;
 use App\Models\StudentLearningProfile;
 use App\Models\ClassroomMeeting;
@@ -120,6 +123,7 @@ class SubscriptionController extends Controller
                 ->get();
 
             $pendingRequests = SubscriptionRequest::pending()->with(['user', 'wallet'])->latest()->get();
+            $platformWallets = Wallet::receivingAccountsQuery()->get();
 
             return view('admin.subscriptions.index', compact(
                 'subscriptions',
@@ -129,7 +133,8 @@ class SubscriptionController extends Controller
                 'planDistribution',
                 'expiringSoon',
                 'recentSubscriptions',
-                'pendingRequests'
+                'pendingRequests',
+                'platformWallets'
             ));
         } catch (\Exception $e) {
             Log::error('Error in SubscriptionController@index: ' . $e->getMessage());
@@ -434,6 +439,18 @@ class SubscriptionController extends Controller
             }
         }
 
+        $validated = $request->validate([
+            'wallet_id' => [
+                'nullable',
+                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', Wallet::RECEIVING_TYPES),
+            ],
+        ]);
+
+        if (! empty($validated['wallet_id'])) {
+            $subscriptionRequest->wallet_id = (int) $validated['wallet_id'];
+            $subscriptionRequest->save();
+        }
+
         $planKey = (string) ($subscriptionRequest->teacher_plan_key ?? '');
         $planConfig = null;
         if (StudentSubscriptionPlansService::isStudentPlanKey($planKey)) {
@@ -456,6 +473,9 @@ class SubscriptionController extends Controller
             default => $startDate->copy()->addMonth(),
         };
 
+        $paymentMethod = (string) ($subscriptionRequest->payment_method ?: 'bank_transfer');
+        $requiresWallet = in_array($paymentMethod, ['bank_transfer', 'wallet'], true);
+
         try {
             DB::beginTransaction();
 
@@ -475,30 +495,31 @@ class SubscriptionController extends Controller
                 ]);
             }
 
-            $invoiceNumber = 'INV-' . str_pad(Invoice::count() + 1, 8, '0', STR_PAD_LEFT);
-            $invoice = Invoice::create([
-                'invoice_number' => $invoiceNumber,
-                'user_id' => $subscriptionRequest->user_id,
-                'type' => 'subscription',
-                'description' => ($subscriptionRequest->request_type ?? null) === 'upgrade'
-                    ? 'فاتورة ترقية اشتراك: ' . $subscriptionRequest->plan_name
-                    : 'فاتورة اشتراك: ' . $subscriptionRequest->plan_name,
-                'subtotal' => $subscriptionRequest->original_price ?? $subscriptionRequest->price,
-                'tax_amount' => 0,
-                'discount_amount' => $subscriptionRequest->discount_amount ?? 0,
-                'total_amount' => $subscriptionRequest->price,
-                'status' => 'pending',
-                'due_date' => $startDate,
-                'notes' => (($subscriptionRequest->request_type ?? null) === 'upgrade' ? 'ترقية' : 'اشتراك') . ' من طلب المستخدم - ' . $subscriptionRequest->plan_name,
-                'items' => [
-                    [
-                        'description' => 'اشتراك: ' . $subscriptionRequest->plan_name,
-                        'quantity' => 1,
-                        'price' => $subscriptionRequest->original_price ?? $subscriptionRequest->price,
-                        'total' => $subscriptionRequest->price,
-                    ],
+            $accounting = ManualInboundPaymentRecorder::record([
+                'user_id' => (int) $subscriptionRequest->user_id,
+                'amount' => (float) $subscriptionRequest->price,
+                'original_amount' => (float) ($subscriptionRequest->original_price ?? $subscriptionRequest->price),
+                'discount_amount' => (float) ($subscriptionRequest->discount_amount ?? 0),
+                'invoice_type' => 'subscription',
+                'invoice_description' => (($subscriptionRequest->request_type ?? null) === 'upgrade'
+                    ? 'فاتورة ترقية اشتراك: '
+                    : 'فاتورة اشتراك: ').$subscriptionRequest->plan_name,
+                'item_description' => 'اشتراك: '.$subscriptionRequest->plan_name,
+                'payment_method' => $paymentMethod,
+                'wallet_id' => $subscriptionRequest->wallet_id,
+                'require_wallet' => $requiresWallet,
+                'transaction_category' => 'subscription',
+                'transaction_description' => 'دفعة اشتراك يدوية — '.$subscriptionRequest->plan_name.' — طلب #'.$subscriptionRequest->id,
+                'notes' => 'موافقة يدوية على طلب اشتراك #'.$subscriptionRequest->id.($subscriptionRequest->payment_proof ? ' — مع إيصال تحويل' : ''),
+                'metadata' => [
+                    'subscription_request_id' => $subscriptionRequest->id,
+                    'teacher_plan_key' => $subscriptionRequest->teacher_plan_key,
+                    'payment_proof' => $subscriptionRequest->payment_proof,
                 ],
+                'processed_by' => Auth::id(),
             ]);
+
+            $invoice = $accounting['invoice'];
 
             $subscriptionType = match ($subscriptionRequest->billing_cycle) {
                 'monthly' => 'monthly',
@@ -528,6 +549,7 @@ class SubscriptionController extends Controller
                 'subscription_id' => $subscription->id,
                 'approved_at' => now(),
                 'approved_by' => Auth::id(),
+                'wallet_id' => $subscriptionRequest->wallet_id,
             ]);
 
             if ($subscriptionRequest->coupon_id && (float) ($subscriptionRequest->discount_amount ?? 0) > 0) {
@@ -546,7 +568,7 @@ class SubscriptionController extends Controller
             $this->syncSubscriberAfterSave((int) $subscriptionRequest->user_id);
 
             return redirect()->route('admin.subscriptions.index')
-                ->with('success', __('تم تفعيل الاشتراك بنجاح.'));
+                ->with('success', __('تم تفعيل الاشتراك وإنشاء الفاتورة والمدفوعة بنجاح.'));
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('SubscriptionRequest approve error: ' . $e->getMessage());

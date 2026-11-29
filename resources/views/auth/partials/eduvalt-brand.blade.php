@@ -1,6 +1,6 @@
 @php
     $logoUrl = $adminPanelLogoUrl ?? \App\Services\AdminPanelBranding::logoPublicUrl();
-    $brand = config('app.name', 'Sana');
+    $brand = config('app.name', 'math2go');
     $letter = mb_substr($brand, 0, 1);
 @endphp
 <a href="{{ route('home') }}" class="auth-brand">

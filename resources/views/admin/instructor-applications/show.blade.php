@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'مراجعة طلب معلم - ' . config('app.name', 'Sana'))
+@section('title', 'مراجعة طلب معلم - ' . config('app.name', 'math2go'))
 @section('header', __('مراجعة طلب انضمام معلم'))
 
 @section('content')

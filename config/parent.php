@@ -2,7 +2,7 @@
 
 return [
     /** كلمة المرور الافتراضية لحسابات أولياء الأمور الجدد */
-    'default_password' => env('PARENT_DEFAULT_PASSWORD', 'Sana@2025'),
+    'default_password' => env('PARENT_DEFAULT_PASSWORD', 'Math2Go@2026'),
 
     /** ألوان لوحة ولي الأمر (teal + amber) */
     'colors' => [

@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Sana",
-  "short_name": "Sana",
+  "name": "math2go",
+  "short_name": "math2go",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

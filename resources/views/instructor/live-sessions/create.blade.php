@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('إنشاء جلسة بث مباشر - ') . config('app.name', 'Sana'))
+@section('title', __('إنشاء جلسة بث مباشر - ') . config('app.name', 'math2go'))
 @section('header', __('إنشاء جلسة بث مباشر'))
 
 @push('styles')

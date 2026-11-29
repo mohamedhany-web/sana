@@ -18,14 +18,14 @@
         --edu-accent-light: {{ $c['yellow_light'] }};
         --edu-accent-rgb: {{ $c['yellow_rgb'] }};
 
-        --edu-navy: #0f172a;
-        --edu-text: #1e293b;
-        --edu-muted: #64748b;
-        --edu-bg: #f8fafc;
+        --edu-navy: #111827;
+        --edu-text: #111827;
+        --edu-muted: #6B7280;
+        --edu-bg: #FAFBFC;
         --edu-radius: 24px;
-        --edu-radius-sm: 16px;
-        --edu-shadow: 0 12px 40px -12px rgba({{ $c['blue_rgb'] }}, 0.22);
-        --edu-font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-        --edu-gradient-cta: linear-gradient(135deg, {{ $c['blue'] }} 0%, {{ $c['purple'] }} 55%, #5b8ef5 100%);
-        --edu-gradient-auth: linear-gradient(145deg, #0b1f3a 0%, {{ $c['blue'] }} 42%, {{ $c['purple'] }} 100%);
+        --edu-radius-sm: 14px;
+        --edu-shadow: 0 12px 40px -12px rgba(17, 24, 39, 0.22);
+        --edu-font: 'Rubik', system-ui, sans-serif;
+        --edu-gradient-cta: linear-gradient(135deg, #111827 0%, #030712 100%);
+        --edu-gradient-auth: linear-gradient(145deg, #FAFBFC 0%, #FFFFFF 100%);
     }

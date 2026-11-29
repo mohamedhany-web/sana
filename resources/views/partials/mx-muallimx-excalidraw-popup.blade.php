@@ -1,4 +1,4 @@
-{{-- نفس سبورة Sana Classroom (Excalidraw) — نافذة منبثقة كبيرة --}}
+{{-- نفس سبورة math2go Classroom (Excalidraw) — نافذة منبثقة كبيرة --}}
 @php
     $mxWbUiMode = $mxWbUiMode ?? 'full';
 @endphp
@@ -16,6 +16,18 @@
         box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9), 0 0 0 4px rgba(34, 211, 238, 0.35);
     }
     #wb-popup-stage { min-height: 50vh; }
+    @media (max-width: 640px) {
+        #wb-popup.is-open { padding: 0; align-items: stretch; }
+        #wb-popup-panel {
+            max-width: 100vw !important;
+            width: 100vw !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            border-radius: 0 !important;
+            border: 0 !important;
+        }
+        #wb-popup-stage { min-height: 0; }
+    }
     .mx-excalidraw-host {
         position: absolute;
         inset: 0;
@@ -25,65 +37,65 @@
     .mx-excalidraw-host .excalidraw {
         --color-surface-lowest: #0f172a;
     }
-    .mx-Sana-whiteboard .excalidraw .layer-ui__library,
-    .mx-Sana-whiteboard .excalidraw .layer-ui__library-message,
-    .mx-Sana-whiteboard .excalidraw .library-menu,
-    .mx-Sana-whiteboard .excalidraw .library-menu-dropdown-container,
-    .mx-Sana-whiteboard .excalidraw .library-menu-dropdown-container--in-heading,
-    .mx-Sana-whiteboard .excalidraw .library-menu-items-container,
-    .mx-Sana-whiteboard .excalidraw .library-menu-control-buttons,
-    .mx-Sana-whiteboard .excalidraw .library-menu-control-buttons--at-bottom,
-    .mx-Sana-whiteboard .excalidraw .library-menu-browse-button,
-    .mx-Sana-whiteboard .excalidraw .library-menu-items-private-library-container,
-    .mx-Sana-whiteboard .excalidraw .library-actions-counter,
-    .mx-Sana-whiteboard .excalidraw .single-library-item,
-    .mx-Sana-whiteboard .excalidraw .single-library-item-wrapper,
-    .mx-Sana-whiteboard .excalidraw .library-unit,
-    .mx-Sana-whiteboard .excalidraw .selected-library-items,
-    .mx-Sana-whiteboard .excalidraw [class*="publish-library"] {
+    .mx-m2g-whiteboard .excalidraw .layer-ui__library,
+    .mx-m2g-whiteboard .excalidraw .layer-ui__library-message,
+    .mx-m2g-whiteboard .excalidraw .library-menu,
+    .mx-m2g-whiteboard .excalidraw .library-menu-dropdown-container,
+    .mx-m2g-whiteboard .excalidraw .library-menu-dropdown-container--in-heading,
+    .mx-m2g-whiteboard .excalidraw .library-menu-items-container,
+    .mx-m2g-whiteboard .excalidraw .library-menu-control-buttons,
+    .mx-m2g-whiteboard .excalidraw .library-menu-control-buttons--at-bottom,
+    .mx-m2g-whiteboard .excalidraw .library-menu-browse-button,
+    .mx-m2g-whiteboard .excalidraw .library-menu-items-private-library-container,
+    .mx-m2g-whiteboard .excalidraw .library-actions-counter,
+    .mx-m2g-whiteboard .excalidraw .single-library-item,
+    .mx-m2g-whiteboard .excalidraw .single-library-item-wrapper,
+    .mx-m2g-whiteboard .excalidraw .library-unit,
+    .mx-m2g-whiteboard .excalidraw .selected-library-items,
+    .mx-m2g-whiteboard .excalidraw [class*="publish-library"] {
         display: none !important;
         visibility: hidden !important;
         pointer-events: none !important;
     }
-    .mx-Sana-whiteboard .excalidraw .dropdown-menu a.dropdown-menu-item[href^="http://"],
-    .mx-Sana-whiteboard .excalidraw .dropdown-menu a.dropdown-menu-item[href^="https://"] {
+    .mx-m2g-whiteboard .excalidraw .dropdown-menu a.dropdown-menu-item[href^="http://"],
+    .mx-m2g-whiteboard .excalidraw .dropdown-menu a.dropdown-menu-item[href^="https://"] {
         display: none !important;
         visibility: hidden !important;
         pointer-events: none !important;
     }
-    .mx-Sana-whiteboard .excalidraw .dropdown-menu .dropdown-menu-group:has(a.dropdown-menu-item[href^="http"]) {
+    .mx-m2g-whiteboard .excalidraw .dropdown-menu .dropdown-menu-group:has(a.dropdown-menu-item[href^="http"]) {
         display: none !important;
     }
-    .mx-Sana-whiteboard .excalidraw .dropdown-menu .dropdown-menu-group:has(a.dropdown-menu-item[href^="https"]) {
+    .mx-m2g-whiteboard .excalidraw .dropdown-menu .dropdown-menu-group:has(a.dropdown-menu-item[href^="https"]) {
         display: none !important;
     }
-    .mx-Sana-whiteboard .excalidraw .HelpDialog__header {
+    .mx-m2g-whiteboard .excalidraw .HelpDialog__header {
         display: none !important;
     }
-    .mx-Sana-whiteboard .excalidraw [data-testid="collab-button"] {
-        display: none !important;
-        pointer-events: none !important;
-    }
-    .mx-Sana-whiteboard .excalidraw .ExcalidrawLogo,
-    .mx-Sana-whiteboard .excalidraw .welcome-screen-center__logo {
+    .mx-m2g-whiteboard .excalidraw [data-testid="collab-button"] {
         display: none !important;
         pointer-events: none !important;
     }
-    .mx-Sana-whiteboard .excalidraw a.welcome-screen-menu-item[href^="http://"],
-    .mx-Sana-whiteboard .excalidraw a.welcome-screen-menu-item[href^="https://"] {
+    .mx-m2g-whiteboard .excalidraw .ExcalidrawLogo,
+    .mx-m2g-whiteboard .excalidraw .welcome-screen-center__logo {
         display: none !important;
         pointer-events: none !important;
     }
-    .mx-Sana-whiteboard .excalidraw .ExportDialog a[href^="http://"],
-    .mx-Sana-whiteboard .excalidraw .ExportDialog a[href^="https://"],
-    .mx-Sana-whiteboard .excalidraw .ImageExportModal a[href^="http://"],
-    .mx-Sana-whiteboard .excalidraw .ImageExportModal a[href^="https://"],
-    .mx-Sana-whiteboard .excalidraw .OverwriteConfirm a[href^="http://"],
-    .mx-Sana-whiteboard .excalidraw .OverwriteConfirm a[href^="https://"],
-    .mx-Sana-whiteboard .excalidraw [class*="publish-library"] a[href^="http://"],
-    .mx-Sana-whiteboard .excalidraw [class*="publish-library"] a[href^="https://"],
-    .mx-Sana-whiteboard .excalidraw .HelpDialog a[href^="http://"],
-    .mx-Sana-whiteboard .excalidraw .HelpDialog a[href^="https://"] {
+    .mx-m2g-whiteboard .excalidraw a.welcome-screen-menu-item[href^="http://"],
+    .mx-m2g-whiteboard .excalidraw a.welcome-screen-menu-item[href^="https://"] {
+        display: none !important;
+        pointer-events: none !important;
+    }
+    .mx-m2g-whiteboard .excalidraw .ExportDialog a[href^="http://"],
+    .mx-m2g-whiteboard .excalidraw .ExportDialog a[href^="https://"],
+    .mx-m2g-whiteboard .excalidraw .ImageExportModal a[href^="http://"],
+    .mx-m2g-whiteboard .excalidraw .ImageExportModal a[href^="https://"],
+    .mx-m2g-whiteboard .excalidraw .OverwriteConfirm a[href^="http://"],
+    .mx-m2g-whiteboard .excalidraw .OverwriteConfirm a[href^="https://"],
+    .mx-m2g-whiteboard .excalidraw [class*="publish-library"] a[href^="http://"],
+    .mx-m2g-whiteboard .excalidraw [class*="publish-library"] a[href^="https://"],
+    .mx-m2g-whiteboard .excalidraw .HelpDialog a[href^="http://"],
+    .mx-m2g-whiteboard .excalidraw .HelpDialog a[href^="https://"] {
         display: none !important;
         pointer-events: none !important;
         visibility: hidden !important;
@@ -112,7 +124,7 @@
         <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-700 bg-slate-800/95 shrink-0">
             <h2 id="wb-popup-title" class="text-base font-bold text-white m-0 flex items-center gap-2">
                 <i class="fas fa-chalkboard text-amber-400"></i>
-                السبورة التفاعلية — Sana
+                السبورة التفاعلية — math2go
             </h2>
             <div class="flex items-center gap-2">
                 <button type="button" id="btn-wb-popup-fullscreen" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-medium border border-slate-600" title="ملء الشاشة (اخرج بـ Esc)">
@@ -123,7 +135,7 @@
             </div>
         </div>
         <div id="wb-popup-stage" class="relative flex-1 min-h-0 bg-[#121212]">
-            <div id="mx-excalidraw-root" class="mx-excalidraw-host mx-Sana-whiteboard{{ $mxWbUiMode === 'student_lite' ? ' mx-wb-student-draw-lite' : '' }}" data-view-only="0" data-lang="ar" data-wb-ui-mode="{{ $mxWbUiMode }}"></div>
+            <div id="mx-excalidraw-root" class="mx-excalidraw-host mx-m2g-whiteboard{{ $mxWbUiMode === 'student_lite' ? ' mx-wb-student-draw-lite' : '' }}" data-view-only="0" data-lang="ar" data-wb-ui-mode="{{ $mxWbUiMode }}"></div>
             <div id="mx-excalidraw-loading" class="mx-excalidraw-loading">جاري تحميل السبورة التفاعلية…</div>
         </div>
         <div id="wb-popup-toolbar" class="flex flex-wrap items-center justify-center gap-2 px-4 py-2.5 border-t border-slate-700 bg-slate-800/95 shrink-0">
@@ -131,7 +143,7 @@
                 @if($mxWbUiMode === 'student_lite')
                 <strong class="text-slate-200">وضع المشارك</strong> — قلم رسم، ممحاة، ويد لتحريك اللوحة. الرسم محلي على جهازك.
                 @else
-                <strong class="text-slate-200">نفس السبورة المستخدمة في Sana Classroom</strong> — أشكال، نص، تصدير PNG/SVG من القائمة. الرسم محلي على جهازك.
+                <strong class="text-slate-200">نفس السبورة المستخدمة في math2go Classroom</strong> — أشكال، نص، تصدير PNG/SVG من القائمة. الرسم محلي على جهازك.
                 @endif
             </span>
         </div>
@@ -239,7 +251,7 @@
         return excVendorPromise;
     }
 
-    function mountSanaExcalidrawOnce() {
+    function mountM2GExcalidrawOnce() {
         if (excMounted) return Promise.resolve();
         if (excMountPromise) return excMountPromise;
         if (!excRoot) return Promise.reject(new Error('no excalidraw root'));
@@ -295,14 +307,14 @@
                             var props = {
                                 viewModeEnabled: viewOnly,
                                 excalidrawAPI: function (api) {
-                                    window.__mxSanaExcalidrawAPI = api;
-                                    if (typeof window.__sanaLiveKitWbOnReady === 'function') {
-                                        try { window.__sanaLiveKitWbOnReady(api); } catch (e) {}
+                                    window.__mxM2GExcalidrawAPI = api;
+                                    if (typeof window.__m2gLiveKitWbOnReady === 'function') {
+                                        try { window.__m2gLiveKitWbOnReady(api); } catch (e) {}
                                     }
                                 },
                                 onChange: function () {
-                                    if (typeof window.__sanaLiveKitWbOnChange === 'function') {
-                                        try { window.__sanaLiveKitWbOnChange(); } catch (e) {}
+                                    if (typeof window.__m2gLiveKitWbOnChange === 'function') {
+                                        try { window.__m2gLiveKitWbOnChange(); } catch (e) {}
                                     }
                                 },
                             };
@@ -348,7 +360,7 @@
     var wbCtx = null;
 
     function mergeExcalidrawToMain(done) {
-        var api = window.__mxSanaExcalidrawAPI;
+        var api = window.__mxM2GExcalidrawAPI;
         if (!api || !wbCanvas || !wbCtx) {
             if (done) done();
             return;
@@ -367,11 +379,11 @@
         wbPopup.classList.add('is-open');
         wbPopup.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        mountSanaExcalidrawOnce().then(function () {
+        mountM2GExcalidrawOnce().then(function () {
             setTimeout(nudgeExcalidrawLayout, 80);
             setTimeout(nudgeExcalidrawLayout, 400);
-            if (typeof window.__sanaLiveKitWbOnOpen === 'function') {
-                try { window.__sanaLiveKitWbOnOpen(opts); } catch (e) {}
+            if (typeof window.__m2gLiveKitWbOnOpen === 'function') {
+                try { window.__m2gLiveKitWbOnOpen(opts); } catch (e) {}
             }
         }).catch(function () {});
     }
@@ -406,8 +418,8 @@
                 }
             }
             wbPopupClosing = false;
-            if (typeof window.__sanaLiveKitWbOnClose === 'function') {
-                try { window.__sanaLiveKitWbOnClose(); } catch (e) {}
+            if (typeof window.__m2gLiveKitWbOnClose === 'function') {
+                try { window.__m2gLiveKitWbOnClose(); } catch (e) {}
             }
         }
 
@@ -430,9 +442,9 @@
         }
     }
 
-    window.__mxSanaCloseWhiteboardPopup = closeWbPopup;
-    window.__mxSanaOpenWhiteboardPopup = openWbPopup;
-    window.__mxSanaPreloadWhiteboard = function () {
+    window.__mxM2GCloseWhiteboardPopup = closeWbPopup;
+    window.__mxM2GOpenWhiteboardPopup = openWbPopup;
+    window.__mxM2GPreloadWhiteboard = function () {
         return ensureExcalidrawVendorLoaded().catch(function () {});
     };
 

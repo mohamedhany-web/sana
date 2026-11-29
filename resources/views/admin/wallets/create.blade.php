@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'إضافة محفظة جديدة - ' . config('app.name', 'Sana'))
+@section('title', 'إضافة محفظة جديدة - ' . config('app.name', 'math2go'))
 @section('header', __('إضافة محفظة جديدة'))
 
 @section('content')
@@ -13,7 +13,7 @@
                 </div>
                 <div>
                     <h2 class="text-xl font-black text-slate-900">إضافة محفظة جديدة</h2>
-                    <p class="text-xs text-slate-600">إعداد محفظة للدفع أو التحويل (فودافون كاش، إنستا باي، تحويل بنكي، إلخ).</p>
+                    <p class="text-xs text-slate-600">حساب استلام للمنصة يظهر للعملاء عند الشراء اليدوي (محفظة تحويل أو حساب بنكي).</p>
                 </div>
             </div>
             <a href="{{ route('admin.wallets.index') }}" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors">

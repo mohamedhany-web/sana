@@ -21,7 +21,7 @@ final class PublicSiteCta
 
     public static function assessmentUrl(): string
     {
-        return route('register', ['account_type' => 'student']);
+        return route('public.courses');
     }
 
     public static function familiesPathUrl(): string

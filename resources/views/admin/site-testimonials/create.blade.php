@@ -56,12 +56,10 @@
 
                         <template x-if="type === 'image'">
                             <div class="space-y-5">
-                                <div class="admin-field">
-                                    <label>صورة الشهادة <span class="text-rose-500">*</span></label>
-                                    <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-file-input">
-                                    <p class="admin-field-hint">jpg, png, webp, gif — حتى 10 ميجابايت.</p>
-                                    @error('image')<p class="text-rose-600 text-xs mt-1.5 font-medium">{{ $message }}</p>@enderror
-                                </div>
+                                @include('admin.site-testimonials.partials.image-cropper', [
+                                    'required' => true,
+                                    'inputName' => 'image',
+                                ])
                                 <div class="admin-field">
                                     <label>وصف قصير تحت الصورة (اختياري)</label>
                                     <textarea name="body" rows="3" class="admin-textarea">{{ old('body') }}</textarea>
@@ -107,7 +105,8 @@
                         <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-xs text-slate-600 leading-6">
                             <p class="font-bold text-slate-800 mb-2"><i class="fas fa-lightbulb text-amber-500 ml-1"></i> نصائح</p>
                             <ul class="list-disc list-inside space-y-1">
-                                <li>الآراء النشطة فقط تظهر للزوار.</li>
+                                <li>الآراء النشطة تظهر في كارسول الرئيسية + صفحة الآراء.</li>
+                                <li>اختَر مقاس الصورة قبل الرفع؛ النظام يقصّها تلقائيًا.</li>
                                 <li>صفحة المعاينة: <a href="{{ route('public.testimonials') }}" target="_blank" rel="noopener" class="font-semibold" style="color: var(--admin-primary);">/testimonials</a></li>
                             </ul>
                         </div>

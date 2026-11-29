@@ -17,8 +17,8 @@ class ResetPasswordNotification extends BaseResetPassword
         $expire = (int) config('auth.passwords.'.config('auth.defaults.passwords').'.expire', 60);
 
         return (new MailMessage)
-            ->from(config('mail.from.address', 'info@sanaedu.com'), config('mail.from.name', config('app.name')))
-            ->subject('إعادة تعيين كلمة المرور — '.config('app.name', 'Sana'))
+            ->from(config('mail.from.address', 'info@math2goedu.com'), config('mail.from.name', config('app.name')))
+            ->subject('إعادة تعيين كلمة المرور — '.config('app.name', 'math2go'))
             ->view('emails.reset-password', [
                 'url' => $url,
                 'user' => $notifiable,

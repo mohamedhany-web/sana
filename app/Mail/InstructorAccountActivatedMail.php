@@ -21,13 +21,13 @@ class InstructorAccountActivatedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $from = config('mail.from.address', 'info@sanaedu.com');
-        $name = config('mail.from.name', config('app.name', 'Sana'));
+        $from = config('mail.from.address', 'info@math2goedu.com');
+        $name = config('mail.from.name', config('app.name', 'math2go'));
 
         return new Envelope(
             from: new Address($from, $name),
             replyTo: [new Address($from, $name)],
-            subject: 'تم تفعيل حسابك كمعلم في '.config('app.name', 'أكاديمية سنا'),
+            subject: 'تم تفعيل حسابك كمعلم في '.config('app.name', 'منصة math2go'),
         );
     }
 

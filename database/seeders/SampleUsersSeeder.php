@@ -23,7 +23,7 @@ class SampleUsersSeeder extends Seeder
             ['phone' => '0500000000'],
             [
                 'name' => 'المدير العام',
-                'email' => 'admin@sana.test',
+                'email' => 'admin@math2go.test',
                 'password' => Hash::make('password123'),
                 'role' => 'admin',
                 'is_active' => true,
@@ -34,7 +34,7 @@ class SampleUsersSeeder extends Seeder
             ['phone' => '0500000001'],
             [
                 'name' => 'أحمد المدرب',
-                'email' => 'instructor@sana.test',
+                'email' => 'instructor@math2go.test',
                 'password' => Hash::make('password123'),
                 'role' => 'teacher',
                 'is_active' => true,
@@ -46,7 +46,7 @@ class SampleUsersSeeder extends Seeder
             ['phone' => '0500000002'],
             [
                 'name' => 'فاطمة الطالبة',
-                'email' => 'student@sana.test',
+                'email' => 'student@math2go.test',
                 'password' => Hash::make('password123'),
                 'role' => 'student',
                 'is_active' => true,
@@ -54,6 +54,6 @@ class SampleUsersSeeder extends Seeder
         );
 
         $this->command->info('✅ تم إنشاء المستخدمين التجريبيين.');
-        $this->command->info('   admin@sana.test / instructor@sana.test / student@sana.test — كلمة المرور: password123');
+        $this->command->info('   admin@math2go.test / instructor@math2go.test / student@math2go.test — كلمة المرور: password123');
     }
 }

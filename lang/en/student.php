@@ -414,7 +414,7 @@ return [
         'preview_hint_short' => 'Context and prompt are always built; when the AI assistant is enabled in project settings, generation runs and the reply appears below.',
         'layer3_title' => 'Prompt template (AI assistant)',
         'layer3_note' => 'This is the text sent to the model. When GEMINI_API_KEY is set in .env, generation runs automatically.',
-        'Sana_ai_reply_title' => 'AI assistant reply',
+        'm2g_ai_reply_title' => 'AI assistant reply',
         'ai_error_generic' => 'Could not get an AI assistant response. If setup is correct, check logs or enable APP_DEBUG for details; run php artisan config:clear after .env changes.',
         'ai_error_quota' => 'Usage limit exceeded or the current model is not available on your plan. Update GEMINI_MODEL in .env (see .env.example), run php artisan config:clear, and check your provider usage dashboard.',
         'ai_error_auth' => 'The request was rejected (invalid or restricted API key). Fix GEMINI_API_KEY in .env (no quotes/spaces), then php artisan config:clear.',

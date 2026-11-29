@@ -32,7 +32,7 @@
                                 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" class="card">
                                     <tr>
                                         <td class="header">
-                                            <p class="brand">{{ config('app.name', 'Sana') }}</p>
+                                            <p class="brand">{{ config('app.name', 'math2go') }}</p>
                                             <p class="sub">إشعار من المنصة</p>
                                         </td>
                                     </tr>
@@ -50,7 +50,7 @@
                                     </tr>
                                     <tr>
                                         <td class="footer">
-                                            <p class="footer-text">هذه الرسالة من <a href="{{ url('/') }}" class="footer-brand">{{ config('app.name', 'Sana') }}</a>.</p>
+                                            <p class="footer-text">هذه الرسالة من <a href="{{ url('/') }}" class="footer-brand">{{ config('app.name', 'math2go') }}</a>.</p>
                                         </td>
                                     </tr>
                                 </table>

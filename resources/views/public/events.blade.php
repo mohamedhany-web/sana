@@ -1,65 +1,100 @@
-@extends('layouts.public')
+@php
+    $brand = config('app.name', 'math2go');
+    $tr = fn (string $key) => str_replace(':brand', $brand, __('m2g_home.'.$key));
+    $timeline = __('m2g_about.timeline');
+    $metrics = __('m2g_about.metrics');
+    $htmlLang = $htmlLang ?? (str_starts_with((string) app()->getLocale(), 'en') ? 'en' : 'ar');
+    $htmlDir = $htmlDir ?? ($htmlLang === 'en' ? 'ltr' : 'rtl');
+@endphp
+<!DOCTYPE html>
+<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+    <title>{{ __('public.events_page_title') }} ? {{ $brand }}</title>
+    <meta name="description" content="{{ $metrics['launch_sub'] }}">
+    <meta name="theme-color" content="#2A1050">
+    <link rel="canonical" href="{{ url('/events') }}">
+    @include('partials.favicon-links')
+    @include('partials.seo-jsonld', ['jsonldType' => 'website'])
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    @include('partials.rtl-base')
+    @include('landing.m2g.theme')
+    @include('landing.m2g.courses-catalog-theme')
+    @include('landing.m2g.subpages-theme')
+</head>
+<body class="m2g-sub m2g-pub-home m2g-pub-courses-page">
 
-@section('title', __('public.events_page_title') . ' - ' . __('public.site_suffix'))
-@section('meta_description', '??????? ?????? ???? Sana — ??? ???? ????? ??????? ????? ??????? ????????.')
-@section('meta_keywords', '???????, ?????, ??? ???, Sana, ????? ??????')
-@section('canonical_url', url('/events'))
+<div id="m2g-pub-scroll-progress"></div>
+@include('landing.m2g.navbar')
 
-@section('content')
-<!-- Hero Section -->
-<section class="hero-gradient min-h-[50vh] flex items-center relative overflow-hidden pt-28" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.85) 25%, rgba(14, 165, 233, 0.7) 50%, rgba(14, 165, 233, 0.75) 75%, rgba(2, 132, 199, 0.8) 100%);">
-    <div class="container mx-auto px-4 text-center relative z-10">
-        <h1 class="text-5xl md:text-6xl font-black text-white leading-tight mb-6 fade-in" style="text-shadow: 0 4px 16px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.6), 0 0 12px rgba(14, 165, 233, 0.4);">
-            ????????? ????????
-        </h1>
-        <p class="text-xl md:text-2xl text-white mb-10 fade-in font-semibold" style="text-shadow: 0 3px 12px rgba(0,0,0,0.7), 0 1px 6px rgba(0,0,0,0.5), 0 0 8px rgba(14, 165, 233, 0.3);">
-            ???? ??? ????????? ???????
-        </p>
-    </div>
-</section>
+<main class="m2g-pub-sub-page">
 
-<!-- Events -->
-<section class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto space-y-6">
-            @for($i = 1; $i <= 5; $i++)
-            <div class="bg-gradient-to-br from-white to-sky-50 rounded-xl shadow-lg p-6 border-r-4 border-sky-500 card-hover">
-                <div class="flex items-start justify-between flex-wrap gap-4">
-                    <div class="flex-1">
-                        <div class="flex items-center mb-2 flex-wrap gap-3">
-                            <div class="bg-sky-100 text-sky-600 px-4 py-2 rounded-full text-sm font-bold">
-                                {{ \Carbon\Carbon::now()->addDays($i * 7)->format('d M') }}
-                            </div>
-                            <span class="text-gray-500 text-sm flex items-center">
-                                <i class="fas fa-clock ml-1"></i>
-                                {{ 10 + $i * 2 }}:00 ??????
-                            </span>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">
-                            ?????? {{ $i }}: ????? ????????
-                        </h3>
-                        <p class="text-gray-600 mb-4">
-                            ??? ?????? ???????? ??? ???? ?????? ?? ??? ?????? ?? ?????? ?????????.
-                        </p>
-                        <div class="flex items-center space-x-4 space-x-reverse flex-wrap gap-2">
-                            <span class="text-sm text-gray-500 flex items-center">
-                                <i class="fas fa-users ml-1"></i>
-                                {{ 20 + $i * 5 }} ?????
-                            </span>
-                            <span class="text-sm text-gray-500 flex items-center">
-                                <i class="fas fa-map-marker-alt ml-1"></i>
-                                ???????
-                            </span>
-                        </div>
-                    </div>
-                    <a href="#" class="btn-primary whitespace-nowrap">
-                        ??? ????
+<section class="m2g-pub-sub-hero">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-sub-hero__grid m2g-pub-reveal">
+            <div class="m2g-pub-sub-hero__content">
+                <nav class="m2g-pub-sub-hero__breadcrumb" aria-label="{{ __('public.breadcrumb_aria') }}">
+                    <a href="{{ route('home') }}">{{ $tr('nav.home') }}</a>
+                    <i class="fas fa-chevron-left" style="font-size:10px;opacity:.5"></i>
+                    <span>{{ __('public.events_page_title') }}</span>
+                </nav>
+                <span class="m2g-pub-sub-hero__eyebrow"><i class="fas fa-calendar-days"></i> {{ $metrics['launch_title'] }}</span>
+                <h1 class="m2g-pub-sub-hero__title">
+                    {{ __('public.events_page_title') }}
+                    <span class="hl">{{ $brand }}</span>
+                </h1>
+                <p class="m2g-pub-sub-hero__sub">{{ str_replace(':brand', $brand, $metrics['launch_sub']) }}</p>
+                <div class="m2g-pub-sub-hero__actions">
+                    <a href="{{ route('public.pricing') }}" class="m2g-pub-btn m2g-pub-btn--yellow">
+                        <i class="fas fa-layer-group"></i> {{ $tr('platform.cta_services') }}
+                    </a>
+                    <a href="{{ route('public.contact') }}" class="m2g-pub-btn m2g-pub-btn--white-outline">
+                        <i class="fas fa-envelope"></i> {{ __('public.contact_page_title') }}
                     </a>
                 </div>
             </div>
-            @endfor
         </div>
     </div>
 </section>
-@endsection
 
+<section class="m2g-pub-section">
+    <div class="m2g-pub-container">
+        <div class="m2g-pub-head m2g-pub-head--center m2g-pub-reveal" style="margin-bottom:32px">
+            <h2 class="m2g-pub-head__title">{{ __('m2g_about.story.eyebrow') }}</h2>
+            <span class="m2g-pub-head__line"></span>
+            <p class="m2g-pub-head__sub">{{ __('m2g_about.story.vision') }}</p>
+        </div>
+        <div class="m2g-pub-cert-steps m2g-pub-reveal">
+            @foreach($timeline as $item)
+            <article class="m2g-pub-cert-step">
+                <span class="m2g-pub-cert-step__num">{{ $loop->iteration }}</span>
+                <span class="m2g-pub-cert-step__icon"><i class="fas fa-calendar-check"></i></span>
+                <strong>{{ $item['title'] }}</strong>
+                <p><span style="color:var(--teal);font-weight:800">{{ $item['year'] }}</span> ? {{ $item['desc'] }}</p>
+            </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="m2g-pub-sub-final">
+    <div class="m2g-pub-container m2g-pub-reveal">
+        <div class="m2g-pub-sub-final__box">
+            <h2>{{ __('public.how_it_works_packages_title') }}</h2>
+            <p>{{ __('public.how_it_works_packages_desc') }}</p>
+            <div class="m2g-pub-sub-final__actions">
+                <a href="{{ route('public.how_it_works') }}" class="m2g-pub-btn m2g-pub-btn--yellow"><i class="fas fa-route"></i> {{ __('public.how_it_works_page_title') }}</a>
+                <a href="{{ route('public.faq') }}" class="m2g-pub-btn m2g-pub-btn--ghost-light"><i class="fas fa-circle-question"></i> {{ __('public.faq_page_title') }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+@include('landing.m2g.footer')
+@include('landing.m2g.scripts')
+@include('partials.pwa-service-worker')
+</body>
+</html>

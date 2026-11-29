@@ -1,6 +1,6 @@
 <?php
 
-$src = $argv[1] ?? __DIR__ . '/../public/img/sanua/hero-boy.png';
+$src = $argv[1] ?? __DIR__ . '/../public/img/m2g/hero-boy.png';
 $dst = $argv[2] ?? $src;
 
 if (! is_file($src)) {

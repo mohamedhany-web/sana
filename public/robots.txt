@@ -1,4 +1,4 @@
-# robots.txt — Sana Platform
+# robots.txt — math2go Platform
 # حدّث عنوان Sitemap ليطابق نطاق الإنتاج (APP_URL)
 
 User-agent: *

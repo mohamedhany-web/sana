@@ -69,7 +69,7 @@ class RepairStorageLinkCommand extends Command
         $this->info('جرّب عبر Laravel: '.url($prefix.'/site/admin-panel-logo.png'));
         $this->info('جرّب الهيرو: '.url('/images/hero-intro.png'));
         $this->info('جرّب صور المعلّم: '.url('/images/saudi.png'));
-        $this->info('جرّب شخصية الهيرو: '.url('/img/sanua/imagehome.png'));
+        $this->info('جرّب شخصية الهيرو: '.url('/img/m2g/imagehome.png'));
         $this->comment('تمت مزامنة مجلدات public/images/ و public/img/ إلى كل جذر ويب (public_html).');
 
         if (! CloudStorage::hasPublicBaseUrl()) {
@@ -79,7 +79,7 @@ class RepairStorageLinkCommand extends Command
         $custom = trim((string) env('PUBLIC_WEB_ROOT', ''));
         if ($custom === '' && ! in_array(realpath(base_path('public_html')) ?: '', array_map(static fn ($r) => realpath($r) ?: $r, $roots), true)) {
             $this->comment('إن كان الموقع يُخدم من public_html أضف في .env:');
-            $this->comment('PUBLIC_WEB_ROOT=/home/USER/domains/sanaedu.com/public_html');
+            $this->comment('PUBLIC_WEB_ROOT=/home/USER/domains/math2goedu.com/public_html');
         }
 
         return self::SUCCESS;

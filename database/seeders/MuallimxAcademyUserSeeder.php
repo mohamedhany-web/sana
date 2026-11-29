@@ -23,7 +23,7 @@ class MuallimxAcademyUserSeeder extends Seeder
         $password = Hash::make('password123');
 
         // ─── مدير المنصة (Super Admin) ───
-        $this->upsertUser('admin@sana.test', '0500000000', [
+        $this->upsertUser('admin@math2go.test', '0500000000', [
             'name' => 'مدير المنصة',
             'password' => $password,
             'role' => 'super_admin',
@@ -32,7 +32,7 @@ class MuallimxAcademyUserSeeder extends Seeder
         ]);
 
         // ─── مدير أكاديمي (Super Admin ثاني — صلاحيات إدارية)
-        $this->upsertUser('academy@sana.test', '0500000001', [
+        $this->upsertUser('academy@math2go.test', '0500000001', [
             'name' => 'سارة المديرة الأكاديمية',
             'password' => $password,
             'role' => 'super_admin',
@@ -43,25 +43,25 @@ class MuallimxAcademyUserSeeder extends Seeder
         // ─── مدربون (Instructors) ───
         $instructors = [
             [
-                'email' => 'instructor1@sana.test',
+                'email' => 'instructor1@math2go.test',
                 'phone' => '0500000010',
                 'name' => 'د. أحمد الشمري',
                 'bio' => 'مدرب معتمد في التدريس أونلاين — خبرة 12 سنة. متخصص في تصميم الحصص التفاعلية واستخدام أدوات التعلم الرقمي.',
             ],
             [
-                'email' => 'instructor2@sana.test',
+                'email' => 'instructor2@math2go.test',
                 'phone' => '0500000011',
                 'name' => 'نورة العتيبي',
                 'bio' => 'معلمة لغة عربية أونلاين — تدريب المعلمين على تقديم حصص افتراضية احترافية وبناء البروفايل المهني.',
             ],
             [
-                'email' => 'instructor3@sana.test',
+                'email' => 'instructor3@math2go.test',
                 'phone' => '0500000012',
                 'name' => 'محمد المنصوري',
                 'bio' => 'خبير في أدوات الذكاء الاصطناعي للمعلمين — ورش عملية على تحضير الدروس والأنشطة باستخدام AI.',
             ],
             [
-                'email' => 'instructor4@sana.test',
+                'email' => 'instructor4@math2go.test',
                 'phone' => '0500000013',
                 'name' => 'هدى الكويتية',
                 'bio' => 'مدربة في التسويق للمعلمين والعمل بالدولار — مسارات تعلم للوصول لفرص عمل دولية.',
@@ -96,12 +96,12 @@ class MuallimxAcademyUserSeeder extends Seeder
 
         // ─── طلاب / معلمون متدربون (Students) ───
         $students = [
-            ['email' => 'student1@sana.test', 'phone' => '0500000020', 'name' => 'فاطمة الزهراء'],
-            ['email' => 'student2@sana.test', 'phone' => '0500000021', 'name' => 'عمر الطالب'],
-            ['email' => 'student3@sana.test', 'phone' => '0500000022', 'name' => 'مريم المعلمة المتدربة'],
-            ['email' => 'student4@sana.test', 'phone' => '0500000023', 'name' => 'خالد السعيد'],
-            ['email' => 'student5@sana.test', 'phone' => '0500000024', 'name' => 'لينا أحمد'],
-            ['email' => 'student6@sana.test', 'phone' => '0500000025', 'name' => 'يوسف المعلم'],
+            ['email' => 'student1@math2go.test', 'phone' => '0500000020', 'name' => 'فاطمة الزهراء'],
+            ['email' => 'student2@math2go.test', 'phone' => '0500000021', 'name' => 'عمر الطالب'],
+            ['email' => 'student3@math2go.test', 'phone' => '0500000022', 'name' => 'مريم المعلمة المتدربة'],
+            ['email' => 'student4@math2go.test', 'phone' => '0500000023', 'name' => 'خالد السعيد'],
+            ['email' => 'student5@math2go.test', 'phone' => '0500000024', 'name' => 'لينا أحمد'],
+            ['email' => 'student6@math2go.test', 'phone' => '0500000025', 'name' => 'يوسف المعلم'],
         ];
 
         foreach ($students as $data) {
@@ -117,10 +117,10 @@ class MuallimxAcademyUserSeeder extends Seeder
         $this->command->newLine();
         $this->command->info('📋 بيانات الدخول (كلمة المرور لجميع الحسابات: password123)');
         $this->command->info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-        $this->command->info('👨‍💼 مدير المنصة:     admin@sana.test     — 0500000000');
-        $this->command->info('👩‍💼 مديرة أكاديمية: academy@sana.test   — 0500000001');
-        $this->command->info('👨‍🏫 مدربون:          instructor1@sana.test … instructor4@sana.test');
-        $this->command->info('👩‍🎓 طلاب:            student1@sana.test … student6@sana.test');
+        $this->command->info('👨‍💼 مدير المنصة:     admin@math2go.test     — 0500000000');
+        $this->command->info('👩‍💼 مديرة أكاديمية: academy@math2go.test   — 0500000001');
+        $this->command->info('👨‍🏫 مدربون:          instructor1@math2go.test … instructor4@math2go.test');
+        $this->command->info('👩‍🎓 طلاب:            student1@math2go.test … student6@math2go.test');
         $this->command->info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     }
 

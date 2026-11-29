@@ -64,10 +64,19 @@
             @if($purchase->isPending())
                 <form method="post" action="{{ route('admin.tutor-lessons.hour-purchases.approve', $purchase) }}" class="bg-white border border-emerald-200 rounded-2xl p-5 space-y-3" data-turbo="false">
                     @csrf
-                    <h4 class="font-black text-emerald-800 m-0">قبول وإضافة الساعات</h4>
-                    <p class="text-xs text-slate-600 m-0">ستُضاف <strong>{{ $purchase->hours }}</strong> ساعة إلى رصيد الطالب فوراً.</p>
+                    <h4 class="font-black text-emerald-800 m-0">{{ __('موافقة → فاتورة وتفعيل الساعات') }}</h4>
+                    <p class="text-xs text-slate-600 m-0">{{ __('ستُنشأ فاتورة ومدفوعة، ويُودع المبلغ في حساب الاستلام، وتُضاف') }} <strong>{{ $purchase->hours }}</strong> {{ __('ساعة فوراً.') }}</p>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">{{ __('حساب الاستلام على المنصة') }}</label>
+                        <select name="wallet_id" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" @required(! $purchase->wallet_id)>
+                            <option value="">{{ __('اختر الحساب') }}</option>
+                            @foreach(($platformWallets ?? []) as $pw)
+                                <option value="{{ $pw->id }}" @selected((int) $purchase->wallet_id === (int) $pw->id)>{{ $pw->displayLabel() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                     <textarea name="admin_notes" rows="2" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" placeholder="{{ __('ملاحظات (اختياري)') }}">{{ old('admin_notes') }}</textarea>
-                    <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700">قبول الطلب</button>
+                    <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700">{{ __('موافقة وتفعيل') }}</button>
                 </form>
                 <form method="post" action="{{ route('admin.tutor-lessons.hour-purchases.reject', $purchase) }}" class="bg-white border border-rose-200 rounded-2xl p-5 space-y-3" data-turbo="false">
                     @csrf

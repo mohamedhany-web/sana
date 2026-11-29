@@ -22,7 +22,7 @@
 <div class="wrapper">
     <div class="card">
         <div class="header">
-            <h1>{{ config('app.name', 'Sana') }}</h1>
+            <h1>{{ config('app.name', 'math2go') }}</h1>
             <p>إشعار من مركز الإشعارات</p>
         </div>
         <div class="body">
@@ -34,7 +34,7 @@
             @endif
         </div>
         <div class="footer">
-            وصلك هذا البريد لأن حسابك مسجّل في {{ config('app.name', 'Sana') }}. يمكنك أيضاً مراجعة الإشعار من جرس الإشعارات داخل المنصة.
+            وصلك هذا البريد لأن حسابك مسجّل في {{ config('app.name', 'math2go') }}. يمكنك أيضاً مراجعة الإشعار من جرس الإشعارات داخل المنصة.
         </div>
     </div>
 </div>

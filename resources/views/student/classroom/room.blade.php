@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="{{ config('brand.colors.blue') }}">
-    <title>{{ $meeting->title ?: $meeting->code }} — {{ config('brand.name', 'Sana') }} Classroom</title>
+    <title>{{ $meeting->title ?: $meeting->code }} — {{ config('brand.name', 'math2go') }} Classroom</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     @include('partials.classroom-meeting-theme')
@@ -309,6 +309,7 @@
             #permission-gate .lk-prejoin-panel { padding-top: 1rem; padding-bottom: 1.1rem; }
             #permission-gate .lk-prejoin-desc { margin-bottom: 0.8rem; }
         }
+
         /* ═══ math2go Live Light — شاشة الإذن وما قبل الدخول (تصميم فقط) ═══ */
         #permission-gate {
             background:
@@ -467,71 +468,71 @@
         .classroom-excalidraw-host .excalidraw {
             --color-surface-lowest: #0f172a;
         }
-        /* Sana Whiteboard: مكتبة + روابط وخدمات خارجية داخل واجهة اللوحة */
-        .mx-Sana-whiteboard .excalidraw .layer-ui__library,
-        .mx-Sana-whiteboard .excalidraw .layer-ui__library-message,
-        .mx-Sana-whiteboard .excalidraw .library-menu,
-        .mx-Sana-whiteboard .excalidraw .library-menu-dropdown-container,
-        .mx-Sana-whiteboard .excalidraw .library-menu-dropdown-container--in-heading,
-        .mx-Sana-whiteboard .excalidraw .library-menu-items-container,
-        .mx-Sana-whiteboard .excalidraw .library-menu-control-buttons,
-        .mx-Sana-whiteboard .excalidraw .library-menu-control-buttons--at-bottom,
-        .mx-Sana-whiteboard .excalidraw .library-menu-browse-button,
-        .mx-Sana-whiteboard .excalidraw .library-menu-items-private-library-container,
-        .mx-Sana-whiteboard .excalidraw .library-actions-counter,
-        .mx-Sana-whiteboard .excalidraw .single-library-item,
-        .mx-Sana-whiteboard .excalidraw .single-library-item-wrapper,
-        .mx-Sana-whiteboard .excalidraw .library-unit,
-        .mx-Sana-whiteboard .excalidraw .selected-library-items,
-        .mx-Sana-whiteboard .excalidraw [class*="publish-library"] {
+        /* math2go Whiteboard: مكتبة + روابط وخدمات خارجية داخل واجهة اللوحة */
+        .mx-m2g-whiteboard .excalidraw .layer-ui__library,
+        .mx-m2g-whiteboard .excalidraw .layer-ui__library-message,
+        .mx-m2g-whiteboard .excalidraw .library-menu,
+        .mx-m2g-whiteboard .excalidraw .library-menu-dropdown-container,
+        .mx-m2g-whiteboard .excalidraw .library-menu-dropdown-container--in-heading,
+        .mx-m2g-whiteboard .excalidraw .library-menu-items-container,
+        .mx-m2g-whiteboard .excalidraw .library-menu-control-buttons,
+        .mx-m2g-whiteboard .excalidraw .library-menu-control-buttons--at-bottom,
+        .mx-m2g-whiteboard .excalidraw .library-menu-browse-button,
+        .mx-m2g-whiteboard .excalidraw .library-menu-items-private-library-container,
+        .mx-m2g-whiteboard .excalidraw .library-actions-counter,
+        .mx-m2g-whiteboard .excalidraw .single-library-item,
+        .mx-m2g-whiteboard .excalidraw .single-library-item-wrapper,
+        .mx-m2g-whiteboard .excalidraw .library-unit,
+        .mx-m2g-whiteboard .excalidraw .selected-library-items,
+        .mx-m2g-whiteboard .excalidraw [class*="publish-library"] {
             display: none !important;
             visibility: hidden !important;
             pointer-events: none !important;
         }
         /* قائمة البرغر: روابط خارجية (GitHub / Discord / Twitter …) + عنوان المجموعة */
-        .mx-Sana-whiteboard .excalidraw .dropdown-menu a.dropdown-menu-item[href^="http://"],
-        .mx-Sana-whiteboard .excalidraw .dropdown-menu a.dropdown-menu-item[href^="https://"] {
+        .mx-m2g-whiteboard .excalidraw .dropdown-menu a.dropdown-menu-item[href^="http://"],
+        .mx-m2g-whiteboard .excalidraw .dropdown-menu a.dropdown-menu-item[href^="https://"] {
             display: none !important;
             visibility: hidden !important;
             pointer-events: none !important;
         }
-        .mx-Sana-whiteboard .excalidraw .dropdown-menu .dropdown-menu-group:has(a.dropdown-menu-item[href^="http"]) {
+        .mx-m2g-whiteboard .excalidraw .dropdown-menu .dropdown-menu-group:has(a.dropdown-menu-item[href^="http"]) {
             display: none !important;
         }
-        .mx-Sana-whiteboard .excalidraw .dropdown-menu .dropdown-menu-group:has(a.dropdown-menu-item[href^="https"]) {
+        .mx-m2g-whiteboard .excalidraw .dropdown-menu .dropdown-menu-group:has(a.dropdown-menu-item[href^="https"]) {
             display: none !important;
         }
         /* مساعدة: شريط المدونة والتوثيق وGitHub */
-        .mx-Sana-whiteboard .excalidraw .HelpDialog__header {
+        .mx-m2g-whiteboard .excalidraw .HelpDialog__header {
             display: none !important;
         }
         /* تعاون مباشر (خوادم خارجية) */
-        .mx-Sana-whiteboard .excalidraw [data-testid="collab-button"] {
+        .mx-m2g-whiteboard .excalidraw [data-testid="collab-button"] {
             display: none !important;
             pointer-events: none !important;
         }
         /* شاشة الترحيب: شعار Excalidraw وروابط ترحيب خارجية */
-        .mx-Sana-whiteboard .excalidraw .ExcalidrawLogo,
-        .mx-Sana-whiteboard .excalidraw .welcome-screen-center__logo {
+        .mx-m2g-whiteboard .excalidraw .ExcalidrawLogo,
+        .mx-m2g-whiteboard .excalidraw .welcome-screen-center__logo {
             display: none !important;
             pointer-events: none !important;
         }
-        .mx-Sana-whiteboard .excalidraw a.welcome-screen-menu-item[href^="http://"],
-        .mx-Sana-whiteboard .excalidraw a.welcome-screen-menu-item[href^="https://"] {
+        .mx-m2g-whiteboard .excalidraw a.welcome-screen-menu-item[href^="http://"],
+        .mx-m2g-whiteboard .excalidraw a.welcome-screen-menu-item[href^="https://"] {
             display: none !important;
             pointer-events: none !important;
         }
         /* حوارات محددة: روابط خارجية (بدون لمس نوافذ رابط الشكل على العناصر) */
-        .mx-Sana-whiteboard .excalidraw .ExportDialog a[href^="http://"],
-        .mx-Sana-whiteboard .excalidraw .ExportDialog a[href^="https://"],
-        .mx-Sana-whiteboard .excalidraw .ImageExportModal a[href^="http://"],
-        .mx-Sana-whiteboard .excalidraw .ImageExportModal a[href^="https://"],
-        .mx-Sana-whiteboard .excalidraw .OverwriteConfirm a[href^="http://"],
-        .mx-Sana-whiteboard .excalidraw .OverwriteConfirm a[href^="https://"],
-        .mx-Sana-whiteboard .excalidraw [class*="publish-library"] a[href^="http://"],
-        .mx-Sana-whiteboard .excalidraw [class*="publish-library"] a[href^="https://"],
-        .mx-Sana-whiteboard .excalidraw .HelpDialog a[href^="http://"],
-        .mx-Sana-whiteboard .excalidraw .HelpDialog a[href^="https://"] {
+        .mx-m2g-whiteboard .excalidraw .ExportDialog a[href^="http://"],
+        .mx-m2g-whiteboard .excalidraw .ExportDialog a[href^="https://"],
+        .mx-m2g-whiteboard .excalidraw .ImageExportModal a[href^="http://"],
+        .mx-m2g-whiteboard .excalidraw .ImageExportModal a[href^="https://"],
+        .mx-m2g-whiteboard .excalidraw .OverwriteConfirm a[href^="http://"],
+        .mx-m2g-whiteboard .excalidraw .OverwriteConfirm a[href^="https://"],
+        .mx-m2g-whiteboard .excalidraw [class*="publish-library"] a[href^="http://"],
+        .mx-m2g-whiteboard .excalidraw [class*="publish-library"] a[href^="https://"],
+        .mx-m2g-whiteboard .excalidraw .HelpDialog a[href^="http://"],
+        .mx-m2g-whiteboard .excalidraw .HelpDialog a[href^="https://"] {
             display: none !important;
             pointer-events: none !important;
             visibility: hidden !important;
@@ -557,7 +558,7 @@
     $hideManualRecording = !empty($isLessonMeeting)
         || !empty($serverRecordingActive)
         || str_starts_with((string) $rp, 'instructor.');
-    $platformName = config('brand.name', config('app.name', 'Sana'));
+    $platformName = config('brand.name', config('app.name', 'math2go'));
     $logoUrl = \App\Services\AdminPanelBranding::logoPublicUrl();
     if ($academicObserverMode) {
         $roomExitUrl = $academicObserverExitUrl ?? route('employee.dashboard');
@@ -895,7 +896,7 @@
             : ($livekitExtraBody ?? []),
         'livekitHiddenObserver' => !empty($academicObserverMode) || !empty($livekitHiddenObserver),
         'livekitOnReadyJs' => 'window.hasJoinedConference = true;',
-        'livekitOnLeftJs' => 'if (window.__sanaHostIntentionalLeave) { if (window.isRecording && typeof window.stopBrowserRecording === "function") { window.stopBrowserRecording(); } if (window.roomExitUrl) { window.location.href = window.roomExitUrl; } }',
+        'livekitOnLeftJs' => 'if (window.__m2gHostIntentionalLeave) { if (window.isRecording && typeof window.stopBrowserRecording === "function") { window.stopBrowserRecording(); } if (window.roomExitUrl) { window.location.href = window.roomExitUrl; } }',
     ])
     @php
         $mxBp = rtrim((string) request()->getBasePath(), '/');
@@ -951,7 +952,7 @@
             });
         };
     </script>
-    {{-- Sana Whiteboard: تحميل ديناميكي + أكثر من مسار (Laravel ثم ملفات public المباشرة) --}}
+    {{-- math2go Whiteboard: تحميل ديناميكي + أكثر من مسار (Laravel ثم ملفات public المباشرة) --}}
     <script>
         (function() {
             function __(text) { return text; }
@@ -1299,7 +1300,7 @@
                         .then(function() { return loadScriptSequential(prefix + 'dist/excalidraw.production.min.js'); })
                         .then(function() {
                             if (!window.React || !window.ReactDOM || !getExcalidrawLib()) {
-                                throw new Error('تعذّر تعريف مكوّنات Sana Whiteboard بعد التحميل');
+                                throw new Error('تعذّر تعريف مكوّنات math2go Whiteboard بعد التحميل');
                             }
                         });
                 }
@@ -1325,13 +1326,13 @@
                 excShowLoading(true);
 
                 function failMount(err) {
-                    console.error('[Sana Whiteboard]', err);
+                    console.error('[math2go Whiteboard]', err);
                     excMountPromise = null;
                     excShowLoading(false);
                     if (excLoading) {
                         var detail = (err && err.message) ? String(err.message) : '';
                         if (detail.length > 240) detail = detail.slice(0, 237) + '…';
-                        excLoading.textContent = 'تعذّر تهيئة Sana Whiteboard.' + (detail ? (' ' + detail) : '') + ' — Network: جرّب ‎/mx-vendor/excalidraw/react.production.min.js‎ أو ‎/vendor/excalidraw/…‎ برمز 200.';
+                        excLoading.textContent = 'تعذّر تهيئة math2go Whiteboard.' + (detail ? (' ' + detail) : '') + ' — Network: جرّب ‎/mx-vendor/excalidraw/react.production.min.js‎ أو ‎/vendor/excalidraw/…‎ برمز 200.';
                         excLoading.style.display = 'flex';
                     }
                 }
@@ -1364,7 +1365,7 @@
                                     var createRoot = ReactDOM.createRoot;
                                     // مكوّن اللوحة مُصدَّر كـ React.memo — typeof يكون "object" وليس "function"
                                     if (Excalidraw == null || (typeof Excalidraw !== 'function' && typeof Excalidraw !== 'object')) {
-                                        throw new Error('حزمة Sana Whiteboard غير صالحة (مكوّن اللوحة).');
+                                        throw new Error('حزمة math2go Whiteboard غير صالحة (مكوّن اللوحة).');
                                     }
                                     if (typeof createRoot !== 'function') {
                                         throw new Error('ReactDOM.createRoot غير متاح (تحقق من react-dom 18).');
@@ -2678,9 +2679,9 @@
             if (endMeetingForm && endMeetingBtn) {
                 endMeetingForm.addEventListener('submit', function(e) {
                     if (endMeetingForm.dataset.autoEnding === '1') {
-                        window.__sanaHostIntentionalLeave = true;
-                        if (window.SanaLiveKit && typeof window.SanaLiveKit.markIntentionalLeave === 'function') {
-                            window.SanaLiveKit.markIntentionalLeave();
+                        window.__m2gHostIntentionalLeave = true;
+                        if (window.M2GLiveKit && typeof window.M2GLiveKit.markIntentionalLeave === 'function') {
+                            window.M2GLiveKit.markIntentionalLeave();
                         }
                         if (isRecording) {
                             e.preventDefault();
@@ -2694,9 +2695,9 @@
                         e.preventDefault();
                         return;
                     }
-                    window.__sanaHostIntentionalLeave = true;
-                    if (window.SanaLiveKit && typeof window.SanaLiveKit.markIntentionalLeave === 'function') {
-                        window.SanaLiveKit.markIntentionalLeave();
+                    window.__m2gHostIntentionalLeave = true;
+                    if (window.M2GLiveKit && typeof window.M2GLiveKit.markIntentionalLeave === 'function') {
+                        window.M2GLiveKit.markIntentionalLeave();
                     }
                     if (!isRecording) return;
                     e.preventDefault();
@@ -2992,7 +2993,7 @@
             }
 
             function applyPrejoinPrefsAndJoin(forceNoDevices) {
-                window.__sanaPrejoinPrefs = {
+                window.__m2gPrejoinPrefs = {
                     mute_on_join: forceNoDevices ? true : !prejoinMicOn,
                     video_off_on_join: forceNoDevices ? true : !prejoinCamOn,
                 };
@@ -3074,12 +3075,12 @@
             }
 
             function initJitsi() {
-                if (!window.SanaLiveKit || typeof window.SanaLiveKit.connect !== 'function') {
+                if (!window.M2GLiveKit || typeof window.M2GLiveKit.connect !== 'function') {
                     showError();
                     return;
                 }
                 try {
-                    window.SanaLiveKit.connect().then(function () {
+                    window.M2GLiveKit.connect().then(function () {
                         hasJoinedConference = true;
                         if (typeof resizeWbCanvas === 'function') {
                             setTimeout(resizeWbCanvas, 300);
@@ -3091,12 +3092,12 @@
                     });
                     api = {
                         executeCommand: function (cmd) {
-                            if (cmd === 'hangup' && window.SanaLiveKit) {
-                                window.__sanaHostIntentionalLeave = true;
-                                if (typeof window.SanaLiveKit.markIntentionalLeave === 'function') {
-                                    window.SanaLiveKit.markIntentionalLeave();
+                            if (cmd === 'hangup' && window.M2GLiveKit) {
+                                window.__m2gHostIntentionalLeave = true;
+                                if (typeof window.M2GLiveKit.markIntentionalLeave === 'function') {
+                                    window.M2GLiveKit.markIntentionalLeave();
                                 }
-                                window.SanaLiveKit.disconnect({ intentional: true });
+                                window.M2GLiveKit.disconnect({ intentional: true });
                             }
                         },
                         addEventListener: function () {}
@@ -3166,7 +3167,7 @@
                         timerChipMobile.classList.remove('bg-amber-500/20', 'border-amber-500/30', 'text-amber-200');
                         timerChipMobile.classList.add('bg-rose-600/20', 'border-rose-500/30', 'text-rose-200');
                     }
-                    window.__sanaHostIntentionalLeave = true;
+                    window.__m2gHostIntentionalLeave = true;
                     window.location.href = roomExitUrl;
                     return;
                 }
@@ -3198,9 +3199,18 @@
                 }
                 pingPresence();
                 setInterval(pingPresence, 15000);
-                window.addEventListener('beforeunload', function () {
-                    if (!presenceLeaveUrl) return;
-                    navigator.sendBeacon(presenceLeaveUrl, new Blob([JSON.stringify({ _token: csrfVal })], { type: 'application/json' }));
+                // التبويب الخلفي بيبطّئ التايمر — نبضة فورية لما الصفحة ترجع
+                document.addEventListener('visibilitychange', function () {
+                    if (!document.hidden) pingPresence();
+                });
+                window.addEventListener('online', pingPresence);
+                // leave بس عند مغادرة متعمدة — beforeunload كان بيعلّم المعلم «خرج» مع كل ريفريش/تنقل
+                window.addEventListener('pagehide', function (e) {
+                    if (!presenceLeaveUrl || !window.__m2gHostIntentionalLeave) return;
+                    if (e.persisted) return;
+                    try {
+                        navigator.sendBeacon(presenceLeaveUrl, new Blob([JSON.stringify({ _token: csrfVal })], { type: 'application/json' }));
+                    } catch (err) {}
                 });
             }
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="{{ config('brand.colors.blue') }}">
-    <title>{{ $liveSession->title }} — بث مباشر | {{ config('brand.name', 'Sana') }}</title>
+    <title>{{ $liveSession->title }} — بث مباشر | {{ config('brand.name', 'math2go') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     @include('partials.classroom-meeting-theme')
@@ -17,7 +17,7 @@
     </style>
 </head>
 @php
-    $platformName = config('brand.name', config('app.name', 'Sana'));
+    $platformName = config('brand.name', config('app.name', 'math2go'));
     $logoUrl = \App\Services\AdminPanelBranding::logoPublicUrl();
 @endphp
 <body class="mx-meeting-body">

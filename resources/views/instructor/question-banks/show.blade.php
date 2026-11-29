@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('بنك الأسئلة: ') . $questionBank->title . ' - ' . config('app.name', 'Sana'))
+@section('title', __('بنك الأسئلة: ') . $questionBank->title . ' - ' . config('app.name', 'math2go'))
 @section('header', __('بنك الأسئلة: ') . $questionBank->title)
 
 @push('styles')

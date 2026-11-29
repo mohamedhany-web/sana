@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $label . ' — ' . config('app.name', 'Sana'))
+@section('title', $label . ' — ' . config('app.name', 'math2go'))
 @section('header', $label)
 
 @php
@@ -12,11 +12,11 @@
     $promptText = $preview && is_array($preview) ? (string) ($preview['prompt'] ?? '') : '';
     $gameHtmlUrl = $preview && is_array($preview) ? (string) ($preview['game_html_url'] ?? '') : '';
     $gameStoragePath = $preview && is_array($preview) ? (string) ($preview['game_storage_path'] ?? '') : '';
-    $SanaAiText = $preview && is_array($preview)
-        ? (string) ($preview['Sana_ai_text'] ?? $preview['gemini_text'] ?? '')
+    $M2GAiText = $preview && is_array($preview)
+        ? (string) ($preview['m2g_ai_text'] ?? $preview['gemini_text'] ?? '')
         : '';
-    $SanaAiError = $preview && is_array($preview)
-        ? (string) ($preview['Sana_ai_error'] ?? $preview['gemini_error'] ?? '')
+    $M2GAiError = $preview && is_array($preview)
+        ? (string) ($preview['m2g_ai_error'] ?? $preview['gemini_error'] ?? '')
         : '';
     $requiresCourseSelection = $requiresCourseSelection ?? false;
     $pageHint = $pageHint ?? __('student.full_ai_suite.layer2_hint');
@@ -155,21 +155,21 @@
                 <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{{ data_get($preview, 'context.option_description', '—') }}</p>
             </div>
 
-            @if($SanaAiText !== '')
+            @if($M2GAiText !== '')
                 <div class="rounded-xl border border-emerald-200 bg-emerald-50/90 p-4">
                     <h3 class="text-sm font-semibold text-emerald-900 mb-2 flex items-center gap-2">
                         <i class="fas fa-robot text-emerald-600"></i>
-                        {{ __('student.full_ai_suite.Sana_ai_reply_title') }}
+                        {{ __('student.full_ai_suite.m2g_ai_reply_title') }}
                     </h3>
-                    <div class="text-sm text-gray-900 whitespace-pre-wrap leading-relaxed">{{ $SanaAiText }}</div>
+                    <div class="text-sm text-gray-900 whitespace-pre-wrap leading-relaxed">{{ $M2GAiText }}</div>
                 </div>
-            @elseif($SanaAiError !== '')
+            @elseif($M2GAiError !== '')
                 <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
                     <p class="font-semibold mb-1 flex items-center gap-2">
                         <i class="fas fa-triangle-exclamation"></i>
-                        {{ __('student.full_ai_suite.Sana_ai_reply_title') }}
+                        {{ __('student.full_ai_suite.m2g_ai_reply_title') }}
                     </p>
-                    <p>{{ $SanaAiError }}</p>
+                    <p>{{ $M2GAiError }}</p>
                 </div>
             @endif
 

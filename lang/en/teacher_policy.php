@@ -3,10 +3,10 @@
 return [
     'page_title' => 'Teacher Onboarding Policy',
     'page_subtitle' => 'For applicants joining the platform',
-    'meta_description' => 'Teacher onboarding policy on the Sana platform — official channels, student data confidentiality, and content ownership. Read before submitting your application.',
+    'meta_description' => 'Teacher onboarding policy on the math2go platform — official channels, student data confidentiality, and content ownership. Read before submitting your application.',
     'hero_sub' => 'A document for teachers wishing to join — read it before completing the "Join as a Teacher" application. Agreement to these terms is part of the application form.',
     'applicant_notice' => 'This page is for the teacher onboarding process — not part of the general family and student documentation.',
-    'intro' => 'This policy aims to govern the relationship between teachers and the Sana platform, protect the rights of students and parents, and maintain the confidentiality of platform data.',
+    'intro' => 'This policy aims to govern the relationship between teachers and the math2go platform, protect the rights of students and parents, and maintain the confidentiality of platform data.',
     'intro_commit' => 'Every applicant wishing to join as a teacher is required to review this policy and agree to it as part of the application form.',
 
     'sections' => [

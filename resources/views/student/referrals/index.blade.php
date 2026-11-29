@@ -1,54 +1,54 @@
 @extends('layouts.app')
 
-@section('title', __('student.referrals_title') . ' - ' . config('app.name', 'Sana'))
+@section('title', __('student.referrals_title') . ' - ' . config('app.name', 'math2go'))
 
 @push('styles')
-@include('dashboard.partials.sanua-theme')
+@include('dashboard.partials.m2g-app-theme')
 @endpush
 
 @section('content')
-<div class="sanua-dash">
+<div class="m2g-app-dash">
 
-    <header class="sanua-page-head">
+    <header class="m2g-app-page-head">
         <div>
-            <h1 class="sanua-page-head__title">{{ __('student.referrals_title') }}</h1>
-            <p class="sanua-page-head__sub">{{ __('student.referrals_subtitle') }}</p>
+            <h1 class="m2g-app-page-head__title">{{ __('student.referrals_title') }}</h1>
+            <p class="m2g-app-page-head__sub">{{ __('student.referrals_subtitle') }}</p>
         </div>
     </header>
 
-    <div class="sanua-stats-row">
-        <div class="sanua-stat-pill">
-            <span class="sanua-stat-pill__icon sanua-stat-pill__icon--purple" aria-hidden="true">
+    <div class="m2g-app-stats-row">
+        <div class="m2g-app-stat-pill">
+            <span class="m2g-app-stat-pill__icon m2g-app-stat-pill__icon--purple" aria-hidden="true">
                 <i class="fas fa-user-friends"></i>
             </span>
-            <div class="sanua-stat-pill__body">
+            <div class="m2g-app-stat-pill__body">
                 <strong>{{ number_format($stats['total_referrals']) }}</strong>
                 <span>{{ __('student.total_referrals') }}</span>
             </div>
         </div>
-        <div class="sanua-stat-pill">
-            <span class="sanua-stat-pill__icon sanua-stat-pill__icon--green" aria-hidden="true">
+        <div class="m2g-app-stat-pill">
+            <span class="m2g-app-stat-pill__icon m2g-app-stat-pill__icon--green" aria-hidden="true">
                 <i class="fas fa-check-circle"></i>
             </span>
-            <div class="sanua-stat-pill__body">
+            <div class="m2g-app-stat-pill__body">
                 <strong>{{ number_format($stats['completed_referrals']) }}</strong>
                 <span>{{ __('student.completed_referrals') }}</span>
             </div>
         </div>
-        <div class="sanua-stat-pill">
-            <span class="sanua-stat-pill__icon sanua-stat-pill__icon--amber" aria-hidden="true">
+        <div class="m2g-app-stat-pill">
+            <span class="m2g-app-stat-pill__icon m2g-app-stat-pill__icon--amber" aria-hidden="true">
                 <i class="fas fa-hourglass-half"></i>
             </span>
-            <div class="sanua-stat-pill__body">
+            <div class="m2g-app-stat-pill__body">
                 <strong>{{ number_format($stats['pending_referrals']) }}</strong>
                 <span>{{ __('student.pending_referrals') }}</span>
             </div>
         </div>
-        <div class="sanua-stat-pill">
-            <span class="sanua-stat-pill__icon sanua-stat-pill__icon--gold" aria-hidden="true">
+        <div class="m2g-app-stat-pill">
+            <span class="m2g-app-stat-pill__icon m2g-app-stat-pill__icon--gold" aria-hidden="true">
                 <i class="fas fa-gift"></i>
             </span>
-            <div class="sanua-stat-pill__body">
+            <div class="m2g-app-stat-pill__body">
                 <strong>{{ number_format($stats['total_rewards'], 0) }}</strong>
                 <span>{{ __('إجمالي المكافآت') }}</span>
             </div>
@@ -56,7 +56,7 @@
     </div>
 
     @if($activeProgram)
-        <div class="sanua-alert sanua-alert--info">
+        <div class="m2g-app-alert m2g-app-alert--info">
             <i class="fas fa-gift ml-2"></i>
             <strong>{{ __('برنامج:') }} {{ $activeProgram->name }}</strong>
             — خصم للصديق:
@@ -68,50 +68,50 @@
             · مكافأتك عند اكتمال الطلب حسب قواعد البرنامج
         </div>
     @else
-        <div class="sanua-alert sanua-alert--warning">
+        <div class="m2g-app-alert m2g-app-alert--warning">
             <i class="fas fa-exclamation-triangle ml-2"></i>
             لا يوجد برنامج إحالات نشط حالياً. يمكنك نسخ رابطك، لكن لن تُسجَّل إحالات أو مكافآت حتى يفعّل المشرف برنامجاً.
         </div>
     @endif
 
-    <div class="sanua-referral-banner">
-        <h2 class="sanua-page-head__title" style="font-size:1.15rem;margin:0;">{{ __('كود الإحالة الخاص بك') }}</h2>
-        <p class="sanua-page-head__sub" style="margin-top:6px;">{{ __('شارك الكود أو الرابط واحصل على مكافآت') }}</p>
-        <div class="sanua-referral-banner__code">{{ $referralCode }}</div>
-        <div class="sanua-referral-field">
-            <button type="button" onclick="copyReferralCode('{{ $referralCode }}')" class="sanua-referral-btn">
+    <div class="m2g-app-referral-banner">
+        <h2 class="m2g-app-page-head__title" style="font-size:1.15rem;margin:0;">{{ __('كود الإحالة الخاص بك') }}</h2>
+        <p class="m2g-app-page-head__sub" style="margin-top:6px;">{{ __('شارك الكود أو الرابط واحصل على مكافآت') }}</p>
+        <div class="m2g-app-referral-banner__code">{{ $referralCode }}</div>
+        <div class="m2g-app-referral-field">
+            <button type="button" onclick="copyReferralCode('{{ $referralCode }}')" class="m2g-app-referral-btn">
                 <i class="fas fa-copy"></i> نسخ الكود
             </button>
         </div>
-        <p class="sanua-page-head__sub" style="margin-top:16px;margin-bottom:6px;">{{ __('رابط الإحالة') }}</p>
-        <div class="sanua-referral-field">
+        <p class="m2g-app-page-head__sub" style="margin-top:16px;margin-bottom:6px;">{{ __('رابط الإحالة') }}</p>
+        <div class="m2g-app-referral-field">
             <input type="text" id="referralLink" value="{{ $referralLink }}" readonly>
-            <button type="button" onclick="copyReferralLink()" class="sanua-referral-btn sanua-referral-btn--ghost">
+            <button type="button" onclick="copyReferralLink()" class="m2g-app-referral-btn m2g-app-referral-btn--ghost">
                 <i class="fas fa-copy"></i> نسخ
             </button>
             <a href="{{ \App\Support\PublicContactInfo::whatsappShareUrl('سجّل في المنصة عبر رابطي واحصل على خصم: ' . $referralLink) }}"
-               target="_blank" rel="noopener" class="sanua-referral-btn sanua-referral-btn--wa">
+               target="_blank" rel="noopener" class="m2g-app-referral-btn m2g-app-referral-btn--wa">
                 <i class="fab fa-whatsapp"></i> واتساب
             </a>
         </div>
     </div>
 
-    <section class="sanua-section">
-        <div class="sanua-panel">
-            <div class="sanua-panel__head">
+    <section class="m2g-app-section">
+        <div class="m2g-app-panel">
+            <div class="m2g-app-panel__head">
                 <h3>{{ __('كيف يعمل برنامج الإحالات؟') }}</h3>
             </div>
-            <div class="sanua-panel__body">
-                <div class="sanua-steps-grid">
-                    <div class="sanua-step-card">
+            <div class="m2g-app-panel__body">
+                <div class="m2g-app-steps-grid">
+                    <div class="m2g-app-step-card">
                         <h4>1) شارك كود الإحالة</h4>
                         <p>{{ __('انسخ كود الإحالة أو الرابط وشاركه مع أصدقائك.') }}</p>
                     </div>
-                    <div class="sanua-step-card">
+                    <div class="m2g-app-step-card">
                         <h4>2) صديقك يسجّل</h4>
                         <p>{{ __('يفتح') }} <code>/register?ref=كودك</code> {{ __('ويكمل التسجيل.') }}</p>
                     </div>
-                    <div class="sanua-step-card">
+                    <div class="m2g-app-step-card">
                         <h4>3) اكتمال الإحالة</h4>
                         <p>{{ __('عند اعتماد أول طلب شراء للمدعو تُسجَّل الإحالة وتظهر مكافأتك.') }}</p>
                     </div>
@@ -120,15 +120,15 @@
         </div>
     </section>
 
-    <section class="sanua-section">
-        <div class="sanua-panel">
-            <div class="sanua-panel__head">
+    <section class="m2g-app-section">
+        <div class="m2g-app-panel">
+            <div class="m2g-app-panel__head">
                 <h3><i class="fas fa-list ml-1"></i> {{ __('قائمة الإحالات') }}</h3>
             </div>
 
             @if($referrals->count() > 0)
-                <div class="sanua-table-wrap">
-                    <table class="sanua-table">
+                <div class="m2g-app-table-wrap">
+                    <table class="m2g-app-table">
                         <thead>
                             <tr>
                                 <th>{{ __('المستخدم المحال') }}</th>
@@ -147,7 +147,7 @@
                                     </td>
                                     <td>{{ $referral->created_at->format('d/m/Y') }}</td>
                                     <td>
-                                        <span class="sanua-badge {{ $referral->status == 'completed' ? 'sanua-badge--approved' : ($referral->status == 'pending' ? 'sanua-badge--pending' : 'sanua-badge--rejected') }}">
+                                        <span class="m2g-app-badge {{ $referral->status == 'completed' ? 'm2g-app-badge--approved' : ($referral->status == 'pending' ? 'm2g-app-badge--pending' : 'm2g-app-badge--rejected') }}">
                                             @if($referral->status == 'completed') {{ __('مكتملة') }}
                                             @elseif($referral->status == 'pending') {{ __('قيد الانتظار') }}
                                             @else {{ __('ملغاة') }}
@@ -162,11 +162,11 @@
                     </table>
                 </div>
                 @if($referrals->hasPages())
-                    <div class="sanua-pagination">{{ $referrals->links() }}</div>
+                    <div class="m2g-app-pagination">{{ $referrals->links() }}</div>
                 @endif
             @else
-                <div class="sanua-empty" style="box-shadow:none;border:none;">
-                    <div class="sanua-empty__icon"><i class="fas fa-user-friends"></i></div>
+                <div class="m2g-app-empty" style="box-shadow:none;border:none;">
+                    <div class="m2g-app-empty__icon"><i class="fas fa-user-friends"></i></div>
                     <h3>{{ __('لا توجد إحالات حتى الآن') }}</h3>
                     <p>{{ __('ابدأ بمشاركة كود الإحالة مع أصدقائك واحصل على مكافآت.') }}</p>
                 </div>

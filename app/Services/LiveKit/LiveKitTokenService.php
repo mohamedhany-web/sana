@@ -74,7 +74,50 @@ class LiveKitTokenService
             'ttl' => $ttl,
             'mute_on_join' => (bool) ($options['mute_on_join'] ?? false),
             'video_off_on_join' => (bool) ($options['video_off_on_join'] ?? false),
+            'ice_servers' => $this->turnIceServers($identity, $ttl),
         ];
+    }
+
+    /**
+     * بيانات TURN مؤقتة (REST auth لـ coturn) — بتتبعت بس لو LIVEKIT_CUSTOM_TURN=true.
+     *
+     * تحذير: أي ice_servers بتتبعت للمتصفح بتلغي TURN المدمج في LiveKit (اللي السيرفر بيبعته
+     * في join response). لو coturn مش شغال أو السر مختلف، المستخدمين على شبكات بتقفل UDP
+     * مش هيعرفوا يتصلوا خالص. عشان كده الافتراضي: ما نبعتش حاجة ونسيب LiveKit يدير TURN.
+     *
+     * @return array<int, array{urls: array<int, string>, username: string, credential: string}>
+     */
+    protected function turnIceServers(string $identity, int $ttl): array
+    {
+        if (! config('livekit.turn.enabled', false)) {
+            return [];
+        }
+
+        $secret = (string) config('livekit.turn.secret');
+        $base = trim((string) config('livekit.turn.url'));
+        $tls = trim((string) config('livekit.turn.url_tls'));
+        if ($secret === '' || ($base === '' && $tls === '')) {
+            return [];
+        }
+
+        $urls = [];
+        if ($base !== '') {
+            $urls[] = $base.'?transport=udp';
+            $urls[] = $base.'?transport=tcp';
+        }
+        // TURN على TLS: الحل الوحيد للشبكات اللي مش بتسمح غير ببورتات الويب
+        if ($tls !== '') {
+            $urls[] = $tls.'?transport=tcp';
+        }
+
+        $username = (time() + $ttl).':'.$identity;
+        $credential = base64_encode(hash_hmac('sha1', $username, $secret, true));
+
+        return [[
+            'urls' => $urls,
+            'username' => $username,
+            'credential' => $credential,
+        ]];
     }
 
     public function identityForUser(int $userId): string

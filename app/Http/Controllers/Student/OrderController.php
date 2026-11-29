@@ -36,7 +36,7 @@ class OrderController extends Controller
             'wallet_id' => [
                 'nullable',
                 'required_if:payment_method,bank_transfer',
-                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', ['vodafone_cash', 'instapay', 'bank_transfer']),
+                Rule::exists('wallets', 'id')->where('is_active', true)->whereIn('type', Wallet::RECEIVING_TYPES),
             ],
             'wallet_credit' => 'nullable|numeric|min:0',
             'notes' => 'nullable|string|max:500',

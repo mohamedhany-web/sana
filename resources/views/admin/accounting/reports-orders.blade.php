@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', __('الطلبات - التقارير المحاسبية - Sana'))
+@section('title', __('الطلبات - التقارير المحاسبية - math2go'))
 @section('header', __('الطلبات'))
 
 @section('content')
