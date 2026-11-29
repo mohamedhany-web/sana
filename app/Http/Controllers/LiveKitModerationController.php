@@ -16,12 +16,22 @@ use Throwable;
 
 /**
  * تحكم المعلم في الغرفة من السيرفر (مش من المتصفح):
- * كتم مايك/كاميرا مشارك، إيقاف مشاركة شاشته، إخراجه، أو كتم الكل.
+ * كتم/فتح مايك مشارك أو الكل، قفل كاميرا، إيقاف شاشة، إخراج.
  * الصلاحية: صاحب الغرفة فقط (نفس قواعد إصدار توكن HOST).
  */
 class LiveKitModerationController extends Controller
 {
-    protected const ACTIONS = ['mute_audio', 'mute_video', 'stop_screen', 'remove', 'mute_all_audio'];
+    protected const ACTIONS = [
+        'mute_audio',
+        'unmute_audio',
+        'mute_video',
+        'stop_screen',
+        'remove',
+        'mute_all_audio',
+        'unmute_all_audio',
+    ];
+
+    protected const BULK_ACTIONS = ['mute_all_audio', 'unmute_all_audio'];
 
     public function __construct(protected LiveKitRoomService $rooms) {}
 
@@ -73,12 +83,12 @@ class LiveKitModerationController extends Controller
     {
         $data = $request->validate([
             'action' => 'required|string|in:'.implode(',', self::ACTIONS),
-            'identity' => 'required_unless:action,mute_all_audio|nullable|string|max:128',
+            'identity' => 'required_unless:action,'.implode(',', self::BULK_ACTIONS).'|nullable|string|max:128',
         ]);
         $action = $data['action'];
         $identity = (string) ($data['identity'] ?? '');
 
-        if ($action !== 'mute_all_audio') {
+        if (! in_array($action, self::BULK_ACTIONS, true)) {
             if ($identity === $hostIdentity) {
                 return response()->json(['ok' => false, 'message' => __('مش ممكن تطبّق الإجراء ده على نفسك.')], 422);
             }
@@ -96,29 +106,51 @@ class LiveKitModerationController extends Controller
                 return response()->json(['ok' => true, 'action' => $action]);
             }
 
-            if ($action === 'mute_all_audio') {
+            if (in_array($action, self::BULK_ACTIONS, true)) {
+                $muted = $action === 'mute_all_audio';
                 $count = 0;
                 foreach ($client->listParticipants($roomName)->getParticipants() as $p) {
                     $pid = (string) $p->getIdentity();
                     if ($pid === $hostIdentity || $this->isProtectedIdentity($pid)) {
                         continue;
                     }
-                    $count += $this->muteSources($client, $roomName, $p, [TrackSource::MICROPHONE]);
+                    $count += $this->setSourcesMuted($client, $roomName, $p, [TrackSource::MICROPHONE], $muted);
                 }
 
-                return response()->json(['ok' => true, 'action' => $action, 'muted' => $count]);
+                return response()->json([
+                    'ok' => true,
+                    'action' => $action,
+                    'muted' => $muted ? $count : 0,
+                    'unmuted' => $muted ? 0 : $count,
+                    'count' => $count,
+                ]);
             }
 
             $sources = match ($action) {
-                'mute_audio' => [TrackSource::MICROPHONE],
+                'mute_audio', 'unmute_audio' => [TrackSource::MICROPHONE],
                 'mute_video' => [TrackSource::CAMERA],
                 'stop_screen' => [TrackSource::SCREEN_SHARE, TrackSource::SCREEN_SHARE_AUDIO],
             };
+            $muted = ! in_array($action, ['unmute_audio'], true);
             $participant = $client->getParticipant($roomName, $identity);
-            $count = $this->muteSources($client, $roomName, $participant, $sources);
+            $count = $this->setSourcesMuted($client, $roomName, $participant, $sources, $muted);
 
-            return response()->json(['ok' => true, 'action' => $action, 'muted' => $count]);
+            return response()->json([
+                'ok' => true,
+                'action' => $action,
+                'muted' => $muted ? $count : 0,
+                'unmuted' => $muted ? 0 : $count,
+                'count' => $count,
+            ]);
         } catch (Throwable $e) {
+            // LiveKit بيرفض فتح مايك حد عن بُعد إلا لو room.enable_remote_unmute: true في livekit.yaml (الافتراضي false)
+            if (in_array($action, ['unmute_audio', 'unmute_all_audio'], true)
+                && str_contains(strtolower($e->getMessage()), 'remote unmute')) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => __('فتح مايك المشارك عن بُعد مقفول من إعدادات سيرفر البث. اطلب من الطالب يفتح المايك بنفسه.'),
+                ], 409);
+            }
             Log::warning('LiveKit moderation failed', [
                 'room' => $roomName,
                 'action' => $action,
@@ -131,14 +163,23 @@ class LiveKitModerationController extends Controller
     }
 
     /** @param  int[]  $sources */
-    protected function muteSources(RoomServiceClient $client, string $roomName, $participant, array $sources): int
+    protected function setSourcesMuted(RoomServiceClient $client, string $roomName, $participant, array $sources, bool $muted): int
     {
         $count = 0;
         foreach ($participant->getTracks() as $track) {
-            if (! in_array((int) $track->getSource(), $sources, true) || $track->getMuted()) {
+            if (! in_array((int) $track->getSource(), $sources, true)) {
                 continue;
             }
-            $client->mutePublishedTrack($roomName, (string) $participant->getIdentity(), (string) $track->getSid(), true);
+            // كتم: المسارات المفتوحة فقط. فتح: المسارات المكمومة فقط.
+            if ((bool) $track->getMuted() === $muted) {
+                continue;
+            }
+            $client->mutePublishedTrack(
+                $roomName,
+                (string) $participant->getIdentity(),
+                (string) $track->getSid(),
+                $muted
+            );
             $count++;
         }
 

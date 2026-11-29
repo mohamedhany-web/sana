@@ -403,6 +403,10 @@ class LessonRecordingService
         }
 
         if ($error || ($filePath === null && $fileSize <= 0)) {
+            // تسجيل جاهز بالفعل (مثلاً من رفع المتصفح الاحتياطي) ما يتحولش لـ "فشل" بسبب webhook متأخر
+            if ($row->status === LessonSessionRecording::STATUS_READY) {
+                return $row;
+            }
             $row->update([
                 'status' => LessonSessionRecording::STATUS_FAILED,
                 'error_message' => mb_substr((string) ($error ?: 'LiveKit egress ended without a file'), 0, 2000),
@@ -496,7 +500,8 @@ class LessonRecordingService
         ]);
 
         $room = app(LiveKitRoomService::class)->forMeeting($meeting);
-        $info = $this->client()->startRoomCompositeEgress($room, 'grid', $output);
+        // صوت فقط: السيرفر الحالي 2 نواة — تسجيل فيديو RoomComposite بياخد ~3 أنوية وبيفشل مع تزامن أكثر من حصة
+        $info = $this->client()->startRoomCompositeEgress($room, 'grid', $output, null, true);
 
         $egressId = method_exists($info, 'getEgressId') ? (string) $info->getEgressId() : '';
         if ($egressId === '') {
