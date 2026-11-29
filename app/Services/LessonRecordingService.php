@@ -500,8 +500,9 @@ class LessonRecordingService
         ]);
 
         $room = app(LiveKitRoomService::class)->forMeeting($meeting);
-        // صوت فقط: السيرفر الحالي 2 نواة — تسجيل فيديو RoomComposite بياخد ~3 أنوية وبيفشل مع تزامن أكثر من حصة
-        $info = $this->client()->startRoomCompositeEgress($room, 'grid', $output, null, true);
+        // صوت فقط: السيرفر الحالي 2 نواة — تسجيل فيديو RoomComposite بياخد ~3 أنوية وبيفشل مع تزامن أكثر من حصة.
+        // من غير layout: Egress بيسجّل الصوت مباشرة من غير Chrome (تكلفة ~0.5 نواة بدل ~1 نواة مع layout).
+        $info = $this->client()->startRoomCompositeEgress($room, '', $output, null, true);
 
         $egressId = method_exists($info, 'getEgressId') ? (string) $info->getEgressId() : '';
         if ($egressId === '') {
