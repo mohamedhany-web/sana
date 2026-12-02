@@ -114,6 +114,10 @@
                         </button>
                     </div>
                     <p class="mx-join-hint">بالانضمام أنت توافق على استخدام الكاميرا والميكروفون عند الحاجة.</p>
+                    <div id="mx-browser-warn" class="hidden mt-4 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-3 text-right text-xs leading-relaxed text-amber-50">
+                        <p class="font-bold mb-1"><i class="fas fa-exclamation-triangle ml-1"></i> مهم للصوت على الموبايل</p>
+                        <p id="mx-browser-warn-text">افتح الرابط من متصفح Chrome (مش من فيسبوك). لو هتصغّر التليفون: متقفلش الصفحة — خلّيها مفتوحة في الخلفية.</p>
+                    </div>
                 @endif
             </div>
         </div>
@@ -337,6 +341,20 @@
         }
 
         document.getElementById('btn-join').addEventListener('click', startJoin);
+
+        (function showMobileBrowserGuidance() {
+            var warn = document.getElementById('mx-browser-warn');
+            var text = document.getElementById('mx-browser-warn-text');
+            if (!warn) return;
+            var ua = navigator.userAgent || '';
+            var isFb = /FBAN|FBAV|FB_IAB|Instagram|Line\//i.test(ua) || (/\bwv\b/.test(ua) && /Android/i.test(ua));
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+            if (!isFb && !isMobile) return;
+            warn.classList.remove('hidden');
+            if (isFb && text) {
+                text.textContent = 'أنت داخل متصفح فيسبوك/تطبيق — الصوت بيتقطع منه. اضغط ⋮ ثم «فتح في Chrome»، وبعدين ادخل الحصة.';
+            }
+        })();
 
         if (autoJoin) {
             document.addEventListener('DOMContentLoaded', function () {

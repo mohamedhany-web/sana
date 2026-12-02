@@ -1945,6 +1945,113 @@
         wakeLockSentinel = null;
     }
 
+    let mediaSessionArmed = false;
+    let bgPipVideo = null;
+    let bgPersistTipShown = false;
+
+    function setupMediaSession() {
+        // يخلي النظام يعامل الحصة كمشغّل ميديا (إشعار على أندرويد) بدل ما يقتلها بسرعة
+        if (!('mediaSession' in navigator) || mediaSessionArmed) return;
+        mediaSessionArmed = true;
+        try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+                title: document.title || 'حصة مباشرة',
+                artist: @json(config('brand.name', 'math2go')),
+                album: 'اجتماع مباشر',
+            });
+            navigator.mediaSession.playbackState = 'playing';
+            ['play', 'pause', 'stop'].forEach((action) => {
+                try {
+                    navigator.mediaSession.setActionHandler(action, () => {
+                        if (action === 'stop') return;
+                        restoreAudioPlayback({ silent: true });
+                    });
+                } catch (e) {}
+            });
+        } catch (e) {}
+    }
+
+    function pickRemoteVideoForPip() {
+        // نفضّل فيديو المدرس/المشارك البعيد؛ لو مفيش نستخدم المحلي
+        const remotes = Array.from(root.querySelectorAll('.lk-tile:not(.is-local) video')).filter((v) => v && v.srcObject);
+        if (remotes.length) return remotes[0];
+        return root.querySelector('.lk-tile video') || root.querySelector('video');
+    }
+
+    async function enterBackgroundPip() {
+        // Chrome Android: PiP يخلي الصفحة «حية» والصوت يكمّل وأنت بتصفّح/تصغّر
+        if (intentionalLeave || stoppedForGood) return false;
+        if (!document.pictureInPictureEnabled) return false;
+        if (document.pictureInPictureElement) return true;
+        const video = pickRemoteVideoForPip();
+        if (!video || typeof video.requestPictureInPicture !== 'function') return false;
+        try {
+            if (video.paused) {
+                video.muted = true;
+                await video.play().catch(() => {});
+            }
+            await video.requestPictureInPicture();
+            bgPipVideo = video;
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    async function exitBackgroundPip() {
+        try {
+            if (document.pictureInPictureElement) await document.exitPictureInPicture();
+        } catch (e) {}
+        bgPipVideo = null;
+    }
+
+    async function keepAudioAliveInBackground() {
+        try { await room.startAudio(); } catch (e) {}
+        root.querySelectorAll('audio').forEach((el) => {
+            try {
+                el.muted = false;
+                const p = el.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            } catch (e) {}
+        });
+        try {
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+        } catch (e) {}
+    }
+
+    function showBackgroundPersistTipOnce() {
+        if (bgPersistTipShown || !isMobileClient) return;
+        bgPersistTipShown = true;
+        toast('نصيحة: متقفلش الصفحة من فيسبوك. صغّر التليفون والنافذة المصغّرة مفتوحة عشان الصوت يفضل شغال');
+    }
+
+    function onMeetingVisibilityHidden() {
+        if (intentionalLeave || stoppedForGood || !hasConnectedOnce) return;
+        keepAudioAliveInBackground();
+        enterBackgroundPip().then((ok) => {
+            if (ok) toast('نافذة مصغّرة — الميتينج لسه شغال');
+        });
+    }
+
+    function onMeetingVisibilityVisible() {
+        if (intentionalLeave || stoppedForGood) return;
+        exitBackgroundPip().catch(() => {});
+        onBackOnline();
+        restoreAudioPlayback({ silent: true });
+        refreshEndedLocalTracks();
+        try {
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+        } catch (e) {}
+    }
+
+    // تحذير قبل قفل التبويب/المتصفح بالغلط (مايمنعش الخروج نهائياً لكن يقلل الغلط)
+    window.addEventListener('beforeunload', (e) => {
+        if (intentionalLeave || stoppedForGood || !hasConnectedOnce) return;
+        e.preventDefault();
+        e.returnValue = '';
+        return '';
+    });
+
     function stopReconnectingForGood(message) {
         stoppedForGood = true;
         if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
@@ -2001,9 +2108,6 @@
             scheduleReconnect(true);
         }
     }
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') onBackOnline();
-    });
     window.addEventListener('online', onBackOnline);
 
     // بعد رجوع الصفحة: لو المايك/الكاميرا اتقفلت من النظام نعيد نشرهم بدل ما يفضلوا صامتين
@@ -2026,7 +2130,13 @@
         }
     }
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') refreshEndedLocalTracks();
+        if (document.visibilityState === 'hidden') onMeetingVisibilityHidden();
+        else onMeetingVisibilityVisible();
+    });
+    // iOS/Android أحياناً يوقفوا الصوت عند pagehide من غير ما يعتبروا intentional leave
+    window.addEventListener('pagehide', (e) => {
+        if (intentionalLeave || e.persisted) return;
+        keepAudioAliveInBackground();
     });
 
     room.on(RoomEvent.Disconnected, async (reason) => {
@@ -2217,6 +2327,11 @@
             hasConnectedOnce = true;
             stoppedForGood = false;
             requestWakeLock();
+            setupMediaSession();
+            showBackgroundPersistTipOnce();
+            try {
+                if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+            } catch (e) {}
             if (isReconnect) {
                 await restoreAudioPlayback({ silent: true });
             } else if (!room.canPlaybackAudio) {
